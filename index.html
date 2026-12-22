@@ -6230,7 +6230,7 @@ function buildMapRow(){
   var crow = $("stickCountRow"); crow.innerHTML = "";
   var lab2 = document.createElement("span"); lab2.className = "stick-row-label"; lab2.textContent = sx("fighters");
   crow.appendChild(lab2);
-  [2,4,6,8].forEach(function(n){
+  [2,3,4].forEach(function(n){
     var b = document.createElement("button");
     b.type = "button"; b.className = "stick-chip num" + (n === selCount ? " on" : "");
     b.textContent = n;
@@ -8208,7 +8208,7 @@ function inviteLink(){
 
 /* ---------- match flow ---------- */
 function startOnlineMatch(){
-  var players = rosterList().map(function(p){ return {id:p.id, fighter:p.fighter}; });
+  var players = rosterList().slice(0, 4).map(function(p){ return {id:p.id, fighter:p.fighter}; });
   if(players.length < 2){ say(sx("needTwo")); return; }
   netSend({t:"start", map:selMap.id, host:net.id, players:players});
   beginOnlineMatch(players, net.id, selMap.id);
@@ -8249,7 +8249,7 @@ function netOnMessage(data){
     net.id = msg.id; net.since = Date.now();
     net.roster = {};
     net.roster[net.id] = {id:net.id, fighter:selFighter, since:net.since};
-    if(msg.players > 8){
+    if(msg.players > 4){
       say(sx("roomFull"));
       disconnectNet(true);
       showLobby();
@@ -8294,7 +8294,7 @@ function netOnMessage(data){
       break;
     case "start":
       if(net.roster[msg.from] && msg.players && msg.players.length >= 2){
-        beginOnlineMatch(msg.players, msg.from, msg.map);
+        beginOnlineMatch(msg.players.slice(0, 4), msg.from, msg.map);
       }
       break;
     case "state":
