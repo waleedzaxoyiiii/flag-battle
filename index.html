@@ -603,6 +603,9 @@
   /* ================= ONLINE / OFFLINE + LOBBY ================= */
   .mode-btn[data-net="online"] .mode-icon{background:rgba(46,224,111,.14);color:#5eeaa0;border-color:rgba(46,224,111,.55)}
   .mode-btn[data-net="offline"] .mode-icon{background:rgba(63,140,255,.14);color:#7db4ff;border-color:rgba(63,140,255,.55)}
+  .mode-btn[data-diff="easy"] .mode-icon{background:rgba(46,224,111,.14);color:#5eeaa0;border-color:rgba(46,224,111,.55)}
+  .mode-btn[data-diff="hard"] .mode-icon{background:rgba(255,59,78,.14);color:#ff8291;border-color:rgba(255,59,78,.55)}
+  .mode-btn.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(245,185,33,.16),var(--panel))}
   .lobby{max-width:780px;margin:0 auto;padding:16px 16px calc(44px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     display:flex;flex-direction:column;min-height:100dvh}
   .lobby h1{font-family:"Archivo",sans-serif;font-weight:900;text-transform:uppercase;text-align:center;
@@ -866,6 +869,31 @@
     <button class="mode-btn" type="button" data-net="offline">
       <span class="mode-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
       <span><span class="mode-name" id="netOfflineName">Offline</span><span class="mode-sub" id="netOfflineSub">Vs computer</span></span>
+    </button>
+  </div>
+</div>
+
+<!-- ============ OFFLINE DIFFICULTY ============ -->
+<div class="screen mode" id="diffScreen" hidden>
+  <div class="setup-head">
+    <button class="btn-ghost" id="diffBackBtn" type="button">&larr; Back</button>
+    <span class="brand">Flag <b>Battle</b></span>
+    <span class="spacer"></span>
+    <span class="spacer"></span>
+  </div>
+  <h1 id="diffTitle">Difficulty</h1>
+  <div class="mode-list">
+    <button class="mode-btn" type="button" data-diff="easy">
+      <span class="mode-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.5" y="14" width="4.4" height="6.5" rx="1.2" opacity="1"/><rect x="9.8" y="9" width="4.4" height="11.5" rx="1.2" opacity="0.28"/><rect x="16.1" y="3.5" width="4.4" height="17" rx="1.2" opacity="0.28"/></svg></span>
+      <span><span class="mode-name" id="diffEasyName">Easy</span><span class="mode-sub" id="diffEasySub">Slow bots &middot; weak aim</span></span>
+    </button>
+    <button class="mode-btn" type="button" data-diff="normal">
+      <span class="mode-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.5" y="14" width="4.4" height="6.5" rx="1.2" opacity="1"/><rect x="9.8" y="9" width="4.4" height="11.5" rx="1.2" opacity="1"/><rect x="16.1" y="3.5" width="4.4" height="17" rx="1.2" opacity="0.28"/></svg></span>
+      <span><span class="mode-name" id="diffNormalName">Normal</span><span class="mode-sub" id="diffNormalSub">Balanced bots</span></span>
+    </button>
+    <button class="mode-btn" type="button" data-diff="hard">
+      <span class="mode-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.5" y="14" width="4.4" height="6.5" rx="1.2" opacity="1"/><rect x="9.8" y="9" width="4.4" height="11.5" rx="1.2" opacity="1"/><rect x="16.1" y="3.5" width="4.4" height="17" rx="1.2" opacity="1"/></svg></span>
+      <span><span class="mode-name" id="diffHardName">Hard</span><span class="mode-sub" id="diffHardSub">Fast bots &middot; deadly aim</span></span>
     </button>
   </div>
 </div>
@@ -5954,23 +5982,23 @@ var SX = {
   en:{sim:"Simulator", simSub:"1V1 · Tournament · Free For All", play:"Play", playSub:"Stickman — you fight",
       chooseFighter:"Choose Your <span>Fighter</span>", search:"Search...", arena:"Arena", fighters:"Fighters",
       move:"Move", aimFire:"Aim · Fire", jump:"Jump", block:"Block", throwW:"Throw", you:"You",
-      rotateT:"Rotate Your Phone", rotateS:"Turn your phone sideways for the full arena and better controls.", playAnyway:"Play Anyway", rooftop:"Rooftop", online:"Online", onlineSub:"Room code \u00b7 invite link", offline:"Offline", offlineSub:"Vs computer", createRoom:"Create Room", joinRoom:"Join", or:"or", roomCode:"Room Code", copyInvite:"Copy Invite Link", copied:"Invite link copied", players:"Players", host:"Host", waiting:"Waiting for players\u2026", needTwo:"Need at least 2 players", connecting:"Connecting\u2026", connFailed:"Connection failed \u2014 try again", roomFull:"Room is full", hostLeft:"Host left the match", matchLive:"Match in progress \u2014 you join the next one", waitingHost:"Waiting for the host\u2026", done:"Done", lobbyTitle:"Online <span>Room</span>", connLost:"Connection lost", changeFighter:"Change Fighter", playerJoined:"A player joined", playerLeft:"A player left"},
+      rotateT:"Rotate Your Phone", rotateS:"Turn your phone sideways for the full arena and better controls.", playAnyway:"Play Anyway", rooftop:"Rooftop", online:"Online", onlineSub:"Room code \u00b7 invite link", offline:"Offline", offlineSub:"Vs computer", createRoom:"Create Room", joinRoom:"Join", or:"or", roomCode:"Room Code", copyInvite:"Copy Invite Link", copied:"Invite link copied", players:"Players", host:"Host", waiting:"Waiting for players\u2026", needTwo:"Need at least 2 players", connecting:"Connecting\u2026", connFailed:"Connection failed \u2014 try again", roomFull:"Room is full", hostLeft:"Host left the match", matchLive:"Match in progress \u2014 you join the next one", waitingHost:"Waiting for the host\u2026", done:"Done", lobbyTitle:"Online <span>Room</span>", connLost:"Connection lost", changeFighter:"Change Fighter", playerJoined:"A player joined", playerLeft:"A player left", diffTitle:"Difficulty", easy:"Easy", easySub:"Slow bots \u00b7 weak aim", normal:"Normal", normalSub:"Balanced bots", hard:"Hard", hardSub:"Fast bots \u00b7 deadly aim"},
   ar:{sim:"Simulator", simSub:"1V1 · بطولة · الكل ضد الكل", play:"Play", playSub:"ستيك مان — أنت تقاتل",
       chooseFighter:"اختر <span>مقاتلك</span>", search:"ابحث...", arena:"الساحة", fighters:"المقاتلون",
       move:"حركة", aimFire:"تصويب · إطلاق", jump:"قفز", block:"صد", throwW:"رمي", you:"أنت",
-      rotateT:"دوّر جوالك", rotateS:"دوّر الجوال بالعرض عشان الساحة كاملة والتحكم أحسن.", playAnyway:"العب كذا", rooftop:"سطح", online:"أونلاين", onlineSub:"كود غرفة · رابط دعوة", offline:"أوفلاين", offlineSub:"ضد الكمبيوتر", createRoom:"إنشاء غرفة", joinRoom:"دخول", or:"أو", roomCode:"كود الغرفة", copyInvite:"نسخ رابط الدعوة", copied:"تم نسخ رابط الدعوة", players:"اللاعبون", host:"المضيف", waiting:"بانتظار اللاعبين…", needTwo:"يلزم لاعبين على الأقل", connecting:"جاري الاتصال…", connFailed:"فشل الاتصال — حاول مرة ثانية", roomFull:"الغرفة ممتلئة", hostLeft:"المضيف طلع من المباراة", matchLive:"في مباراة شغالة — تدخل اللي بعدها", waitingHost:"بانتظار المضيف…", done:"تم", lobbyTitle:"غرفة <span>أونلاين</span>", connLost:"انقطع الاتصال", changeFighter:"غيّر المقاتل", playerJoined:"دخل لاعب", playerLeft:"طلع لاعب"},
+      rotateT:"دوّر جوالك", rotateS:"دوّر الجوال بالعرض عشان الساحة كاملة والتحكم أحسن.", playAnyway:"العب كذا", rooftop:"سطح", online:"أونلاين", onlineSub:"كود غرفة · رابط دعوة", offline:"أوفلاين", offlineSub:"ضد الكمبيوتر", createRoom:"إنشاء غرفة", joinRoom:"دخول", or:"أو", roomCode:"كود الغرفة", copyInvite:"نسخ رابط الدعوة", copied:"تم نسخ رابط الدعوة", players:"اللاعبون", host:"المضيف", waiting:"بانتظار اللاعبين…", needTwo:"يلزم لاعبين على الأقل", connecting:"جاري الاتصال…", connFailed:"فشل الاتصال — حاول مرة ثانية", roomFull:"الغرفة ممتلئة", hostLeft:"المضيف طلع من المباراة", matchLive:"في مباراة شغالة — تدخل اللي بعدها", waitingHost:"بانتظار المضيف…", done:"تم", lobbyTitle:"غرفة <span>أونلاين</span>", connLost:"انقطع الاتصال", changeFighter:"غيّر المقاتل", playerJoined:"دخل لاعب", playerLeft:"طلع لاعب", diffTitle:"الصعوبة", easy:"سهل", easySub:"خصوم أبطأ · تصويب ضعيف", normal:"عادي", normalSub:"خصوم متوازنون", hard:"صعب", hardSub:"خصوم سريعون · تصويب قاتل"},
   ckb:{sim:"Simulator", simSub:"1V1 · پاڵەوانێتی · هەموو دژی هەموو", play:"Play", playSub:"ستیکمان — تۆ دەجەنگیت",
       chooseFighter:"جەنگاوەرەکەت <span>هەڵبژێرە</span>", search:"بگەڕێ...", arena:"گۆڕەپان", fighters:"جەنگاوەرەکان",
       move:"جوڵە", aimFire:"نیشانە · تەقە", jump:"بازدان", block:"بەرگری", throwW:"فڕێدان", you:"تۆ",
-      rotateT:"مۆبایلەکەت بسوڕێنە", rotateS:"مۆبایلەکەت بە ئاسۆیی بسوڕێنە بۆ گۆڕەپانی تەواو و کۆنترۆڵی باشتر.", playAnyway:"هەر یاری بکە", rooftop:"سەربان", online:"ئۆنلاین", onlineSub:"کۆدی ژوور · لینکی بانگهێشت", offline:"ئۆفلاین", offlineSub:"دژی کۆمپیوتەر", createRoom:"ژوور دروست بکە", joinRoom:"بچۆ ژوورەوە", or:"یان", roomCode:"کۆدی ژوور", copyInvite:"لینکی بانگهێشت کۆپی بکە", copied:"لینک کۆپی کرا", players:"یاریزانەکان", host:"خاوەن ژوور", waiting:"چاوەڕوانی یاریزانان…", needTwo:"پێویستە لانیکەم 2 یاریزان", connecting:"پەیوەندی دەکرێت…", connFailed:"پەیوەندی سەرکەوتوو نەبوو — دووبارە هەوڵ بدە", roomFull:"ژوورەکە پڕە", hostLeft:"خاوەن ژوور یارییەکەی بەجێهێشت", matchLive:"یاری لە ئارادایە — لە داهاتوودا بەشدار دەبیت", waitingHost:"چاوەڕوانی خاوەن ژوور…", done:"تەواو", lobbyTitle:"ژووری <span>ئۆنلاین</span>", connLost:"پەیوەندی پچڕا", changeFighter:"جەنگاوەر بگۆڕە", playerJoined:"یاریزانێک هات", playerLeft:"یاریزانێک ڕۆیشت"},
+      rotateT:"مۆبایلەکەت بسوڕێنە", rotateS:"مۆبایلەکەت بە ئاسۆیی بسوڕێنە بۆ گۆڕەپانی تەواو و کۆنترۆڵی باشتر.", playAnyway:"هەر یاری بکە", rooftop:"سەربان", online:"ئۆنلاین", onlineSub:"کۆدی ژوور · لینکی بانگهێشت", offline:"ئۆفلاین", offlineSub:"دژی کۆمپیوتەر", createRoom:"ژوور دروست بکە", joinRoom:"بچۆ ژوورەوە", or:"یان", roomCode:"کۆدی ژوور", copyInvite:"لینکی بانگهێشت کۆپی بکە", copied:"لینک کۆپی کرا", players:"یاریزانەکان", host:"خاوەن ژوور", waiting:"چاوەڕوانی یاریزانان…", needTwo:"پێویستە لانیکەم 2 یاریزان", connecting:"پەیوەندی دەکرێت…", connFailed:"پەیوەندی سەرکەوتوو نەبوو — دووبارە هەوڵ بدە", roomFull:"ژوورەکە پڕە", hostLeft:"خاوەن ژوور یارییەکەی بەجێهێشت", matchLive:"یاری لە ئارادایە — لە داهاتوودا بەشدار دەبیت", waitingHost:"چاوەڕوانی خاوەن ژوور…", done:"تەواو", lobbyTitle:"ژووری <span>ئۆنلاین</span>", connLost:"پەیوەندی پچڕا", changeFighter:"جەنگاوەر بگۆڕە", playerJoined:"یاریزانێک هات", playerLeft:"یاریزانێک ڕۆیشت", diffTitle:"سەختی", easy:"ئاسان", easySub:"دوژمنی هێواش · نیشانەی لاواز", normal:"ئاسایی", normalSub:"دوژمنی هاوسەنگ", hard:"سەخت", hardSub:"دوژمنی خێرا · نیشانەی کوشندە"},
   ku:{sim:"Simulator", simSub:"1V1 · Turnûva · Hemû li dijî hev", play:"Play", playSub:"Stickman — tu şer dikî",
       chooseFighter:"Şervanê xwe <span>hilbijêre</span>", search:"Bigere...", arena:"Qad", fighters:"Şervan",
       move:"Livîn", aimFire:"Armanc · Agir", jump:"Bazdan", block:"Asteng", throwW:"Avêtin", you:"Tu",
-      rotateT:"Telefona Xwe Bizivirîne", rotateS:"Telefona xwe bi alî bizivirîne ji bo qada temam û kontrola çêtir.", playAnyway:"Dîsa Bilîze", rooftop:"Ban", online:"Online", onlineSub:"Koda odeyê · lînka vexwendinê", offline:"Offline", offlineSub:"Li dijî komputerê", createRoom:"Odeyê çêbike", joinRoom:"Tevlî bibe", or:"an", roomCode:"Koda Odeyê", copyInvite:"Lînka vexwendinê kopî bike", copied:"Lînk hate kopîkirin", players:"Lîstikvan", host:"Mêvandar", waiting:"Li benda lîstikvanan…", needTwo:"Herî kêm 2 lîstikvan divên", connecting:"Tê girêdan…", connFailed:"Girêdan bi ser neket — dîsa biceribîne", roomFull:"Ode tijî ye", hostLeft:"Mêvandar ji maçê derket", matchLive:"Maç didome — tu yê beşdarî ya din bibî", waitingHost:"Li benda mêvandar…", done:"Qediya", lobbyTitle:"Odeya <span>Online</span>", connLost:"Girêdan qut bû", changeFighter:"Şervan biguherîne", playerJoined:"Lîstikvanek hat", playerLeft:"Lîstikvanek çû"},
+      rotateT:"Telefona Xwe Bizivirîne", rotateS:"Telefona xwe bi alî bizivirîne ji bo qada temam û kontrola çêtir.", playAnyway:"Dîsa Bilîze", rooftop:"Ban", online:"Online", onlineSub:"Koda odeyê · lînka vexwendinê", offline:"Offline", offlineSub:"Li dijî komputerê", createRoom:"Odeyê çêbike", joinRoom:"Tevlî bibe", or:"an", roomCode:"Koda Odeyê", copyInvite:"Lînka vexwendinê kopî bike", copied:"Lînk hate kopîkirin", players:"Lîstikvan", host:"Mêvandar", waiting:"Li benda lîstikvanan…", needTwo:"Herî kêm 2 lîstikvan divên", connecting:"Tê girêdan…", connFailed:"Girêdan bi ser neket — dîsa biceribîne", roomFull:"Ode tijî ye", hostLeft:"Mêvandar ji maçê derket", matchLive:"Maç didome — tu yê beşdarî ya din bibî", waitingHost:"Li benda mêvandar…", done:"Qediya", lobbyTitle:"Odeya <span>Online</span>", connLost:"Girêdan qut bû", changeFighter:"Şervan biguherîne", playerJoined:"Lîstikvanek hat", playerLeft:"Lîstikvanek çû", diffTitle:"Zehmetî", easy:"Hêsan", easySub:"Dijminên hêdî · armanca qels", normal:"Normal", normalSub:"Dijminên hevseng", hard:"Zehmet", hardSub:"Dijminên lez · armanca kujer"},
   bad:{sim:"Simulator", simSub:"1V1 · پاڵەوانێتی · هەمی دژی هەمیان", play:"Play", playSub:"ستیکمان — تو دجەنگی",
       chooseFighter:"جەنگاوەرێ خۆ <span>هەلبژێرە</span>", search:"لێ بگەڕە...", arena:"مەیدان", fighters:"جەنگاوەر",
       move:"لڤین", aimFire:"نیشان · تەقە", jump:"بازدان", block:"بەرگری", throwW:"هاڤێتن", you:"تو",
-      rotateT:"موبایلێ خۆ بزڤرینە", rotateS:"موبایلێ خۆ ب پانی بزڤرینە دا مەیدان تمام بیت و کۆنترۆل باشتر بیت.", playAnyway:"هەر یاریێ بکە", rooftop:"بان", online:"ئونلاین", onlineSub:"کودێ ژوورێ · لینکێ داخوازێ", offline:"ئوفلاین", offlineSub:"دژی کۆمپیوتەری", createRoom:"ژوورێ چێکە", joinRoom:"بچە ژوور", or:"یان", roomCode:"کودێ ژوورێ", copyInvite:"لینکێ داخوازێ کۆپی بکە", copied:"لینک کۆپی بوو", players:"یاریزان", host:"خودانێ ژوورێ", waiting:"چاڤەرێ یاریزانان…", needTwo:"پێتڤیە کێمترین 2 یاریزان", connecting:"پەیوەندی دهێتە کرن…", connFailed:"پەیوەندی سەرنەکەفت — دووبارە هەول بدە", roomFull:"ژوور تژیە", hostLeft:"خودانێ ژوورێ یاری هێلا", matchLive:"یاری یا بەردەوامە — تو دێ بەشداری یا دی بی", waitingHost:"چاڤەرێ خودانێ ژوورێ…", done:"تمام", lobbyTitle:"ژوورا <span>ئونلاین</span>", connLost:"پەیوەندی قەتع بوو", changeFighter:"جەنگاوەری بگوهرە", playerJoined:"یاریزانەک هات", playerLeft:"یاریزانەک چوو"}
+      rotateT:"موبایلێ خۆ بزڤرینە", rotateS:"موبایلێ خۆ ب پانی بزڤرینە دا مەیدان تمام بیت و کۆنترۆل باشتر بیت.", playAnyway:"هەر یاریێ بکە", rooftop:"بان", online:"ئونلاین", onlineSub:"کودێ ژوورێ · لینکێ داخوازێ", offline:"ئوفلاین", offlineSub:"دژی کۆمپیوتەری", createRoom:"ژوورێ چێکە", joinRoom:"بچە ژوور", or:"یان", roomCode:"کودێ ژوورێ", copyInvite:"لینکێ داخوازێ کۆپی بکە", copied:"لینک کۆپی بوو", players:"یاریزان", host:"خودانێ ژوورێ", waiting:"چاڤەرێ یاریزانان…", needTwo:"پێتڤیە کێمترین 2 یاریزان", connecting:"پەیوەندی دهێتە کرن…", connFailed:"پەیوەندی سەرنەکەفت — دووبارە هەول بدە", roomFull:"ژوور تژیە", hostLeft:"خودانێ ژوورێ یاری هێلا", matchLive:"یاری یا بەردەوامە — تو دێ بەشداری یا دی بی", waitingHost:"چاڤەرێ خودانێ ژوورێ…", done:"تمام", lobbyTitle:"ژوورا <span>ئونلاین</span>", connLost:"پەیوەندی قەتع بوو", changeFighter:"جەنگاوەری بگوهرە", playerJoined:"یاریزانەک هات", playerLeft:"یاریزانەک چوو", diffTitle:"سەختی", easy:"ئاسان", easySub:"دوژمنێن هێدی · نیشانا لاواز", normal:"ئاسایی", normalSub:"دوژمنێن هەڤسەنگ", hard:"سەخت", hardSub:"دوژمنێن لەز · نیشانا کوژەک"}
 };
 function sx(key){
   var lang = (typeof currentLang !== "undefined" && SX[currentLang]) ? currentLang : "en";
@@ -6007,6 +6035,14 @@ function applyStickTexts(){
   $("netOnlineSub").textContent = sx("onlineSub");
   $("netOfflineName").textContent = sx("offline");
   $("netOfflineSub").textContent = sx("offlineSub");
+  $("diffTitle").textContent = sx("diffTitle");
+  $("diffBackBtn").textContent = t("back");
+  $("diffEasyName").textContent = sx("easy");
+  $("diffEasySub").textContent = sx("easySub");
+  $("diffNormalName").textContent = sx("normal");
+  $("diffNormalSub").textContent = sx("normalSub");
+  $("diffHardName").textContent = sx("hard");
+  $("diffHardSub").textContent = sx("hardSub");
   $("lobbyBackBtn").textContent = t("back");
   $("lobbyTitle").innerHTML = sx("lobbyTitle");
   $("createRoomBtn").textContent = sx("createRoom");
@@ -6047,6 +6083,7 @@ function stickArtFor(id, container){
 function hideStickScreens(){
   $("branchScreen").hidden = true;
   $("netModeScreen").hidden = true;
+  $("diffScreen").hidden = true;
   $("lobbyScreen").hidden = true;
   $("stickPickScreen").hidden = true;
   $("stickScreen").hidden = true;
@@ -6071,7 +6108,7 @@ document.querySelectorAll("[data-branch]").forEach(function(btn){
     }
   });
 });
-$("stickPickBackBtn").addEventListener("click", function(){ if(pickForOnline) showLobby(); else showBranch(); });
+$("stickPickBackBtn").addEventListener("click", function(){ if(pickForOnline) showLobby(); else showDiff(); });
 
 /* ---------- fighter pick ---------- */
 var STICK_MAPS = [
@@ -6110,6 +6147,22 @@ function stickMapName(m){
   return (s && s !== m.id) ? s : m.name;
 }
 var selFighter = "zakho", selMap = STICK_MAPS[0], selCount = 4, pickTab = "Clubs";
+/* Offline difficulty: real bot strength, not just labels.
+   Hard is exactly the bots as they were; Normal/Easy scale skill,
+   aim error + tracking lag, reaction time, fire rate and range,
+   damage dealt, move speed, blocking/jumping and drop-seeking. */
+var DIFFS = {
+  easy:  {skill:[0.22,0.40], react:2.1, aimErr:3.4, aimRate:3.6, fireMul:0.12, rangeMul:0.62,
+          coolMul:1.9, dmgMul:0.55, moveMul:0.62, maxRun:335, blockP:0.04, jumpP:0.06,
+          closeJumpP:0.10, throwP:0.30, healHp:0, shieldSeek:false, melee:80},
+  normal:{skill:[0.45,0.65], react:1.4, aimErr:2.2, aimRate:7, fireMul:0.40, rangeMul:0.82,
+          coolMul:1.35, dmgMul:0.75, moveMul:0.80, maxRun:405, blockP:0.10, jumpP:0.10,
+          closeJumpP:0.18, throwP:0.50, healHp:45, shieldSeek:true, melee:88},
+  hard:  {skill:[0.75,1.00], react:1, aimErr:1, aimRate:1000, fireMul:1, rangeMul:1,
+          coolMul:1, dmgMul:1, moveMul:1, maxRun:470, blockP:0.20, jumpP:0.16,
+          closeJumpP:0.30, throwP:0.70, healHp:55, shieldSeek:true, melee:96}
+};
+var selDiff = "normal";
 var pickForOnline = false;
 var lazyIO = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
   entries.forEach(function(en){
@@ -6358,7 +6411,8 @@ function makeFighter(id, x, y, isPlayer, idx){
     weapon:null, ammo:0, cool:0, punchT:0, punchHit:false, block:false, blockT:0,
     stun:0, hitT:0, walkPhase:Math.random()*6, lean:0, deadT:0, rag:null,
     groundPlat:null, pickCd:0, spin:0, muzzleT:0, recoilT:0, aimSmooth:aim0,
-    aiT:rnd(0,0.3), aiMove:0, aiJump:false, aiBlock:false, skill:rnd(0.75,1)
+    aiT:rnd(0,0.3), aiMove:0, aiJump:false, aiBlock:false, skill:rnd(0.75,1),
+    diff:null, dmgMul:1, coolMul:1, maxRun:470
   };
 }
 function startStick(playersOpt){
@@ -6409,6 +6463,12 @@ function startStick(playersOpt){
     f.netRemote = !!(playersOpt && !isMe);
     f.netInput = defaultInput();
     f.tx = fx; f.ty = fy;
+    if(!playersOpt && i > 0){
+      var D = DIFFS[selDiff] || DIFFS.hard;
+      f.diff = D;
+      f.skill = rnd(D.skill[0], D.skill[1]);
+      f.dmgMul = D.dmgMul; f.coolMul = D.coolMul; f.maxRun = D.maxRun;
+    }
     return f;
   });
   bullets = []; drops = []; parts = []; dmgNums = []; thrown = [];
@@ -6635,6 +6695,7 @@ function makeRagdoll(f){
 }
 function hurt(f, dmg, fromX, kbx, kby, attacker){
   if(!f.alive || countdown > 0) return;
+  if(attacker && attacker.dmgMul) dmg *= attacker.dmgMul;
   var facingHit = Math.sign(fromX - f.x) === f.face || Math.abs(fromX - f.x) < 6;
   if(f.block && facingHit){
     dmg *= 0.15; kbx *= 0.3; kby *= 0.3;
@@ -6708,7 +6769,7 @@ function tryFire(f){
   var c = chest(f);
   if(!f.weapon || f.weapon === "knife" || f.ammo <= 0){
     if(f.weapon && f.ammo <= 0 && f.weapon !== "knife"){ throwWeapon(f); return; }
-    f.cool = f.weapon ? WEAPONS.knife.rate : 0.3;
+    f.cool = (f.weapon ? WEAPONS.knife.rate : 0.3) * (f.coolMul || 1);
     f.punchT = 0.22; f.punchHit = false;
     /* punch-boost: punching in the air pushes you, Stick Fight style */
     if(!f.onGround){
@@ -6719,13 +6780,13 @@ function tryFire(f){
     return;
   }
   var w = WEAPONS[f.weapon];
-  f.cool = w.rate;
+  f.cool = w.rate * (f.coolMul || 1);
   f.muzzleT = 0.05; f.recoilT = 1;
   var spread = w.spread;
   if(f.weapon === "minigun"){
     f.spin = Math.min(1, f.spin + 0.09);
     spread = 0.03 + f.spin * 0.075;
-    f.cool = w.rate * (1.7 - f.spin * 0.7);
+    f.cool = w.rate * (1.7 - f.spin * 0.7) * (f.coolMul || 1);
   }
   for(var i=0;i<w.pellets;i++){
     var a = f.aim + rnd(-spread,spread) + (w.pellets>2 ? (i-(w.pellets-1)/2)*0.042 : 0);
@@ -6802,6 +6863,7 @@ function dropItem(){
 
 /* ---------- AI ---------- */
 function aiControl(f, dt){
+  var D = f.diff || DIFFS.hard;
   f.aiT -= dt;
   var foes = fighters.filter(function(o){ return o !== f && o.alive; });
   if(!foes.length){ f.aiMove = 0; return; }
@@ -6814,13 +6876,18 @@ function aiControl(f, dt){
   var dx = foe.x - f.x, dy = foe.y - f.y;
   var d = Math.sqrt(dx*dx + dy*dy);
   var lead = clamp(d/1100, 0, 0.5) * f.skill;
-  var err = (1.06 - f.skill) * clamp(d/700,0.2,1) * 0.16;
-  f.aim = Math.atan2((fc.y + foe.vy*lead*0.55) - c.y, (fc.x + foe.vx*lead) - c.x) + rnd(-err,err);
+  var err = (1.06 - f.skill) * clamp(d/700,0.2,1) * 0.16 * D.aimErr;
+  var wantAim = Math.atan2((fc.y + foe.vy*lead*0.55) - c.y, (fc.x + foe.vx*lead) - c.x);
+  var da = wantAim - f.aimSmooth;
+  while(da > Math.PI) da -= Math.PI*2;
+  while(da < -Math.PI) da += Math.PI*2;
+  f.aimSmooth += da * Math.min(1, dt * D.aimRate);
+  f.aim = f.aimSmooth + rnd(-err,err);
   f.face = dx >= 0 ? 1 : -1;
   var targetX = foe.x, targetY = foe.y, wantDrop = null;
   drops.forEach(function(dr){
-    if(dr.kind === "heal" && f.hp < 55) wantDrop = dr;
-    else if(dr.kind === "shield" && f.shield <= 0 && !wantDrop) wantDrop = dr;
+    if(dr.kind === "heal" && f.hp < D.healHp) wantDrop = dr;
+    else if(dr.kind === "shield" && D.shieldSeek && f.shield <= 0 && !wantDrop) wantDrop = dr;
     else if((!f.weapon || f.ammo <= 0) && dr.kind !== "heal" && dr.kind !== "shield" && !wantDrop) wantDrop = dr;
   });
   thrown.forEach(function(th){
@@ -6834,14 +6901,14 @@ function aiControl(f, dt){
     else targetX = f.x + Math.sin(elapsed*1.7 + f.walkPhase)*130;
   }
   if(f.aiT <= 0){
-    f.aiT = rnd(0.22,0.5) / f.skill;
+    f.aiT = rnd(0.22,0.5) / f.skill * D.react;
     f.aiMove = Math.abs(targetX - f.x) > 46 ? Math.sign(targetX - f.x) : (Math.random()<0.35 ? rnd(-1,1) : 0);
     f.aiJump = false;
     if(targetY < f.y - 110 && Math.abs(targetX - f.x) < 240) f.aiJump = true;
-    else if(Math.random() < 0.16) f.aiJump = true;
-    else if(d < 130 && Math.random() < 0.3) f.aiJump = true;
-    f.aiBlock = Math.random() < 0.2 && d < 460;
-    if(f.weapon && f.ammo <= 0 && d < 520 && Math.random() < 0.7) throwWeapon(f);
+    else if(Math.random() < D.jumpP) f.aiJump = true;
+    else if(d < 130 && Math.random() < D.closeJumpP) f.aiJump = true;
+    f.aiBlock = Math.random() < D.blockP && d < 460;
+    if(f.weapon && f.ammo <= 0 && d < 520 && Math.random() < D.throwP) throwWeapon(f);
   }
   f.block = f.aiBlock && f.stun <= 0;
   if(f.aiJump && (f.onGround || f.coyote > 0)){
@@ -6850,13 +6917,13 @@ function aiControl(f, dt){
     f.vy = -780; f.jumps = 2; f.aiJump = false;
     spawnParts(f.x, f.y, 7, "#ffffff", 160);
   }
-  var accel = f.onGround ? 4000 : 2500;
+  var accel = (f.onGround ? 4000 : 2500) * D.moveMul;
   f.vx += f.aiMove * accel * dt;
   if(countdown <= 0){
     if(f.weapon && f.weapon !== "knife" && f.ammo > 0){
-      var maxD = f.weapon === "shotgun" ? 430 : f.weapon === "sniper" ? 1100 : f.weapon === "grenade" || f.weapon === "sticky" ? 620 : 860;
-      if(d < maxD && Math.random() < 0.6*f.skill + 0.25) tryFire(f);
-    }else if(d < 96) tryFire(f);
+      var maxD = (f.weapon === "shotgun" ? 430 : f.weapon === "sniper" ? 1100 : f.weapon === "grenade" || f.weapon === "sticky" ? 620 : 860) * D.rangeMul;
+      if(d < maxD && Math.random() < (0.6*f.skill + 0.25) * D.fireMul) tryFire(f);
+    }else if(d < D.melee) tryFire(f);
   }
 }
 
@@ -7003,7 +7070,7 @@ function step(dt){
     f.vy += 2150 * (selMap.grav || 1) * dt;
     var fr = f.onGround ? Math.pow(selMap.fric ? 0.012 : 0.00002, dt) : Math.pow(0.42, dt);
     if(f.alive) f.vx *= fr;
-    var maxRun = 470;
+    var maxRun = f.maxRun || 470;
     if(f.alive && Math.abs(f.vx) > maxRun && f.onGround)
       f.vx = Math.sign(f.vx) * Math.max(maxRun, Math.abs(f.vx) - 2600*dt);
     f.vx = clamp(f.vx, -980, 980);
@@ -8019,6 +8086,16 @@ function showNetMode(){
   $("netModeScreen").hidden = false;
   window.scrollTo(0,0);
 }
+function showDiff(){
+  stopStick();
+  showScreen("none"); hideStickScreens();
+  applyStickTexts();
+  document.querySelectorAll("[data-diff]").forEach(function(b){
+    b.classList.toggle("on", b.getAttribute("data-diff") === selDiff);
+  });
+  $("diffScreen").hidden = false;
+  window.scrollTo(0,0);
+}
 function showLobby(){
   stopStick();
   showScreen("none"); hideStickScreens();
@@ -8418,7 +8495,15 @@ document.querySelectorAll("[data-net]").forEach(function(btn){
   btn.addEventListener("click", function(){
     ensureAudio(); tone(660,0.12,"square",0.05);
     if(btn.getAttribute("data-net") === "online") showLobby();
-    else showStickPick(false);
+    else showDiff();
+  });
+});
+$("diffBackBtn").addEventListener("click", showNetMode);
+document.querySelectorAll("[data-diff]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    ensureAudio(); tone(660,0.12,"square",0.05);
+    selDiff = btn.getAttribute("data-diff");
+    showStickPick(false);
   });
 });
 $("lobbyBackBtn").addEventListener("click", function(){
