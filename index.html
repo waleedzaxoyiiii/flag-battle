@@ -94,6 +94,27 @@
     box-shadow:0 14px 38px rgba(0,0,0,.45);
   }
   .btn-tourney:hover{filter:brightness(1.15);transform:translateY(-2px)}
+  /* ================= MODE SELECT (after Play) ================= */
+  .mode{max-width:780px;margin:0 auto;padding:16px 16px 40px;display:flex;flex-direction:column;min-height:100dvh}
+  .mode h1{font-family:"Archivo",sans-serif;font-weight:900;text-transform:uppercase;text-align:center;font-size:clamp(40px,9vw,64px);margin:18px 0 4px;line-height:.95}
+  .mode h1 span{color:var(--gold)}
+  .mode-list{display:flex;flex-direction:column;gap:16px;margin:auto 0;padding:26px 0}
+  .mode-btn{display:flex;align-items:center;gap:18px;text-align:left;padding:22px 24px;border-radius:20px;
+    background:linear-gradient(180deg,var(--panel2),var(--panel));border:2px solid var(--line);color:var(--text);
+    box-shadow:0 18px 44px rgba(0,0,0,.4)}
+  .mode-btn:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .mode-btn .mode-icon{flex:none;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:rgba(245,185,33,.14);color:var(--gold);border:2px solid rgba(245,185,33,.5)}
+  .mode-btn[data-mode="tournament"] .mode-icon{background:rgba(63,140,255,.14);color:#7db4ff;border-color:rgba(63,140,255,.55)}
+  .mode-btn[data-mode="ffa"] .mode-icon{background:rgba(255,59,78,.14);color:#ff8291;border-color:rgba(255,59,78,.55)}
+  .mode-btn .mode-name{display:block;font-family:"Archivo",sans-serif;font-weight:900;text-transform:uppercase;
+    font-size:clamp(28px,6.5vw,42px);line-height:1;letter-spacing:.02em}
+  .mode-btn .mode-sub{display:block;color:var(--muted);font-weight:700;font-size:18px;margin-top:5px}
+  @media (max-width:560px){
+    .mode-btn{padding:18px;gap:14px}
+    .mode-btn .mode-icon{width:48px;height:48px}
+    .mode-btn .mode-sub{font-size:16px}
+  }
   .pick.selected-t{border-color:var(--gold);background:rgba(245,185,33,.13);box-shadow:0 0 0 2px rgba(245,185,33,.35),0 8px 20px rgba(0,0,0,.35)}
   .pick .pick-badge{position:absolute;top:6px;right:8px;min-width:21px;height:21px;padding:0 4px;border-radius:999px;background:var(--gold);color:#231a00;font-size:14px;font-weight:900;display:none;align-items:center;justify-content:center}
   .pick.selected-t .pick-badge{display:flex}
@@ -334,19 +355,40 @@
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
       Play
     </button>
-    <button class="btn-tourney" id="tourneyBtn">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 5H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 5h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg>
-      Tournament
-    </button>
   </div>
   <p class="splash-maps"><b>7 arenas</b> &nbsp;·&nbsp; Classic &nbsp;·&nbsp; Stadium &nbsp;·&nbsp; Neon &nbsp;·&nbsp; Desert &nbsp;·&nbsp; Ice &nbsp;·&nbsp; Volcano &nbsp;·&nbsp; Space</p>
   <p class="splash-credit">by <b>Waleed</b></p>
 </div>
 
+<!-- ============ MODE SELECT (after Play) ============ -->
+<div class="screen mode" id="modeScreen" hidden>
+  <div class="setup-head">
+    <button class="btn-ghost" id="modeBackBtn" aria-label="Back to start">← Back</button>
+    <span class="brand">Flag <b>Battle</b></span>
+    <span class="spacer"></span>
+    <span class="spacer"></span>
+  </div>
+  <h1>Choose <span>Mode</span></h1>
+  <div class="mode-list">
+    <button class="mode-btn" type="button" data-mode="normal">
+      <span class="mode-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="7" cy="12" r="4.2"/><circle cx="17" cy="12" r="4.2"/></svg></span>
+      <span><span class="mode-name">1V1</span><span class="mode-sub">Two fighters, one winner</span></span>
+    </button>
+    <button class="mode-btn" type="button" data-mode="tournament">
+      <span class="mode-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 5H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 5h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg></span>
+      <span><span class="mode-name">Tournament</span><span class="mode-sub">2–16 fighters, knockout bracket</span></span>
+    </button>
+    <button class="mode-btn" type="button" data-mode="ffa">
+      <span class="mode-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="7" r="3.4"/><circle cx="6" cy="16.5" r="3.4"/><circle cx="18" cy="16.5" r="3.4"/></svg></span>
+      <span><span class="mode-name">Free For All</span><span class="mode-sub">3–16 fighters, everyone at once</span></span>
+    </button>
+  </div>
+</div>
+
 <!-- ============ SETUP ============ -->
 <div class="screen setup" id="setupScreen" hidden>
   <div class="setup-head">
-    <button class="btn-ghost" id="backBtn" aria-label="Back to start">← Back</button>
+    <button class="btn-ghost" id="backBtn" aria-label="Back to modes">← Back</button>
     <span class="brand">Flag <b>Battle</b></span>
     <span class="spacer"></span>
     <button class="btn-ghost on" id="soundBtn2">Sound: On</button>
@@ -368,12 +410,12 @@
     </section>
 
     <aside class="side-panel">
-      <section class="card" id="tourneyCard" aria-label="Tournament" hidden>
-        <h2>Tournament</h2>
-        <p class="tourney-note">How many fighters?</p>
-        <div class="size-grid" id="tourneySizes"></div>
-        <div class="tourney-picks" id="tourneyPicks"></div>
-        <button class="btn-ghost" id="tourneyClear" type="button">Clear picks</button>
+      <section class="card" id="multiCard" aria-label="Mode options" hidden>
+        <h2 id="multiTitle">Tournament</h2>
+        <p class="tourney-note" id="multiNote">How many fighters?</p>
+        <div class="size-grid" id="multiSizes"></div>
+        <div class="tourney-picks" id="multiPicksBox"></div>
+        <button class="btn-ghost" id="multiClear" type="button">Clear picks</button>
       </section>
       <section class="card" id="matchupCard" aria-label="Matchup">
         <div class="matchup">
@@ -986,11 +1028,24 @@ function ballSprite(id,r,rage){
 /* ============================== PICKER + SEARCH ============================== */
 var selected = ["zakho","duhok"];
 var wins = {};
-/* Tournament mode reuses the setup screen with its own pick list, so the
-   normal 2-fighter selection is never disturbed. */
-var setupMode = "normal"; /* "normal" | "tournament" */
+/* Tournament and Free For All reuse the setup screen with their own pick
+   lists, so the normal 2-fighter selection is never disturbed. */
+var setupMode = "normal"; /* "normal" (1V1) | "tournament" | "ffa" */
+var MODE_CONFIG = {
+  normal:     {min:2, max:2,  title:"1V1",          start:"Start Battle"},
+  tournament: {min:2, max:16, title:"Tournament",   start:"Start Tournament"},
+  ffa:        {min:3, max:16, title:"Free For All", start:"Start Free For All"}
+};
 var tourneySize = 8;
 var tourneyPicks = [];
+var ffaSize = 8;
+var ffaPicks = [];
+function currentPicks(){ return setupMode==="ffa" ? ffaPicks : tourneyPicks; }
+function currentSize(){ return setupMode==="ffa" ? ffaSize : tourneySize; }
+function setCurrentSize(n){
+  if(setupMode==="ffa"){ ffaSize = n; if(ffaPicks.length>n) ffaPicks = ffaPicks.slice(0,n); }
+  else { tourneySize = n; if(tourneyPicks.length>n) tourneyPicks = tourneyPicks.slice(0,n); }
+}
 var tourney = null; /* live bracket state, see createTournament */
 var pickerEl = document.getElementById("picker");
 var pickButtons = {};
@@ -1045,31 +1100,31 @@ var pickButtons = {};
 });
 
 function refreshPicker(){
-  var isTourney = setupMode === "tournament";
-  var picks = isTourney ? tourneyPicks : selected;
+  var isMulti = setupMode !== "normal";
+  var picks = isMulti ? currentPicks() : selected;
   FIGHTERS.forEach(function(f){
     var p = pickButtons[f.id];
     var slot = picks.indexOf(f.id);
     var on = slot !== -1;
-    p.btn.classList.toggle("selected-1", !isTourney && slot === 0);
-    p.btn.classList.toggle("selected-2", !isTourney && slot === 1);
-    p.btn.classList.toggle("selected-t", isTourney && on);
+    p.btn.classList.toggle("selected-1", !isMulti && slot === 0);
+    p.btn.classList.toggle("selected-2", !isMulti && slot === 1);
+    p.btn.classList.toggle("selected-t", isMulti && on);
     if(p.badgeEl) p.badgeEl.textContent = on ? String(slot+1) : "";
     p.btn.setAttribute("aria-pressed", on ? "true" : "false");
     p.winsEl.textContent = wins[f.id] ? (wins[f.id] + (wins[f.id]===1 ? " win" : " wins")) : "";
   });
-  document.getElementById("chooseTitle").textContent = isTourney
-    ? "Choose fighters (" + tourneyPicks.length + "/" + tourneySize + ")"
+  document.getElementById("chooseTitle").textContent = isMulti
+    ? "Choose fighters (" + picks.length + "/" + currentSize() + ")"
     : "Choose fighters";
-  document.getElementById("tourneyCard").hidden = !isTourney;
-  document.getElementById("matchupCard").hidden = isTourney;
-  document.getElementById("startBtn").textContent =
-    isTourney ? "Start Tournament" : "Start Battle";
+  document.getElementById("multiCard").hidden = !isMulti;
+  document.getElementById("matchupCard").hidden = isMulti;
+  if(isMulti) document.getElementById("multiTitle").textContent = MODE_CONFIG[setupMode].title;
+  document.getElementById("startBtn").textContent = MODE_CONFIG[setupMode].start;
   document.getElementById("randomBtn").textContent =
-    isTourney ? "Random Fill" : "Random Battle";
-  if(isTourney){
-    renderTourneySetup();
-    document.getElementById("startBtn").disabled = tourneyPicks.length !== tourneySize;
+    isMulti ? "Random Fill" : "Random Battle";
+  if(isMulti){
+    renderMultiSetup();
+    document.getElementById("startBtn").disabled = picks.length !== currentSize();
     return;
   }
   var bar = document.getElementById("selectedBar");
@@ -1117,14 +1172,15 @@ function updateMatchupPreview(){
   }
 }
 function togglePick(id){
-  if(setupMode === "tournament"){
-    var ti = tourneyPicks.indexOf(id);
-    if(ti !== -1){ tourneyPicks.splice(ti,1); }
+  if(setupMode !== "normal"){
+    var picks = currentPicks();
+    var ti = picks.indexOf(id);
+    if(ti !== -1){ picks.splice(ti,1); }
     else{
       /* one by one up to the chosen size; when full, the newest pick
          replaces the oldest so changing your mind stays one tap */
-      if(tourneyPicks.length >= tourneySize){ tourneyPicks.shift(); }
-      tourneyPicks.push(id);
+      if(picks.length >= currentSize()){ picks.shift(); }
+      picks.push(id);
     }
     refreshPicker();
     return;
@@ -1203,33 +1259,37 @@ function recordTourneyWinner(t, winnerId){
   t.roundIndex++;
   return null;
 }
-function renderTourneySetup(){
-  var sizes = document.getElementById("tourneySizes");
+function renderMultiSetup(){
+  var cfg = MODE_CONFIG[setupMode];
+  document.getElementById("multiNote").textContent = setupMode==="ffa"
+    ? "How many fighters? Everyone fights at once — last one standing wins."
+    : "How many fighters?";
+  var sizes = document.getElementById("multiSizes");
   sizes.innerHTML = "";
-  for(var n=2;n<=16;n++){
+  for(var n=cfg.min;n<=cfg.max;n++){
     (function(n){
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "size-btn" + (tourneySize===n ? " selected" : "");
+      btn.className = "size-btn" + (currentSize()===n ? " selected" : "");
       btn.textContent = n;
-      btn.setAttribute("aria-pressed", tourneySize===n ? "true" : "false");
+      btn.setAttribute("aria-pressed", currentSize()===n ? "true" : "false");
       btn.addEventListener("click", function(){
-        tourneySize = n;
-        if(tourneyPicks.length > n) tourneyPicks = tourneyPicks.slice(0,n);
+        setCurrentSize(n);
         refreshPicker();
       });
       sizes.appendChild(btn);
     })(n);
   }
-  var box = document.getElementById("tourneyPicks");
+  var picks = currentPicks();
+  var box = document.getElementById("multiPicksBox");
   box.innerHTML = "";
-  if(!tourneyPicks.length){
+  if(!picks.length){
     var e = document.createElement("span");
     e.className = "empty";
-    e.textContent = "Pick " + tourneySize + " fighters, or use Random Fill.";
+    e.textContent = "Pick " + currentSize() + " fighters, or use Random Fill.";
     box.appendChild(e);
   } else {
-    tourneyPicks.forEach(function(id,i){
+    picks.forEach(function(id,i){
       var chip = document.createElement("span");
       chip.className = "chip";
       chip.textContent = (i+1) + ". " + BY_ID[id].name;
@@ -1237,14 +1297,15 @@ function renderTourneySetup(){
     });
   }
 }
-function fillTourneyRandom(){
+function fillMultiRandom(){
   /* random fill: no repeats, hidden @ friends never included */
+  var picks = currentPicks();
   var pool = FIGHTERS.filter(function(f){
-    return f.group !== "Hidden" && tourneyPicks.indexOf(f.id) === -1;
+    return f.group !== "Hidden" && picks.indexOf(f.id) === -1;
   }).map(function(f){ return f.id; });
   pool = shuffleIds(pool);
-  while(tourneyPicks.length < tourneySize && pool.length){
-    tourneyPicks.push(pool.pop());
+  while(picks.length < currentSize() && pool.length){
+    picks.push(pool.pop());
   }
   refreshPicker();
 }
@@ -1306,7 +1367,7 @@ function showBracket(){
 function startNextTourneyMatch(){
   var m = currentTourneyMatch(tourney);
   if(!m){ showBracket(); return; }
-  startBattle([m.a, m.b]);
+  startBattle([m.a, m.b], "tournament");
 }
 
 /* Search: country flags ONLY appear while searching */
@@ -1374,6 +1435,7 @@ function say(text){
 }
 function showScreen(name){
   document.getElementById("splashScreen").hidden = name !== "splash";
+  document.getElementById("modeScreen").hidden = name !== "mode";
   document.getElementById("setupScreen").hidden = name !== "setup";
   document.getElementById("matchScreen").hidden = name !== "match";
   document.getElementById("bracketScreen").hidden = name !== "bracket";
@@ -1924,8 +1986,20 @@ if(document.fonts && document.fonts.ready){
 }
 var COURT = {x:16, y:16, w:W-32, h:H-32};
 var COURT_BASE = {x:16, y:16, w:W-32, h:H-32}; /* full-size court; COURT is the live bounds */
-var MAX_HP = 150;
-var MAX_DROPS = 2; /* only two weapons on the floor at a time, ever */
+var MAX_HP = 100; /* Waleed: 100 HP in every mode (was 150) */
+var SHIELD_MAX = 30;
+var MEDKIT_HEAL = 30;
+/* Weapons on the floor: 4 in 1V1/Tournament, scaling with the crowd in
+   Free For All (16 fighters -> 10). They still arrive in batches and
+   vanish if nobody takes them. Pure so it can be simulated. */
+function maxDropsFor(aliveCount){
+  if(aliveCount<=2) return 4;
+  return clamp(Math.ceil(aliveCount/2)+2, 4, 10);
+}
+function maxDrops(){
+  var alive = battle.balls.filter(function(b){return b.alive;}).length;
+  return maxDropsFor(alive || battle.balls.length || 2);
+}
 var DROP_LIFE = 8500; /* ms on the floor before an untaken drop vanishes */
 var battle = {
   running:false, counting:false, paused:false, celebrating:false,
@@ -1936,7 +2010,7 @@ var battle = {
   lastDamageAt:0, nextStallShrinkAt:20, raf:0, lastTs:0, winner:null, endToken:0,
   shake:0, hitstop:0, slowmo:1, slowmoTimer:0,
   hits:0, shots:0, pickups:0, combo:0, comboBy:null, comboTimer:0,
-  volleySeq:0, lastIds:[]
+  volleySeq:0, lastIds:[], mode:"normal"
 };
 var SPEED_STEPS = [0.5, 0.75, 1, 1.5, 2];
 function setBattleSpeed(speed){
@@ -1988,6 +2062,14 @@ function stallShrinkStep(target, elapsed, lastDamageAt, nextAt){
     nextAt: elapsed + STALL_EVERY
   };
 }
+/* Free For All on non-Classic arenas also shrinks on a slow timer, so a
+   big brawl cannot drag on even while damage keeps landing. Classic
+   already shrinks on its own faster timer in every mode. */
+function ffaShrinkTarget(elapsed){
+  if(elapsed < 40) return 1;
+  var steps = Math.floor((elapsed-40)/4) + 1;
+  return Math.max(0.55, 1 - steps*0.03);
+}
 function noteDamage(){
   battle.lastDamageAt = battle.elapsed;
   battle.nextStallShrinkAt = battle.elapsed + STALL_AFTER;
@@ -2027,9 +2109,10 @@ function updateCourtShrink(dt){
   } else {
     var step = stallShrinkStep(battle.shrinkTarget, battle.elapsed,
                                battle.lastDamageAt, battle.nextStallShrinkAt);
-    battle.shrinkTarget = step.target;
-    battle.nextStallShrinkAt = step.nextAt;
     target = step.target;
+    if(battle.mode === "ffa") target = Math.min(target, ffaShrinkTarget(battle.elapsed));
+    battle.shrinkTarget = target;
+    battle.nextStallShrinkAt = step.nextAt;
   }
   if(battle.courtScale > target){
     /* ease each step over ~0.7s of battle time: walls glide in */
@@ -2226,6 +2309,12 @@ function seriesText(ids){
 }
 function updateSeriesHud(ids){
   var el = document.getElementById("seriesScore");
+  if(battle.mode === "ffa"){
+    var ftxt = "Free For All";
+    if(el._t!==ftxt){ el._t = ftxt; el.textContent = ftxt; }
+    if(el.style.display!=="") el.style.display = "";
+    return;
+  }
   if(ids && ids.length===2){
     var txt = "Series "+seriesWins(ids,ids[0])+"–"+seriesWins(ids,ids[1]);
     if(el._t!==txt){ el._t = txt; el.textContent = txt; }
@@ -2236,7 +2325,8 @@ function updateSeriesHud(ids){
 }
 function ballRadius(n){
   var base = clamp(Math.min(W,H)*0.058, 42, 63);
-  return n<=2 ? base : n<=4 ? base*0.92 : n<=6 ? base*0.84 : base*0.76;
+  return n<=2 ? base : n<=4 ? base*0.92 : n<=6 ? base*0.84
+       : n<=8 ? base*0.76 : n<=12 ? base*0.68 : base*0.60;
 }
 function fmtTime(s){ s=Math.floor(s); return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2); }
 function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
@@ -2261,17 +2351,19 @@ function spawn(ids, preview){
       y = COURT.y + COURT.h*(i===0 ? 0.42 : 0.58);
     } else {
       var angle = (i/ids.length)*Math.PI*2 - Math.PI/2;
-      x = W/2 + Math.cos(angle)*COURT.w*0.36;
-      y = H/2 + Math.sin(angle)*COURT.h*0.36;
+      x = COURT.x + COURT.w/2 + Math.cos(angle)*COURT.w*0.38;
+      y = COURT.y + COURT.h/2 + Math.sin(angle)*COURT.h*0.38;
     }
+    var aim = ids.length===2 ? (i===0?0:Math.PI)
+            : Math.atan2((COURT.y+COURT.h/2)-y, (COURT.x+COURT.w/2)-x);
     return {
       id:id, name:BY_ID[id].name, r:r,
       x:x, y:y, vx:0, vy:0,
       hp:MAX_HP, shield:0, alive:true,
       weapon:"unarmed", ammo:0, weaponHoldMs:0, /* NOBODY starts armed */
       cooldown:0, flash:0, muzzle:0, recoil:0, slash:0,
-      aimAngle:(i===0?0:Math.PI), lookX:(i===0?1:-1), lookY:0,
-      heading:(i===0?0:Math.PI), /* last roll direction, for a dead stop only */
+      aimAngle:aim, lookX:Math.cos(aim), lookY:Math.sin(aim),
+      heading:aim, /* last roll direction, for a dead stop only */
       rage:false, pickupCd:0,
       lastVolley:-1, clashCd:0, squashAngle:0, lavaTick:0,
       trail:[], dealt:0, squash:0, squashV:0,
@@ -2301,7 +2393,7 @@ function nearestEnemy(b){
 
 /* ============================== LOOT DROPS ============================== */
 function randomDropType(){
-  var someoneHurt = battle.balls.some(function(b){ return b.alive && b.hp<=60; });
+  var someoneHurt = battle.balls.some(function(b){ return b.alive && b.hp<=40; });
   function roll(){
     var total = 0;
     function weight(p){
@@ -2330,8 +2422,10 @@ function dropSpot(){
     y = COURT.y + 120 + Math.random()*(COURT.h-240);
     ok = !pointInObstacle(x, y, 78);
     battle.pools.forEach(function(pl){ if(Math.hypot(pl.x-x,pl.y-y) < pl.r+56) ok=false; });
-    battle.balls.forEach(function(b){ if(Math.hypot(b.x-x,b.y-y) < 190) ok=false; });
-    battle.drops.forEach(function(d){ if(Math.hypot(d.x-x,d.y-y) < 210) ok=false; });
+    var ballGap = battle.balls.length>6 ? 110 : 190;
+    var dropGap = battle.drops.length>3 ? 140 : 210;
+    battle.balls.forEach(function(b){ if(b.alive && Math.hypot(b.x-x,b.y-y) < ballGap) ok=false; });
+    battle.drops.forEach(function(d){ if(Math.hypot(d.x-x,d.y-y) < dropGap) ok=false; });
   }
   return {x:x, y:y};
 }
@@ -2352,29 +2446,38 @@ function spawnDrop(type, spot, announce, fallDelay){
   return drop;
 }
 function spawnInitialDrops(){
-  /* Exactly TWO weapons drop in at the start — one high, one low.
-     The next one only appears a while after a pickup. */
+  /* First batch drops in at the start (staggered parachutes); the rest
+     of the floor allowance refills in batches as slots free up, so the
+     arena never starts buried in weapons. */
+  var cap = maxDrops();
+  var firstBatch = Math.min(cap, Math.max(2, Math.ceil(cap/2)));
   var pool = ["pistol","ak","shotgun","knife","grenade","sniper"];
   var types = [];
-  while(types.length < MAX_DROPS){
+  while(types.length < firstBatch){
     var t = pick(pool);
     if(types.indexOf(t)===-1) types.push(t);
   }
-  var zones = [[0.5,0.26],[0.5,0.74]];
   types.forEach(function(type, k){
     var spot = null;
     for(var tries=0; tries<30 && !spot; tries++){
+      var fx, fy;
+      if(firstBatch===2){ fx = 0.5; fy = k===0 ? 0.26 : 0.74; }
+      else {
+        var a = (k/firstBatch)*Math.PI*2 - Math.PI/2;
+        fx = 0.5 + Math.cos(a)*0.30; fy = 0.5 + Math.sin(a)*0.30;
+      }
       var cand = {
-        x: COURT.x + COURT.w*zones[k][0] + (Math.random()-0.5)*COURT.w*0.34,
-        y: COURT.y + COURT.h*zones[k][1] + (Math.random()-0.5)*90
+        x: COURT.x + COURT.w*fx + (Math.random()-0.5)*COURT.w*0.22,
+        y: COURT.y + COURT.h*fy + (Math.random()-0.5)*90
       };
       if(!pointInObstacle(cand.x, cand.y, 78) &&
          !battle.pools.some(function(pl){ return Math.hypot(pl.x-cand.x,pl.y-cand.y) < pl.r+56; })){
         spot = cand;
       }
     }
-    spawnDrop(type, spot || dropSpot(), false, k*420);
+    spawnDrop(type, spot || dropSpot(), false, k*300);
   });
+  battle.dropTimer = 900; /* next batch soon after the fight starts */
 }
 function updateDrops(dt){
   battle.drops = battle.drops.filter(function(d){
@@ -2396,31 +2499,34 @@ function updateDrops(dt){
         ring(d.x, d.y, "rgba(160,170,185,.8)", 72);
         floater(d.x, d.y-46, "GONE", "#8a94a6", 21);
         dropGoneSound(panFor(d.x));
-        battle.dropTimer = Math.min(battle.dropTimer, 550 + Math.random()*450);
+        battle.dropTimer = Math.min(battle.dropTimer, 450 + Math.random()*400);
         return false;
       }
     }
     return true;
   });
   /* A fresh weapon drops in a while after a slot frees up — never a pile. */
-  if(battle.running && battle.drops.length < MAX_DROPS){
+  if(battle.running && battle.drops.length < maxDrops()){
     battle.dropTimer -= dt;
     if(battle.dropTimer <= 0){
       var type = randomDropType();
       spawnDrop(type, null,
         type==="tank" || type==="sniper" || isItemDrop(type) || Math.random()<0.3);
-      battle.dropTimer = 1050 + Math.random()*800;
+      /* refill in batches: quicker while several slots are empty */
+      battle.dropTimer = battle.drops.length < maxDrops()-1
+        ? 600 + Math.random()*500
+        : 950 + Math.random()*700;
     }
   }
 }
 function pickupDrop(b, d){
   var i = battle.drops.indexOf(d);
   if(i!==-1) battle.drops.splice(i,1);
-  battle.dropTimer = 850 + Math.random()*750; /* next weapon soon after */
+  battle.dropTimer = Math.min(battle.dropTimer, 600 + Math.random()*550); /* next weapon soon after */
   b.pickupCd = 900;
   battle.pickups++;
   if(d.type==="shield"){
-    b.shield = 45;
+    b.shield = SHIELD_MAX;
     floater(b.x, b.y-b.r-88, "+SHIELD", "#2b7fff", 34);
     burst(b.x, b.y, ["#3f8cff","#ffffff","#9cc4ff"], 26, 5);
     ring(b.x, b.y, "#3f8cff", 115);
@@ -2429,14 +2535,14 @@ function pickupDrop(b, d){
     return;
   }
   if(d.type==="medkit"){
-    var healed = Math.min(45, MAX_HP - b.hp);
+    var healed = Math.min(MEDKIT_HEAL, MAX_HP - b.hp);
     b.hp += healed;
     floater(b.x, b.y-b.r-88, "+"+Math.round(healed)+" HP", "#1fae4e", 34);
     burst(b.x, b.y, ["#2ee06f","#ffffff","#ff5a6a"], 26, 5);
     ring(b.x, b.y, "#2ee06f", 105);
     pickupSound("medkit", panFor(b.x));
     say(line(pick(MEDKIT_LINES), b.name, ""));
-    if(b.rage && b.hp>45) b.rage = false;
+    if(b.rage && b.hp>30) b.rage = false;
     return;
   }
   b.weapon = d.type;
@@ -2455,7 +2561,7 @@ function canPickup(b, d){
   if(!b.alive || b.pickupCd>0 || d.fall>0) return false;
   if(Math.hypot(b.x-d.x, b.y-d.y) > b.r+38) return false;
   if(d.type==="medkit") return b.hp < MAX_HP;
-  if(d.type==="shield") return b.shield < 30;
+  if(d.type==="shield") return b.shield < 20;
   return b.weapon==="unarmed";
 }
 function checkPickups(){
@@ -2476,7 +2582,7 @@ function emptyWeapon(b){
   floater(b.x, b.y-b.r-88, label.toUpperCase()+" GONE!", "#5a6b52", 27);
   pickupSound("empty", panFor(b.x));
   if(Math.random()<0.55) say(pick(EMPTY_LINES).replace("{a}",b.name).replace("{w}",label.toUpperCase()));
-  if(battle.drops.length<MAX_DROPS && battle.dropTimer>1000) battle.dropTimer = 1000;
+  if(battle.drops.length<maxDrops() && battle.dropTimer>900) battle.dropTimer = 900;
 }
 
 /* ============================== DRAWING ============================== */
@@ -2778,18 +2884,20 @@ function drawArena(t){
 }
 function drawHealthBar(b){
   /* name + health bar above the ball */
-  var bw = Math.max(124, b.r*2.7), bh = 13;
+  var crowd = battle.balls.length > 2;
+  var bw = crowd ? clamp(b.r*2.5, 76, 124) : Math.max(124, b.r*2.7);
+  var bh = crowd ? 10 : 13;
   var bx = clamp(b.x-bw/2, COURT.x+4, COURT.x+COURT.w-bw-4);
   var by = Math.max(b.y-b.r-40, 58);
   var nameX = clamp(b.x, COURT.x+72, COURT.x+COURT.w-72);
-  ctx.font = "800 20px Archivo, sans-serif";
+  ctx.font = crowd ? "800 15px Archivo, sans-serif" : "800 20px Archivo, sans-serif";
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
   var darkMap = battle.map && battle.map.dark;
   ctx.lineWidth = 5;
   ctx.strokeStyle = darkMap ? "rgba(5,8,14,.9)" : "rgba(247,247,241,.92)";
-  ctx.strokeText(b.name.toUpperCase(), nameX, by-17);
+  ctx.strokeText(b.name.toUpperCase(), nameX, by-(crowd?13:17));
   ctx.fillStyle = darkMap ? "#ffffff" : "#1d2a1a";
-  ctx.fillText(b.name.toUpperCase(), nameX, by-17);
+  ctx.fillText(b.name.toUpperCase(), nameX, by-(crowd?13:17));
   ctx.fillStyle = "rgba(20,30,18,.88)";
   roundRectPath(ctx, bx-2.5, by-2.5, bw+5, bh+5, 8); ctx.fill();
   var ghostPct = clamp((b.ghostHp!==undefined?b.ghostHp:b.hp),0,MAX_HP)/MAX_HP;
@@ -2805,7 +2913,7 @@ function drawHealthBar(b){
     roundRectPath(ctx, bx+2, by+2, Math.max(5,bw*pct-4), 4, 2); ctx.fill();
   }
   if(b.shield>0){
-    var spct = clamp(b.shield/45,0,1);
+    var spct = clamp(b.shield/SHIELD_MAX,0,1);
     ctx.fillStyle = "rgba(10,20,40,.88)";
     roundRectPath(ctx, bx-2.5, by-13, bw+5, 9, 5); ctx.fill();
     ctx.fillStyle = "#3f8cff";
@@ -3136,7 +3244,8 @@ function drawBall(b, t){
   }
   drawHeldWeaponFront(b, t);
   drawHealthBar(b);
-  /* what they are holding (or nothing at all) */
+  /* what they are holding (in a crowd, unarmed balls skip the label) */
+  if(battle.balls.length>2 && b.weapon==="unarmed") return;
   var wlabel = b.weapon==="unarmed" ? "UNARMED" : WEAPONS[b.weapon].label.toUpperCase();
   var tw = textWidth(wlabel, "800 16px Archivo, sans-serif");
   var wy = b.y + b.r + (b.weapon==="tank" ? 44 : 24);
@@ -3350,7 +3459,7 @@ function dealDamage(attacker, victim, baseDmg, opts){
     if(!opts.self && Math.random()<0.24) say(line(pick(HIT_LINES), attacker.name, victim.name));
   }
   hitSound(crit, panFor(victim.x));
-  if(victim.hp<=45 && victim.hp>0 && !victim.rage){
+  if(victim.hp<=30 && victim.hp>0 && !victim.rage){
     victim.rage = true;
     floater(victim.x, victim.y-victim.r-118, "RAGE!", "#ff3b4e", 34);
     say(line(pick(RAGE_LINES), victim.name, attacker.name));
@@ -3768,6 +3877,13 @@ function collideBalls(balls){
   }
 }
 
+/* Last flag standing: one alive wins, zero alive is a draw. Pure. */
+function battleOutcome(alive){
+  if(alive.length===1) return {done:true, winner:alive[0]};
+  if(alive.length===0) return {done:true, winner:null};
+  return {done:false, winner:null};
+}
+
 /* ============================== STEP ============================== */
 function step(dt){
   battle.elapsed += dt/1000;
@@ -4005,8 +4121,8 @@ function step(dt){
   updateHud();
 
   var alive = battle.balls.filter(function(b){return b.alive;});
-  if(alive.length===1 && battle.running) endBattle(alive[0]);
-  else if(alive.length===0 && battle.running) endBattle(null);
+  var outcome = battleOutcome(alive);
+  if(outcome.done && battle.running) endBattle(outcome.winner);
 }
 
 function updateFx(f,dt){
@@ -4072,7 +4188,7 @@ function updateHud(force){
   var pair = battle.balls.slice(0,2);
   if(battle.balls.length>2){
     setText(H2.vsNameL, alive.length+" alive");
-    setText(H2.vsNameR, "Royal Rumble");
+    setText(H2.vsNameR, "Free For All");
     setHp(H2.hpL, MAX_HP*alive.length/battle.balls.length);
     setHp(H2.hpR, MAX_HP);
     var leader = alive.slice().sort(function(x,y){return y.hp-x.hp;})[0];
@@ -4153,8 +4269,9 @@ function loop(ts){
   battle.raf = requestAnimationFrame(loop);
 }
 
-function startBattle(ids){
+function startBattle(ids, mode){
   if(ids.length<2){ say("Pick 2 fighters first!"); return; }
+  battle.mode = mode || (ids.length>2 ? "ffa" : "normal");
   ensureAudio();
   battle.endToken++;
   showScreen("match");
@@ -4198,7 +4315,7 @@ function startBattle(ids){
         b.vx = Math.cos(a)*10.4; b.vy = Math.sin(a)*10.4;
         b.heading = a;
       });
-      say("FIGHT! Two weapons on the floor — grab one!");
+      say(battle.mode==="ffa" ? "FIGHT! Last flag standing!" : "FIGHT! Weapons on the floor — grab one!");
     }
     idx++;
     if(idx<seq.length){
@@ -4242,7 +4359,7 @@ function endBattle(winner){
   updateHud(true);
   updateSeriesHud(battle.lastIds);
   var token = ++battle.endToken;
-  var inTourney = !!(tourney && currentTourneyMatch(tourney));
+  var inTourney = battle.mode==="tournament" && !!(tourney && currentTourneyMatch(tourney));
   if(winner && inTourney) recordTourneyWinner(tourney, winner.id);
   if(winner){
     battle.winner = winner;
@@ -4261,7 +4378,9 @@ function endBattle(winner){
       artFor(winner.id, document.getElementById("winnerArt"));
       document.getElementById("winnerSeries").textContent = inTourney
         ? "Tournament · " + tourney.rounds[tourney.roundIndex].name
-        : (battle.lastIds.length===2 ? "Series: "+seriesText(battle.lastIds) : "");
+        : battle.mode==="ffa"
+          ? "Free For All · " + battle.lastIds.length + " fighters"
+          : (battle.lastIds.length===2 ? "Series: "+seriesText(battle.lastIds) : "");
       if(inTourney){
         document.getElementById("rematchBtn").textContent =
           tourney.champion ? "See Champion" : "Continue";
@@ -4290,7 +4409,9 @@ function endBattle(winner){
       document.getElementById("winnerName").textContent = "Double K.O.";
       document.getElementById("winnerSeries").textContent = inTourney
         ? "Tournament · replay this match"
-        : (battle.lastIds.length===2 ? "Series: "+seriesText(battle.lastIds) : "");
+        : battle.mode==="ffa"
+          ? "Free For All · " + battle.lastIds.length + " fighters"
+          : (battle.lastIds.length===2 ? "Series: "+seriesText(battle.lastIds) : "");
       if(inTourney){
         document.getElementById("rematchBtn").textContent = "Replay Match";
         document.getElementById("changeBtn").hidden = true;
@@ -4341,19 +4462,23 @@ function exitMatch(dest){
 document.getElementById("playBtn").addEventListener("click", function(){
   ensureAudio();
   tone(660,0.12,"square",0.05);
-  setupMode = "normal";
-  refreshPicker();
-  showScreen("setup");
+  showScreen("mode");
 });
-document.getElementById("tourneyBtn").addEventListener("click", function(){
-  ensureAudio();
-  tone(660,0.12,"square",0.05);
-  setupMode = "tournament";
-  refreshPicker();
-  showScreen("setup");
+document.querySelectorAll("[data-mode]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    ensureAudio();
+    tone(660,0.12,"square",0.05);
+    setupMode = btn.dataset.mode;
+    if(setupMode !== "tournament") tourney = null;
+    refreshPicker();
+    showScreen("setup");
+  });
 });
-document.getElementById("tourneyClear").addEventListener("click", function(){
-  tourneyPicks = [];
+document.getElementById("modeBackBtn").addEventListener("click", function(){
+  showScreen("splash");
+});
+document.getElementById("multiClear").addEventListener("click", function(){
+  if(setupMode==="ffa") ffaPicks = []; else tourneyPicks = [];
   refreshPicker();
 });
 document.getElementById("nextMatchBtn").addEventListener("click", function(){
@@ -4375,7 +4500,7 @@ function leaveTournament(){
 document.getElementById("bracketMenuBtn").addEventListener("click", leaveTournament);
 document.getElementById("bracketBackBtn").addEventListener("click", leaveTournament);
 document.getElementById("backBtn").addEventListener("click", function(){
-  showScreen("splash");
+  showScreen("mode");
 });
 document.getElementById("startBtn").addEventListener("click", function(){
   if(setupMode === "tournament"){
@@ -4385,7 +4510,13 @@ document.getElementById("startBtn").addEventListener("click", function(){
     showBracket();
     return;
   }
-  startBattle(selected.slice());
+  if(setupMode === "ffa"){
+    if(ffaPicks.length !== ffaSize) return;
+    tourney = null;
+    startBattle(ffaPicks.slice(), "ffa");
+    return;
+  }
+  startBattle(selected.slice(), "normal");
 });
 function rematch(){
   if(tourney){
@@ -4395,11 +4526,15 @@ function rematch(){
       document.getElementById("winnerBanner").classList.remove("show");
       showBracket();
     } else {
-      startBattle(battle.lastIds.slice()); /* double K.O.: replay */
+      startBattle(battle.lastIds.slice(), "tournament"); /* double K.O.: replay */
     }
     return;
   }
-  startBattle(battle.lastIds.length ? battle.lastIds.slice() : selected.slice());
+  if(battle.mode === "ffa" && battle.lastIds.length){
+    startBattle(battle.lastIds.slice(), "ffa"); /* same crowd again */
+    return;
+  }
+  startBattle(battle.lastIds.length ? battle.lastIds.slice() : selected.slice(), "normal");
 }
 document.getElementById("rematchBtn").addEventListener("click", rematch);
 document.getElementById("changeBtn").addEventListener("click", function(){ exitMatch("setup"); });
@@ -4409,13 +4544,13 @@ document.getElementById("menuBtn").addEventListener("click", function(){
 });
 document.getElementById("exitBtn").addEventListener("click", function(){ exitMatch("setup"); });
 document.getElementById("randomBtn").addEventListener("click", function(){
-  if(setupMode === "tournament"){ fillTourneyRandom(); return; }
+  if(setupMode !== "normal"){ fillMultiRandom(); return; }
   var pool = FIGHTERS.filter(function(f){return f.group !== "Hidden";}).map(function(f){return f.id;});
   var a = pool.splice(Math.floor(Math.random()*pool.length),1)[0];
   var b = pool.splice(Math.floor(Math.random()*pool.length),1)[0];
   selected = [a,b];
   refreshPicker();
-  startBattle(selected.slice());
+  startBattle(selected.slice(), "normal");
 });
 document.getElementById("pauseBtn").addEventListener("click", function(){
   if(!battle.running && !battle.counting) return;
