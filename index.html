@@ -412,6 +412,7 @@
       <button class="lang-option" type="button" role="option" data-lang="en" aria-selected="true"><span class="flag-ico" aria-hidden="true">🇬🇧</span><span>English</span><span class="check" aria-hidden="true">✓</span></button>
       <button class="lang-option" type="button" role="option" data-lang="ckb" aria-selected="false"><span class="flag-ico flag-kurdistan" aria-hidden="true"><i></i><i></i><i></i><b></b></span><span>سۆرانی</span><span class="check" aria-hidden="true">✓</span></button>
       <button class="lang-option" type="button" role="option" data-lang="ku" aria-selected="false"><span class="flag-ico flag-kurdistan" aria-hidden="true"><i></i><i></i><i></i><b></b></span><span>Kurmancî</span><span class="check" aria-hidden="true">✓</span></button>
+      <button class="lang-option" type="button" role="option" data-lang="bad" aria-selected="false"><span class="flag-ico flag-kurdistan" aria-hidden="true"><i></i><i></i><i></i><b></b></span><span>بادینی</span><span class="check" aria-hidden="true">✓</span></button>
       <button class="lang-option" type="button" role="option" data-lang="ar" aria-selected="false"><span class="flag-ico flag-arabic" aria-hidden="true">ع</span><span>العربية</span><span class="check" aria-hidden="true">✓</span></button>
     </div>
   </div>
@@ -759,12 +760,13 @@ var COUNTRY_COUNT = FIGHTERS.filter(function(f){return f.group==="Countries";}).
 
 /* ============================== I18N ==============================
    Language button lives only on the splash screen, small at the top
-   right like most sites. English (UK flag), Sorani and Kurmanji
+   right like most sites. English (UK flag), Sorani, Kurmanji and Badini
    (Kurdistan flag), and Arabic. Choice is remembered locally. */
 var LANG_META = {
   en:  {label:"English",  htmlLang:"en",  dir:"ltr", flag:"🇬🇧"},
   ckb: {label:"سۆرانی",   htmlLang:"ckb", dir:"rtl", flag:"kurdistan"},
   ku:  {label:"Kurmancî", htmlLang:"ku",  dir:"ltr", flag:"kurdistan"},
+  bad: {label:"بادینی",   htmlLang:"ku",  dir:"rtl", flag:"kurdistan"},
   ar:  {label:"العربية",  htmlLang:"ar",  dir:"rtl", flag:"arabic"}
 };
 var I18N = {
@@ -801,7 +803,7 @@ en:{
   clashSay:"{a} SLAMS into {b}! What a clash!", fightersLeft:"{n} fighters left!",
   gone:"GONE", plusShield:"+SHIELD", shieldDown:"SHIELD DOWN!", rage:"RAGE!", ko:"K.O.!", clash:"CLASH!", crit:"CRIT",
   weaponGone:"{w} GONE!", ownGrenade:"OWN GRENADE!", hp:"HP",
-  unarmed:"Unarmed", pistol:"Pistol", ak:"AK-47", shotgun:"Shotgun", sniper:"Sniper", knife:"Knife", tank:"Tank", grenade:"Grenade", medkit:"Medkit", shield:"Shield",
+  unarmed:"Unarmed", pistol:"Pistol", ak:"AK-47", shotgun:"Shotgun", sniper:"Sniper", knife:"Knife", tank:"Tank", grenade:"Grenade", medkit:"Medkit", shield:"Shield", minigun:"Minigun", rpg:"RPG", dual:"Dual Pistols", bow:"Bow", sticky:"Sticky Bomb",
   map_random:"Random Arena", map_classic:"Classic White", map_stadium:"Stadium", map_neon:"Neon Grid", map_desert:"Desert", map_ice:"Frozen", map_lava:"Volcano", map_space:"Deep Space",
   hitLines:["{a} lands a shot on {b}! Blue everywhere!","Direct hit! {b}'s health bar takes a beating!","{a} is firing non-stop at {b}!","{b} is leaking blue! {a} keeps the pressure on!","What a shot from {a}! {b} felt that one!","{a} is hunting {b} across the arena!"],
   critLines:["PERFECT SHOT! {a} paints {b} blue!","OH MY! {a} could not have aimed that better!","{b} just got splattered by {a}!"],
@@ -845,7 +847,7 @@ ar:{
   clashSay:"{a} صدم {b} بقوة! يا لها من صدمة!", fightersLeft:"بقي {n} مقاتلين!",
   gone:"اختفى", plusShield:"+درع", shieldDown:"انكسر الدرع!", rage:"غضب!", ko:"إقصاء!", clash:"صدمة!", crit:"حرجة",
   weaponGone:"اختفى {w}!", ownGrenade:"قنبلته عليه!", hp:"دم",
-  unarmed:"بدون سلاح", pistol:"مسدس", ak:"AK-47", shotgun:"شوتقن", sniper:"قناص", knife:"سكين", tank:"دبابة", grenade:"قنبلة", medkit:"علاج", shield:"درع",
+  unarmed:"بدون سلاح", pistol:"مسدس", ak:"AK-47", shotgun:"شوتقن", sniper:"قناص", knife:"سكين", tank:"دبابة", grenade:"قنبلة", medkit:"علاج", shield:"درع", minigun:"رشاش ثقيل", rpg:"قاذف صواريخ", dual:"مسدس مزدوج", bow:"قوس", sticky:"قنبلة لاصقة",
   map_random:"ساحة عشوائية", map_classic:"كلاسيك أبيض", map_stadium:"ملعب", map_neon:"شبكة نيون", map_desert:"صحراء", map_ice:"جليد", map_lava:"بركان", map_space:"فضاء عميق",
   hitLines:["{a} أصاب {b}! الأزرق بكل مكان!","إصابة مباشرة! شريط دم {b} يتألم!","{a} يطلق على {b} بدون توقف!","{b} ينزف أزرق! {a} مكمل الضغط!","يا لها من طلقة من {a}! {b} حس فيها!","{a} يطارد {b} بالساحة!"],
   critLines:["طلقة كاملة! {a} لوّن {b} بالأزرق!","يا سلام! {a} ما يقدر يصوّب أحسن من كذا!","{b} انرش بالأزرق من {a}!"],
@@ -889,7 +891,7 @@ ckb:{
   clashSay:"{a} بە توندی لە {b}ی دا! چ پێکدادانێک!", fightersLeft:"{n} جەنگاوەر ماونەتەوە!",
   gone:"نەما", plusShield:"+قەڵغان", shieldDown:"قەڵغان شکا!", rage:"توڕەیی!", ko:"دەرچوو!", clash:"پێکدادان!", crit:"کوشندە",
   weaponGone:"{w} نەما!", ownGrenade:"نارنجۆکی خۆی!", hp:"خوێن",
-  unarmed:"بێ چەک", pistol:"دەمانچە", ak:"AK-47", shotgun:"شۆتگان", sniper:"قەناس", knife:"چەقۆ", tank:"تانک", grenade:"نارنجۆک", medkit:"چارەسەر", shield:"قەڵغان",
+  unarmed:"بێ چەک", pistol:"دەمانچە", ak:"AK-47", shotgun:"شۆتگان", sniper:"قەناس", knife:"چەقۆ", tank:"تانک", grenade:"نارنجۆک", medkit:"چارەسەر", shield:"قەڵغان", minigun:"ڕەشاشی قورس", rpg:"هاڕەشانی مووشەک", dual:"دوو دەمانچە", bow:"کەوان", sticky:"بۆمبی لکاو",
   map_random:"گۆڕەپانی هەڕەمەکی", map_classic:"کلاسیکی سپی", map_stadium:"یاریگا", map_neon:"تۆڕی نیۆن", map_desert:"بیابان", map_ice:"سەهۆڵ", map_lava:"گڕکان", map_space:"بۆشایی قووڵ",
   hitLines:["{a} لە {b}ی دا! شین هەموو شوێنێکە!","لێدانی ڕاستەوخۆ! هێڵی خوێنی {b} ئازار دەچێژێت!","{a} بەبێ وەستان تەقە لە {b} دەکات!","{b} شین دەڕژێت! {a} فشارەکە بەردەوام دەکات!","چ تەقەیەک لە {a}! {b} هەستی پێکرد!","{a} لە گۆڕەپانەکەدا ڕاوی {b} دەکات!"],
   critLines:["تەقەی تەواو! {a} {b}ی شین کرد!","ئای! {a} لەوە باشتر نیشانەی نەدەگرت!","{b} لەلایەن {a}وە شین کرا!"],
@@ -933,7 +935,7 @@ ku:{
   clashSay:"{a} li {b} xist! Çi pevçûnek!", fightersLeft:"{n} şervan man!",
   gone:"ÇÛ", plusShield:"+MERTAL", shieldDown:"MERTAL ŞIKEST!", rage:"HÊRS!", ko:"DERKET!", clash:"PEVÇÛN!", crit:"KUJER",
   weaponGone:"{w} ÇÛ!", ownGrenade:"NARINCOKA XWE!", hp:"xwîn",
-  unarmed:"Bê çek", pistol:"Demançe", ak:"AK-47", shotgun:"Şotgan", sniper:"Qenas", knife:"Kêr", tank:"Tank", grenade:"Narincok", medkit:"Derman", shield:"Mertal",
+  unarmed:"Bê çek", pistol:"Demançe", ak:"AK-47", shotgun:"Şotgan", sniper:"Qenas", knife:"Kêr", tank:"Tank", grenade:"Narincok", medkit:"Derman", shield:"Mertal", minigun:"Mînîgun", rpg:"RPG", dual:"Du Demançe", bow:"Kevan", sticky:"Bombaya Zeliqok",
   map_random:"Qada Rasthatî", map_classic:"Klasîka Spî", map_stadium:"Stadyûm", map_neon:"Tora Neon", map_desert:"Çol", map_ice:"Qeşa", map_lava:"Volkan", map_space:"Fezaya Kûr",
   hitLines:["{a} li {b} xist! Şîn li her derê ye!","Lêdana rasterast! Xeta xwîna {b} êş dikişîne!","{a} bê rawestan guleyan li {b} direşîne!","{b} şîn dirijîne! {a} zextê didomîne!","Çi guleyek ji {a}! {b} hîs kir!","{a} li qadê nêçîra {b} dike!"],
   critLines:["GULEYA TEMAM! {a} {b} şîn kir!","OH! {a} ji vê baştir nîşan nedigirt!","{b} ji aliyê {a} ve şîn bû!"],
@@ -943,12 +945,58 @@ ku:{
   pickupLines:["{a} {w} girt! Niha deng bilind dibe!","{a} {w} ji erdê rakir!","Haydar bin — {a} nû {w} rakir!"],
   medkitLines:["{a} derman girt û baş bû!","Tevgera jîr — {a} bi derman xwe derman kir!"],
   emptyLines:["{w} ÇÛ! {a} pêdivî bi çekekî nû heye!","{w} ya {a} winda bû — vegeriya lêgerînê!"]
+},
+bad:{
+  title:"شەرێ ئالایان — ئالایا دوماهیێ دمینیت", description:"شەرێ ئالایان — شەڕکەرێن خۆ هەلبژێرە و مەیدانەکێ هەلبژێرە، ئالایا دوماهیێ دێ سەرکەڤیت.",
+  language:"زمان", kicker:"ئالایا دوماهیێ دمینیت", brandTitle:"شەرێ<br><span>ئالایان</span>", brand:"شەرێ <b>ئالایان</b>",
+  play:"یاری بکە", by:"ژ لایێ", splashArenas:"<b>٧ مەیدان</b> &nbsp;·&nbsp; کلاسیک &nbsp;·&nbsp; یاریگەه &nbsp;·&nbsp; نیۆن &nbsp;·&nbsp; بیابان &nbsp;·&nbsp; جەمەد &nbsp;·&nbsp; گڕکان &nbsp;·&nbsp; بۆشایی",
+  back:"بزڤرە →", backToStart:"بزڤرە دەستپێکێ", backToModes:"بزڤرە جوران", backToFighters:"بزڤرە شەڕکەران", backFighters:"شەڕکەر →",
+  chooseMode:"جورێ <span>هەلبژێرە</span>", tournament:"دەورا قارەمانیێ", freeForAll:"هەمی دژی هەمیان",
+  modeNormalSub:"دوو شەڕکەر، ئێک سەرکەفتی", modeTournamentSub:"٢–١٦ شەڕکەر، یێ دکەڤیت دەر دکەڤیت", modeFfaSub:"٣–١٦ شەڕکەر، هەمی پێکڤە",
+  soundOn:"دەنگ: ڤەکریە", soundOff:"دەنگ: گرتیە", step1:"پێنگاڤا ١ ژ ٢ — شەڕکەران هەلبژێرە", step2:"پێنگاڤا ٢ ژ ٢ — مەیدانێ هەلبژێرە",
+  chooseFighters:"شەڕکەران هەلبژێرە", chooseFightersCount:"شەڕکەران هەلبژێرە ({n}/{total})", browseClubs:"یانان ببینە", browseCountries:"وەلاتان ببینە",
+  searchClubs:"ل یانێ بگەڕە...", searchCountries:"ل وەلاتی بگەڕە...", clearSearch:"گەڕیانێ پاک بکە", noResults:"چ شەڕکەر ب ڤێ گەڕیانێ ناهێنە دیتن.",
+  featured:"تایبەت", clubs:"یانە", countries:"وەلات", hidden:"ڤەشارتی", modeOptions:"هەلبژارتنێن جوری", matchup:"بەرامبەری",
+  howMany:"چەند شەڕکەر؟", howManyFfa:"چەند شەڕکەر؟ هەمی پێکڤە شەڕی دکەن — یێ دوماهیێ دمینیت دێ سەرکەڤیت.",
+  clearPicks:"هەلبژارتنان پاک بکە", pickFightersRandom:"{n} شەڕکەران هەلبژێرە، یان ب هەڕەمەکی تژی بکە.", pickTwo:"دوو شەڕکەران هەلبژێرە.", pickFighter:"شەڕکەرەکێ هەلبژێرە",
+  chooseArena:"مەیدانێ هەلبژێرە", nextArena:"پاشێ: مەیدانێ هەلبژێرە", startBattle:"شەڕی دەست پێ بکە", startTournament:"دەورێ دەست پێ بکە", startFfa:"هەمی دژی هەمیان دەست پێ بکە",
+  randomBattle:"شەرێ هەڕەمەکی", randomFill:"تژیکرنا هەڕەمەکی", tournamentTitle:"دەورا قارەمانیێ", champion:"قارەمان",
+  tournamentComplete:"دەورە ب دوماهی هات", fightersCount:"{n} شەڕکەر", final:"یاریا دوماهیێ", semifinals:"پێش دوماهیێ", quarterfinals:"چارێکا دوماهیێ", roundOf16:"قوناغا ١٦",
+  bye:"ڕاستەوخۆ دەرباز بوو", vs:"دژی", nextMatch:"یاریا پاشێ: {a} دژی {b}", newTournament:"دەورەکا نوی", mainMenu:"مێنوویا سەرەکی",
+  exit:"دەرکەفتن", pause:"راوەستە", resume:"بەردەوام ببە", battleSpeed:"لەزا شەڕی", slowDown:"هێدی بکە", speedUp:"لەز بکە",
+  series:"ئەنجام {a}–{b}", seriesLabel:"ئەنجام: {text}", draw:"وەکهەڤ", draws:"وەکهەڤی", alive:"{n} ساخ ماینە", leading:"ل پێشە: {name}",
+  combo:"کۆمبۆ ×{n}", comboCooking:"کۆمبۆ ×{n} — {name} گەلەک گەرمە!", fight:"شەڕ بکە!",
+  winner:"سەرکەفتی", winnerAdvances:"سەرکەفتی — دەرباز دبیت", drawLabel:"وەکهەڤ", doubleKo:"هەردوو کەفتن",
+  tournamentRound:"دەورە · {round}", tournamentReplay:"دەورە · ڤێ یاریێ دووبارە بکە", ffaFighters:"هەمی دژی هەمیان · {n} شەڕکەر",
+  fightTime:"دەمێ شەڕی", hitsLanded:"لێدان", shotsFired:"تەقە", winnerHpLeft:"خوینا سەرکەفتی مای",
+  rematch:"یاریا دووبارە", changeFighters:"شەڕکەران بگوهۆڕە", seeChampion:"قارەمانی ببینە", continueBtn:"بەردەوام ببە", replayMatch:"یاریێ دووبارە بکە",
+  win:"سەرکەفتن", wins:"سەرکەفتن", pickTwoFirst:"پێشێ دوو شەڕکەران هەلبژێرە!", fightLast:"شەڕ بکە! ئالایا دوماهیێ دمینیت!", fightWeapons:"شەڕ بکە! چەک ل سەر ئەردینە — ئێکێ هەلبگرە!",
+  winnerSay:"{name} سەرکەفت و {hp} خوین مایە!", doubleKoSay:"هەردوو کەفتن! کەس نەما ساخ!",
+  dropTank:"تانکەک دهێتە خارێ! کی دێ پێشێ گریت؟!", dropSniper:"قەنناسەک دهێتە خارێ! مەترسی ژ دویر ڤە!",
+  dropMedkit:"چارەسەری دهێتە خارێ!", dropShield:"مەرتالەک دهێتە خارێ!", dropGeneric:"{w} دهێتە خارێ! ب لەز هەرنە بەرێ!",
+  shieldGrab:"{name} مەرتال گرت! سەرکەفتن بۆ دەربازبوونێ!", tankFire:"{name} تانکێ دتەقینیت! هایدار بن!",
+  grenadeThrow:"{name} نارنجۆکەک هاڤێت! بڕەڤن!", ownGrenadeSay:"{name} ب نارنجۆکا خۆ خۆ تەقاند!",
+  clashSay:"{a} ب توندی ل {b} دا! چ لێکدانەک بوو!", fightersLeft:"{n} شەڕکەر ماینە!",
+  gone:"چوو", plusShield:"+مەرتال", shieldDown:"مەرتال شکەست!", rage:"توڕەبوون!", ko:"کەفت!", clash:"لێکدان!", crit:"کوشندە",
+  weaponGone:"{w} چوو!", ownGrenade:"نارنجۆکا وی ل وی!", hp:"خوین",
+  unarmed:"بێ چەک", pistol:"دەمانچە", ak:"AK-47", shotgun:"شۆتگان", sniper:"قەنناس", knife:"کێر", tank:"تانک", grenade:"نارنجۆک", medkit:"چارەسەری", shield:"مەرتال", minigun:"ڕەشاشێ گران", rpg:"هاڤێژا موشەکان", dual:"دوو دەمانچە", bow:"کەڤان", sticky:"بومبا لکاو",
+  map_random:"مەیدانا هەڕەمەکی", map_classic:"کلاسیکا سپی", map_stadium:"یاریگەه", map_neon:"تۆڕا نیۆن", map_desert:"بیابان", map_ice:"جەمەد", map_lava:"گڕکان", map_space:"بۆشاییا کویر",
+  hitLines:["{a} ل {b} دا! شین ل هەمی جهانە!","لێدانەکا ڕاستەوخۆ! هێلا خوینا {b} دئێشیت!","{a} بێ راوەستان تەقێ ل {b} دکەت!","{b} شین دڕێژیت! {a} فشارێ بەردەوام دکەت!","چ تەقەیەک ژ {a}! {b} هەست پێ کر!","{a} ل مەیدانێ نێچیرا {b} دکەت!"],
+  critLines:["تەقەیا تەمام! {a} {b} شین کر!","ئای! {a} ژ ڤێ باشتر نیشان نەدگرت!","{b} ژ لایێ {a} ڤە شین بوو!"],
+  blockLines:["{b} ڕێ لێ گرت! مەرتالی ئەو ڕزگار کر!","هاتە گرتن! {a} بتنێ ل مەرتالی دا!","{b} دروست خاند و ڕێ ل {a} گرت!"],
+  koLines:["هێلا خوینا {b} ڤالا بوو! {a} ئەو ئێخست!","کەفت! {a} {b} ب تەقینا شین دەرئێخست!","{b} ئێدی بەرگە نەگرت — {a} کار ب دوماهی ئینا!"],
+  rageLines:["خوینا {a} کێمە — جورێ توڕەبوونێ!","هێلا خوینێ سور دبریقیت و {a} بوویە دڕندە!"],
+  pickupLines:["{a} {w} گرت! نوکە دەنگ دێ بلند بیت!","{a} {w} ژ ئەردی هەلگرت!","هایدار بن — {a} نوکە {w} هەلگرت!"],
+  medkitLines:["{a} چارەسەری گرت و چاک بوو!","لڤینەکا زیرەکانە — {a} ب چارەسەریێ خۆ چارەسەر کر!"],
+  emptyLines:["{w} چوو! {a} پێدڤی ب چەکەکێ نوی هەیە!","{w} یا {a} بەرزە بوو — زڤڕی گەڕیانێ!"]
 }
+
 };
 var FIGHTER_NAMES = {
   ar:{kurdistan:"كردستان",zakho:"زاخو",duhok:"دهوك",erbil:"أربيل",newroz:"نوروز",amedspor:"آمد سبور",real:"ريال مدريد",barca:"برشلونة",alshorta:"الشرطة",alzawraa:"الزوراء",alquwa:"القوة الجوية",iraq:"العراق"},
   ckb:{kurdistan:"کوردستان",zakho:"زاخۆ",duhok:"دهۆک",erbil:"هەولێر",newroz:"نەورۆز",amedspor:"ئامەدسپۆر",real:"ڕیاڵ مەدرید",barca:"بارسێلۆنا",alshorta:"شورتە",alzawraa:"زەورا",alquwa:"هێزی ئاسمانی",iraq:"عێراق"},
-  ku:{kurdistan:"Kurdistan",zakho:"Zaxo",duhok:"Duhok",erbil:"Hewlêr",newroz:"Newroz",amedspor:"Amedspor",real:"Real Madrid",barca:"Barcelona",iraq:"Îraq"}
+  ku:{kurdistan:"Kurdistan",zakho:"Zaxo",duhok:"Duhok",erbil:"Hewlêr",newroz:"Newroz",amedspor:"Amedspor",real:"Real Madrid",barca:"Barcelona",iraq:"Îraq"},
+  bad:{kurdistan:"کوردستان",zakho:"زاخو",duhok:"دهوک",erbil:"هەولێر",newroz:"نەورۆز",amedspor:"ئامەدسپۆر",real:"ریال مەدرید",barca:"بەرشەلۆنا",alshorta:"شورتە",alzawraa:"زەورا",alquwa:"هێزا ئاسمانی",iraq:"عیراق"}
 };
 var currentLang = "en";
 try{
@@ -2268,9 +2316,18 @@ function sfxCrack(pan, delay, vol, freq){
 /* ---- event recipes ---- */
 function explosionSound(pan, size){
   size = size || 1;
-  if(playSample("explosion", pan, Math.min(1.0, 0.85*size),
-                (1.08-0.14*size)*rnd(0.94,1.05), 0.2, 0.07)){
-    sfxSub(pan, 0, 68, 25, 0.7*size, 0.035*size); /* recording is already deep */
+  if(playSample("explosion", pan, Math.min(1.0, 0.92*size),
+                (1.04-0.15*size)*rnd(0.94,1.05), 0.22, 0.07)){
+    /* layered under the recording: chest thump, crack, rolling tail,
+       debris — clearer and heavier without a second sample */
+    sfxCrack(pan, 0, 0.055*size, 1050);
+    sfxSub(pan, 0, 74, 23, 0.85*size, 0.075*size);
+    sfxNoise({dur:0.95*size, vol:0.075*size, type:"lowpass", freq:340, freq2:68,
+              pan:pan, delay:0.05, attack:0.012, rev:0.75, echo:0.18});
+    for(var di=0;di<4;di++){
+      sfxNoise({dur:rnd(0.02,0.045), vol:rnd(0.008,0.02), type:"highpass",
+                freq:rnd(2000,4400), pan:pan, delay:rnd(0.1,0.5), attack:0.001, rev:0.3});
+    }
     return;
   }
   var v = rnd(0.94,1.06);
@@ -2458,7 +2515,12 @@ var WEAPONS = {
   sniper: {label:"Sniper",  kind:"gun",   rank:4, damage:30,   fireRate:1350, ammo:1,  range:2200, fireRange:Infinity, ideal:740, bulletSpeed:31, spread:0.03,  aimErr:0.10, pellets:1, lead:0.45, muzzle:92},
   knife:  {label:"Knife",   kind:"melee", rank:1, damage:18,   fireRate:540,  ammo:1,  range:0,    fireRange:0,        ideal:0},
   tank:   {label:"Tank",    kind:"tank",  rank:5, damage:34,   fireRate:1550, ammo:1,  range:1900, fireRange:Infinity, ideal:580, bulletSpeed:11, spread:0.03,  aimErr:0.13, pellets:1, lead:0.25, muzzle:74},
-  grenade:{label:"Grenade", kind:"grenade",rank:3, damage:30,   fireRate:900,  ammo:1,  range:1900, fireRange:Infinity, ideal:470, bulletSpeed:10, spread:0,     aimErr:0.16, pellets:1, lead:0.3,  muzzle:40}
+  grenade:{label:"Grenade", kind:"grenade",rank:3, damage:30,   fireRate:900,  ammo:1,  range:1900, fireRange:Infinity, ideal:470, bulletSpeed:10, spread:0,     aimErr:0.16, pellets:1, lead:0.3,  muzzle:40},
+  minigun:{label:"Minigun", kind:"gun",   rank:4, damage:3.1,  fireRate:78,   ammo:14, range:1900, fireRange:Infinity, ideal:500, bulletSpeed:19, spread:0.23,  aimErr:0.23, pellets:1, lead:0.12, muzzle:82},
+  rpg:    {label:"RPG",     kind:"tank",  rank:5, damage:38,   fireRate:1600, ammo:1,  range:1900, fireRange:Infinity, ideal:600, bulletSpeed:12.5,spread:0.05, aimErr:0.16, pellets:1, lead:0.22, muzzle:88},
+  dual:   {label:"Dual Pistols",kind:"gun",rank:3,damage:11,   fireRate:430,  ammo:3,  range:1900, fireRange:Infinity, ideal:430, bulletSpeed:17, spread:0.10,  aimErr:0.18, pellets:2, lead:0.18, muzzle:40},
+  bow:    {label:"Bow",     kind:"gun",   rank:3, damage:21,   fireRate:950,  ammo:2,  range:2000, fireRange:Infinity, ideal:560, bulletSpeed:22, spread:0.02,  aimErr:0.12, pellets:1, lead:0.35, muzzle:52},
+  sticky: {label:"Sticky Bomb",kind:"grenade",rank:4,damage:36,fireRate:900,  ammo:1,  range:1900, fireRange:Infinity, ideal:470, bulletSpeed:10.5,spread:0,    aimErr:0.15, pellets:1, lead:0.3,  muzzle:40}
 };
 /* A held weapon does not wait forever: 6 seconds without firing and it
    vanishes from the fighter's hands (each shot restarts the clock). */
@@ -2481,6 +2543,9 @@ function aimErrorMax(weapon, dist){
   else if(weapon==="tank") factor = 0.40 + 1.10*t;
   else if(weapon==="grenade") factor = 0.45 + 1.15*t;
   else if(weapon==="shotgun") factor = 0.50 + 0.70*t;
+  else if(weapon==="bow") factor = 0.40 + 0.95*t;
+  else if(weapon==="minigun") factor = 0.55 + 1.25*t;
+  else if(weapon==="rpg" || weapon==="sticky") factor = 0.45 + 1.15*t;
   else factor = 0.35 + 1.75*t; /* pistol / AK */
   return base*factor;
 }
@@ -2490,7 +2555,8 @@ function wildShotChance(weapon, dist){
 }
 /* Weighted loot table — what appears on the arena floor. */
 var DROP_POOL = [
-  ["pistol",20],["ak",18],["shotgun",14],["knife",12],["grenade",12],["sniper",9],["tank",4],
+  ["pistol",17],["ak",15],["shotgun",12],["knife",10],["grenade",10],["sniper",8],["tank",3],
+  ["minigun",7],["rpg",4],["dual",9],["bow",8],["sticky",6],
   ["medkit",9],["shield",8]
 ];
 function dropLabel(type){
@@ -2985,7 +3051,7 @@ function spawnInitialDrops(){
      arena never starts buried in weapons. */
   var cap = maxDrops();
   var firstBatch = Math.min(cap, Math.max(2, Math.ceil(cap/2)));
-  var pool = ["pistol","ak","shotgun","knife","grenade","sniper"];
+  var pool = ["pistol","ak","shotgun","knife","grenade","sniper","dual","bow","minigun","sticky"];
   var types = [];
   while(types.length < firstBatch){
     var t = pick(pool);
@@ -3557,6 +3623,66 @@ function drawItemIcon(type, x, y, s, angle){
     ctx.beginPath(); ctx.arc(17,-34,7,0,Math.PI*2); ctx.stroke();
     ctx.fillStyle = "rgba(255,255,255,.5)";
     ctx.beginPath(); ctx.ellipse(-9,-8,6,10,-0.5,0,Math.PI*2); ctx.fill();
+  } else if(type==="minigun"){
+    ctx.fillStyle = dark;
+    roundRectPath(ctx,-34,-14,46,26,5); ctx.fill();             /* body */
+    ctx.fillStyle = mid;
+    [-11,-4,3].forEach(function(o){ ctx.fillRect(10,o,58,5); }); /* triple barrels */
+    ctx.fillStyle = "#15171b"; ctx.fillRect(64,-13,8,24);       /* muzzle ring */
+    ctx.fillStyle = "#ffc531"; ctx.fillRect(-30,-20,16,7);      /* ammo belt box */
+    ctx.fillStyle = dark;
+    ctx.beginPath(); ctx.moveTo(-26,12); ctx.lineTo(-12,12); ctx.lineTo(-16,32); ctx.lineTo(-30,30); ctx.closePath(); ctx.fill(); /* grip */
+    ctx.strokeStyle = dark; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(-2,-20,13,Math.PI,0); ctx.stroke(); /* carry handle */
+  } else if(type==="rpg"){
+    ctx.fillStyle = "#3d4a2e";
+    roundRectPath(ctx,-58,-11,104,22,10); ctx.fill();           /* tube */
+    ctx.fillStyle = "#2c3620";
+    ctx.beginPath(); ctx.moveTo(46,-11); ctx.lineTo(74,-20); ctx.lineTo(74,20); ctx.lineTo(46,11); ctx.closePath(); ctx.fill(); /* warhead cone */
+    ctx.fillStyle = "#c9a227"; ctx.fillRect(44,-11,6,22);
+    ctx.fillStyle = dark;
+    roundRectPath(ctx,-16,-26,26,12,4); ctx.fill();             /* sight */
+    ctx.fillStyle = "#7fd4ff"; ctx.beginPath(); ctx.arc(6,-20,3.6,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = dark;
+    ctx.beginPath(); ctx.moveTo(-6,11); ctx.lineTo(8,11); ctx.lineTo(2,32); ctx.lineTo(-12,30); ctx.closePath(); ctx.fill(); /* grip */
+    ctx.beginPath(); ctx.moveTo(-44,11); ctx.lineTo(-32,11); ctx.lineTo(-36,26); ctx.lineTo(-48,24); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#55663a"; ctx.fillRect(-58,-11,10,22);     /* rear cap */
+  } else if(type==="dual"){
+    [-13,13].forEach(function(o,k){
+      ctx.save(); ctx.translate(k?6:-4,o); ctx.rotate(k?0.10:-0.10);
+      ctx.fillStyle = k?mid:dark;
+      roundRectPath(ctx,-8,-7,50,12,3); ctx.fill();
+      ctx.fillStyle = dark; ctx.fillRect(38,-4,9,6);
+      ctx.beginPath(); ctx.moveTo(0,5); ctx.lineTo(13,5); ctx.lineTo(8,28); ctx.lineTo(-5,28); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#ffc531"; ctx.fillRect(38,-10,4,4);
+      ctx.restore();
+    });
+  } else if(type==="bow"){
+    ctx.strokeStyle = "#7a4a21"; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.arc(-6,0,46,-1.15,1.15); ctx.stroke(); /* limbs */
+    ctx.strokeStyle = "rgba(240,240,235,.9)"; ctx.lineWidth = 2.4;
+    var bx2 = -6+Math.cos(1.15)*46, by2 = Math.sin(1.15)*46;
+    ctx.beginPath(); ctx.moveTo(bx2,-by2); ctx.lineTo(-16,0); ctx.lineTo(bx2,by2); ctx.stroke(); /* string */
+    ctx.strokeStyle = "#c8a165"; ctx.lineWidth = 4.4;
+    ctx.beginPath(); ctx.moveTo(-16,0); ctx.lineTo(52,0); ctx.stroke(); /* arrow shaft */
+    ctx.fillStyle = "#dfe6f2";
+    ctx.beginPath(); ctx.moveTo(66,0); ctx.lineTo(50,-6); ctx.lineTo(50,6); ctx.closePath(); ctx.fill(); /* arrowhead */
+    ctx.fillStyle = "#ff3b4e";
+    ctx.beginPath(); ctx.moveTo(-16,0); ctx.lineTo(-28,-9); ctx.lineTo(-24,0); ctx.lineTo(-28,9); ctx.closePath(); ctx.fill(); /* fletching */
+  } else if(type==="sticky"){
+    var sg = ctx.createRadialGradient(-8,-10,4,0,2,30);
+    sg.addColorStop(0,"#ff8a5a"); sg.addColorStop(0.55,"#e8452c"); sg.addColorStop(1,"#9c2415");
+    ctx.fillStyle = sg;
+    ctx.beginPath(); ctx.arc(0,2,25,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#7c1a0e";
+    for(var si2=0;si2<8;si2++){ /* glue spikes */
+      var sa = si2/8*Math.PI*2;
+      ctx.beginPath(); ctx.arc(Math.cos(sa)*25,2+Math.sin(sa)*25,5.5,0,Math.PI*2); ctx.fill();
+    }
+    ctx.fillStyle = "#2b2f36"; roundRectPath(ctx,-8,-34,16,13,3); ctx.fill(); /* cap */
+    ctx.fillStyle = "#ffd34d"; ctx.beginPath(); ctx.arc(0,-27,4,0,Math.PI*2); ctx.fill(); /* blinker */
+    ctx.fillStyle = "rgba(255,255,255,.55)";
+    ctx.beginPath(); ctx.ellipse(-9,-8,6,10,-0.5,0,Math.PI*2); ctx.fill();
   } else if(type==="shield"){
     shield(ctx,0,0,58,68,"#2b6fe0","#cfe4ff");
     shield(ctx,0,-2,42,52,"#3f8cff",null);
@@ -3674,7 +3800,7 @@ function drawHeldWeaponFront(b, t){
     if(b.muzzle>0 && b.muzzleWeapon && (WEAPONS[b.muzzleWeapon].kind==="gun"||WEAPONS[b.muzzleWeapon].kind==="tank")){
       var md0 = b.r + (WEAPONS[b.muzzleWeapon].muzzle||40);
       var mx0 = b.x + Math.cos(a)*md0;
-      var my0 = b.y + Math.sin(a)*md0 + (b.muzzleWeapon==="tank" ? b.r*0.35 : b.r*0.18);
+      var my0 = b.y + Math.sin(a)*md0 + ((b.muzzleWeapon==="tank"||b.muzzleWeapon==="rpg") ? b.r*0.35 : b.r*0.18);
       ctx.save();
       ctx.translate(mx0,my0); ctx.rotate(a);
       ctx.globalAlpha = clamp(b.muzzle/75,0,1);
@@ -3705,13 +3831,13 @@ function drawHeldWeaponFront(b, t){
     var recoil = b.recoil>0 ? (b.recoil/120)*7 : 0;
     var gx = b.x + Math.cos(a)*(b.r*0.62-recoil);
     var gy = b.y + Math.sin(a)*(b.r*0.62-recoil) + b.r*0.18;
-    var scale = b.weapon==="pistol" ? 0.92 : b.weapon==="grenade" ? 0.8 : b.weapon==="knife" ? 1.0 : 1.02;
+    var scale = b.weapon==="pistol" ? 0.92 : (b.weapon==="grenade"||b.weapon==="sticky") ? 0.8 : b.weapon==="knife" ? 1.0 : b.weapon==="rpg" ? 0.94 : b.weapon==="bow" ? 0.96 : 1.02;
     drawItemIcon(b.weapon, gx, gy, scale, a+swing);
   }
   /* muzzle flash */
   if(b.muzzle>0 && (WEAPONS[b.weapon].kind==="gun"||WEAPONS[b.weapon].kind==="tank")){
     var md = b.r + (WEAPONS[b.weapon].muzzle||40);
-    var mx = b.x + Math.cos(a)*md, my = b.y + Math.sin(a)*md + (b.weapon==="tank" ? b.r*0.35 : b.r*0.18);
+    var mx = b.x + Math.cos(a)*md, my = b.y + Math.sin(a)*md + ((b.weapon==="tank"||b.weapon==="rpg") ? b.r*0.35 : b.r*0.18);
     ctx.save();
     ctx.translate(mx,my); ctx.rotate(a);
     ctx.globalAlpha = clamp(b.muzzle/70,0,1);
@@ -3823,10 +3949,21 @@ function render(t){
       ctx.fillStyle = "#c8ccd2"; ctx.fill();
       return;
     }
+    if(bl.kind==="bow"){ /* arrow: shaft, head, red fletching */
+      ctx.strokeStyle = "#c8a165"; ctx.lineWidth = 3.4;
+      ctx.beginPath(); ctx.moveTo(bl.x-ux*34, bl.y-uy*34); ctx.lineTo(bl.x, bl.y); ctx.stroke();
+      ctx.save(); ctx.translate(bl.x, bl.y); ctx.rotate(Math.atan2(uy, ux));
+      ctx.fillStyle = "#eef3fa";
+      ctx.beginPath(); ctx.moveTo(13,0); ctx.lineTo(0,-5); ctx.lineTo(0,5); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#ff3b4e";
+      ctx.beginPath(); ctx.moveTo(-34,0); ctx.lineTo(-46,-8); ctx.lineTo(-42,0); ctx.lineTo(-46,8); ctx.closePath(); ctx.fill();
+      ctx.restore();
+      return;
+    }
     var sniper = bl.kind==="sniper";
-    var tail = sniper ? 86 : bl.kind==="ak" ? 40 : 34;
-    ctx.strokeStyle = sniper ? "rgba(170,220,255,.30)" : "rgba(255,140,30,.30)";
-    ctx.lineWidth = sniper ? 6 : 7;
+    var tail = sniper ? 86 : bl.kind==="ak" ? 40 : bl.kind==="minigun" ? 30 : 34;
+    ctx.strokeStyle = sniper ? "rgba(170,220,255,.30)" : bl.kind==="minigun" ? "rgba(255,90,40,.34)" : bl.kind==="dual" ? "rgba(255,170,60,.34)" : "rgba(255,140,30,.30)";
+    ctx.lineWidth = sniper ? 6 : bl.kind==="minigun" ? 5.5 : 7;
     ctx.beginPath();
     ctx.moveTo(bl.x-ux*tail, bl.y-uy*tail); ctx.lineTo(bl.x, bl.y); ctx.stroke();
     ctx.strokeStyle = sniper ? "rgba(235,248,255,.95)" : "rgba(255,196,64,.95)";
@@ -3845,6 +3982,23 @@ function render(t){
   battle.shells.forEach(function(s){
     var sp = Math.max(1, Math.hypot(s.vx, s.vy));
     var ux = s.vx/sp, uy = s.vy/sp;
+    if(s.weapon==="rpg"){ /* rocket: cone warhead, fins, flame */
+      ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(Math.atan2(uy, ux));
+      ctx.fillStyle = "rgba(255,160,60,.85)";
+      ctx.beginPath(); ctx.moveTo(-20,-6); ctx.lineTo(-42-Math.random()*14,0); ctx.lineTo(-20,6); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#fff3c4";
+      ctx.beginPath(); ctx.moveTo(-20,-3.4); ctx.lineTo(-32,0); ctx.lineTo(-20,3.4); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#3d4a2e";
+      roundRectPath(ctx,-22,-7.5,34,15,6); ctx.fill();
+      ctx.fillStyle = "#2c3620";
+      ctx.beginPath(); ctx.moveTo(12,-7.5); ctx.lineTo(30,0); ctx.lineTo(12,7.5); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#c9a227"; ctx.fillRect(9,-7.5,4.5,15);
+      ctx.fillStyle = "#55663a";
+      ctx.beginPath(); ctx.moveTo(-22,-4); ctx.lineTo(-32,-14); ctx.lineTo(-16,-7); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-22,4); ctx.lineTo(-32,14); ctx.lineTo(-16,7); ctx.closePath(); ctx.fill();
+      ctx.restore();
+      return;
+    }
     ctx.strokeStyle = "rgba(255,150,50,.55)"; ctx.lineWidth = 9; ctx.lineCap = "round";
     ctx.beginPath(); ctx.moveTo(s.x-ux*46, s.y-uy*46); ctx.lineTo(s.x,s.y); ctx.stroke();
     ctx.strokeStyle = "rgba(255,220,150,.85)"; ctx.lineWidth = 4;
@@ -4020,9 +4174,11 @@ function knockOut(victim, attacker){
 }
 function gunSound(type, x){
   var pan = panFor(x===undefined ? W/2 : x);
-  var sampleVol = {pistol:1.0, ak:0.85, shotgun:1.05, sniper:1.0, tank:0.8, knife:0.8}[type];
-  if(sampleVol && playSample(type, pan, sampleVol*rnd(0.92,1.05),
-                              rnd(0.94,1.06), type==="sniper"?0.2:0.1,
+  var sampleVol = {pistol:1.0, ak:0.85, shotgun:1.05, sniper:1.0, tank:0.8, knife:0.8,
+                   minigun:0.72, dual:0.92, rpg:0.85}[type];
+  var sampleName = type==="minigun" ? "ak" : type==="dual" ? "pistol" : type==="rpg" ? "tank" : type;
+  if(sampleVol && playSample(sampleName, pan, sampleVol*rnd(0.92,1.05),
+                              (type==="minigun"?0.82:type==="rpg"?0.9:1)*rnd(0.94,1.06), type==="sniper"?0.2:0.1,
                               type==="sniper"?0.1:0)){
     /* real recordings have a huge transient and a quiet body: a soft
        generated thump underneath gives phone speakers the punch */
@@ -4030,6 +4186,12 @@ function gunSound(type, x){
     else if(type==="ak") sfxSub(pan, 0, 145, 62, 0.11, 0.045);
     else if(type==="shotgun") sfxSub(pan, 0, 112, 45, 0.3, 0.075);
     else if(type==="sniper") sfxSub(pan, 0, 140, 50, 0.35, 0.06);
+    else if(type==="minigun") sfxSub(pan, 0, 128, 54, 0.1, 0.04);
+    else if(type==="dual") sfxSub(pan, 0, 155, 66, 0.13, 0.045);
+    else if(type==="rpg"){ /* rocket whoosh under the launch boom */
+      sfxNoise({dur:0.55, vol:0.07, type:"bandpass", freq:480, freq2:1900, q:0.8, pan:pan, attack:0.03, rev:0.25});
+      sfxSub(pan, 0, 92, 36, 0.45, 0.08);
+    }
     return;
   }
   var v = rnd(0.93,1.07), vol = rnd(0.92,1.05); /* no two shots identical */
@@ -4078,6 +4240,32 @@ function gunSound(type, x){
              pan:pan, delay:0.02, rev:0.2}); /* steel shing */
     sfxNoise({dur:0.12, vol:0.028*vol, type:"bandpass", freq:2400*v, freq2:700, q:1.1,
               pan:pan, delay:0.055, attack:0.012});
+  } else if(type==="minigun"){
+    sfxCrack(pan, 0, 0.06*vol, 1900*v);
+    sfxNoise({dur:0.09, vol:0.095*vol, type:"lowpass", freq:3000*v, freq2:680,
+              pan:pan, attack:0.001, rev:0.14});
+    sfxSub(pan, 0, 132*v, 58, 0.09, 0.05*vol);
+    sfxTone({freq:840*v, freq2:620, dur:0.07, type:"sawtooth", vol:0.008, pan:pan}); /* barrel spin whine */
+  } else if(type==="dual"){
+    sfxCrack(pan, 0, 0.08*vol, 1750*v);
+    sfxNoise({dur:0.15, vol:0.115*vol, type:"lowpass", freq:4200*v, freq2:950,
+              pan:pan, attack:0.001, rev:0.2});
+    sfxSub(pan, 0, 168*v, 70, 0.12, 0.06*vol);
+    sfxCrack(pan, 0.045, 0.07*vol, 1600*v); /* second pistol a beat later */
+    sfxNoise({dur:0.13, vol:0.09*vol, type:"lowpass", freq:3800*v, freq2:880,
+              pan:pan, delay:0.045, attack:0.001, rev:0.2});
+  } else if(type==="bow"){
+    sfxTone({freq:190*v, freq2:96, dur:0.16, type:"triangle", vol:0.055*vol, pan:pan, attack:0.002, rev:0.18}); /* string twang */
+    sfxNoise({dur:0.22, vol:0.035*vol, type:"bandpass", freq:900*v, freq2:2400, q:1.4,
+              pan:pan, attack:0.01, rev:0.15}); /* arrow hiss */
+    sfxClick(pan, 0, 0.025, 2600*v);
+  } else if(type==="rpg"){
+    sfxCrack(pan, 0, 0.085*vol, 760*v);
+    sfxNoise({dur:0.7, vol:0.17*vol, type:"lowpass", freq:1100*v, freq2:150,
+              pan:pan, attack:0.002, rev:0.45, echo:0.15});
+    sfxNoise({dur:0.6, vol:0.075*vol, type:"bandpass", freq:460*v, freq2:2000, q:0.8,
+              pan:pan, attack:0.035, rev:0.25}); /* rocket motor whoosh */
+    sfxSub(pan, 0, 82*v, 31, 0.6, 0.115*vol);
   }
 }
 function fireWeapon(b, enemy){
@@ -4100,19 +4288,20 @@ function fireWeapon(b, enemy){
   b.aimAngle = angLerp(b.aimAngle, baseAng, 0.8);
   var md = b.r + wpn.muzzle;
   var mx = b.x + Math.cos(baseAng)*md;
-  var my = b.y + Math.sin(baseAng)*md + (b.weapon==="tank" ? b.r*0.35 : b.r*0.18);
+  var my = b.y + Math.sin(baseAng)*md + ((b.weapon==="tank"||b.weapon==="rpg") ? b.r*0.35 : b.r*0.18);
   battle.volleySeq++;
   var volley = battle.volleySeq;
-  if(b.weapon==="tank"){
+  if(b.weapon==="tank" || b.weapon==="rpg"){
     battle.shells.push({
-      x:mx, y:my, owner:b,
-      vx:Math.cos(baseAng+(Math.random()-0.5)*0.03)*wpn.bulletSpeed,
-      vy:Math.sin(baseAng+(Math.random()-0.5)*0.03)*wpn.bulletSpeed-1.4
+      x:mx, y:my, owner:b, weapon:b.weapon,
+      vx:Math.cos(baseAng+(Math.random()-0.5)*(b.weapon==="rpg"?0.06:0.03))*wpn.bulletSpeed,
+      vy:Math.sin(baseAng+(Math.random()-0.5)*(b.weapon==="rpg"?0.06:0.03))*wpn.bulletSpeed-(b.weapon==="rpg"?0.4:1.4)
     });
-    burst(mx,my,["#ffb03a","#ff6b3a","#ffffff"],18,5.5);
+    burst(mx,my,["#ffb03a","#ff6b3a","#ffffff"],b.weapon==="rpg"?24:18,5.5);
+    if(b.weapon==="rpg") dustPuff(mx-Math.cos(baseAng)*30,my-Math.sin(baseAng)*30,8,"rgba(170,170,175,"); /* backblast */
     battle.shake = Math.min(15,battle.shake+6);
-    if(Math.random()<0.45) say(t("tankFire", {name:b.name}));
-  } else {
+    if(b.weapon==="tank" && Math.random()<0.45) say(t("tankFire", {name:b.name}));
+  } else if(wpn.kind==="gun") {
     for(var i=0;i<wpn.pellets;i++){
       var a = baseAng + (Math.random()*2-1)*wpn.spread;
       var sp = wpn.bulletSpeed*(0.92+Math.random()*0.16);
@@ -4129,29 +4318,31 @@ function fireWeapon(b, enemy){
       life:0.8, col:"#e8b93a", r:2.6, rect:true, rot:Math.random()*3
     });
   }
-  if(b.weapon==="grenade"){
+  if(b.weapon==="grenade" || b.weapon==="sticky"){
     /* thrown from any distance now: longer throws fly faster with a
        longer fuse so a far lob can actually reach (and can still land
-       back on the thrower at close range) */
+       back on the thrower at close range). The sticky bomb glues
+       itself to the first fighter or wall it touches. */
     var throwSpd = clamp(dist/40, 5.6, 20);
     battle.grenades.push({
       x:b.x+Math.cos(baseAng)*(b.r+16), y:b.y+Math.sin(baseAng)*(b.r+16),
       vx:Math.cos(baseAng)*throwSpd + b.vx*0.42,
       vy:Math.sin(baseAng)*throwSpd + b.vy*0.42,
-      h:26, vh:5.4, owner:b, fuse:clamp(1050+dist*0.35, 1100, 1750),
+      h:26, vh:5.4, owner:b, sticky:b.weapon==="sticky", stuckTo:null, age:0,
+      fuse:b.weapon==="sticky" ? clamp(1250+dist*0.3, 1300, 1900) : clamp(1050+dist*0.35, 1100, 1750),
       beep:0, rot:Math.random()*Math.PI*2
     });
     b.recoil = 90;
     b.vx -= Math.cos(baseAng)*0.9;
     b.vy -= Math.sin(baseAng)*0.9;
     grenadeThrowSound(panFor(b.x)); /* pin pulled, away it goes */
-    if(Math.random()<0.5) say(t("grenadeThrow", {name:b.name}));
+    if(b.weapon==="grenade" && Math.random()<0.5) say(t("grenadeThrow", {name:b.name}));
     battle.shots++;
     b.weapon = "unarmed"; b.ammo = 0; b.weaponHoldMs = 0; b.cooldown = 420;
     return;
   }
   b.muzzle = 75; b.recoil = 120; b.muzzleWeapon = b.weapon;
-  var kick = (b.weapon==="tank" ? 3.4 : (b.weapon==="shotgun"||b.weapon==="sniper") ? 2.6 : b.weapon==="ak" ? 0.45 : 0.8)/ballMass(b);
+  var kick = (b.weapon==="tank" ? 3.4 : b.weapon==="rpg" ? 2.9 : (b.weapon==="shotgun"||b.weapon==="sniper") ? 2.6 : b.weapon==="minigun" ? 0.32 : b.weapon==="bow" ? 0.35 : b.weapon==="ak" ? 0.45 : 0.8)/ballMass(b);
   b.vx -= Math.cos(baseAng)*kick;
   b.vy -= Math.sin(baseAng)*kick;
   gunSound(b.weapon, b.x);
@@ -4160,34 +4351,49 @@ function fireWeapon(b, enemy){
   b.cooldown = wpn.fireRate*(0.85+Math.random()*0.3)*(b.rage?0.85:1);
   if(b.ammo<=0) emptyWeapon(b);
 }
+/* One explosion look for grenade/sticky/shell/RPG: white-hot core,
+   fireball, sparks, smoke, shockwave rings, scorch stain. Particle
+   counts stay capped so phones keep full speed. */
+function explosionFx(x, y, scale){
+  scale = scale || 1;
+  burst(x,y,["#ffffff","#fff3c4"],Math.round(10*scale),5.5*scale);            /* core flash */
+  burst(x,y,["#ffb03a","#ff6b3a","#ff3b4e","#ffd34d"],Math.round(34*scale),9.5*scale); /* fireball */
+  burst(x,y,["#ffe9b0","#ffc531"],Math.round(16*scale),13*scale);             /* fast sparks */
+  burst(x,y,["#4a4a44","#6a6a62","#8a8a80"],Math.round(12*scale),4.6*scale);  /* smoke chunks */
+  dustPuff(x,y,Math.round(11*scale),"rgba(140,132,120,");
+  ring(x,y,"#ffb03a",215*scale);
+  ring(x,y,"#ffffff",135*scale);
+  ring(x,y,"rgba(255,107,58,.85)",300*scale);                                 /* shockwave */
+  battle.splatters.push({x:x,y:y,life:0.55,col:"rgba(38,32,28,.85)",blobs:[{dx:0,dy:0,r:52*scale,rot:0.3},{dx:26*scale,dy:10*scale,r:30*scale,rot:1.1},{dx:-28*scale,dy:12*scale,r:26*scale,rot:2.0}],scorch:true});
+  if(battle.splatters.length>26) battle.splatters.splice(0,battle.splatters.length-26);
+}
 function explodeShell(s){
-  burst(s.x,s.y,["#ffb03a","#ff3b4e","#ffffff","#ffd34d"],46,8.5);
-  ring(s.x,s.y,"#ffb03a",175);
-  ring(s.x,s.y,"#ffffff",115);
-  battle.shake = Math.min(18,battle.shake+10);
-  explosionSound(panFor(s.x), 0.92);
+  var wpn = WEAPONS[s.weapon] || WEAPONS.tank;
+  var isRpg = s.weapon==="rpg";
+  explosionFx(s.x, s.y, isRpg ? 1.18 : 1.0);
+  battle.shake = Math.min(19,battle.shake+(isRpg?12:10));
+  battle.hitstop = Math.max(battle.hitstop, isRpg?60:45);
+  explosionSound(panFor(s.x), isRpg ? 1.12 : 0.98);
+  var R = isRpg ? 198 : 178;
   battle.balls.forEach(function(b){
-    if(b.alive && b!==s.owner && Math.hypot(b.x-s.x,b.y-s.y)<170){
+    if(b.alive && b!==s.owner && Math.hypot(b.x-s.x,b.y-s.y)<R){
       var d = Math.hypot(b.x-s.x,b.y-s.y);
-      var fall = clamp(1-d/170,0,1);
+      var fall = clamp(1-d/R,0,1);
       var a = Math.atan2(b.y-s.y,b.x-s.x);
-      var push = (3+fall*8)/ballMass(b);
+      var push = (3+fall*8.5)/ballMass(b);
       b.vx += Math.cos(a)*push; b.vy += Math.sin(a)*push-1.6;
       squashBall(b,a,6+fall*8);
-      dealDamage(s.owner, b, WEAPONS.tank.damage*(0.45+fall*0.65), {});
+      dealDamage(s.owner, b, wpn.damage*(0.45+fall*0.65), {});
     }
   });
 }
 function explodeGrenade(g){
-  burst(g.x,g.y,["#ffb03a","#ff3b4e","#ffffff","#ffd34d"],38,9.5);
-  burst(g.x,g.y,["#5a5a52","#8a8a80"],14,5.5);
-  dustPuff(g.x,g.y,13,"rgba(150,145,135,");
-  ring(g.x,g.y,"#ffb03a",205);
-  ring(g.x,g.y,"#ffffff",130);
-  battle.shake = Math.min(19,battle.shake+11);
-  battle.hitstop = Math.max(battle.hitstop,55);
-  explosionSound(panFor(g.x), 1.05);
-  var R = 192;
+  var big = g.sticky ? 1.22 : 1.08; /* sticky bomb hits harder */
+  explosionFx(g.x, g.y, big);
+  battle.shake = Math.min(20,battle.shake+(g.sticky?13:11));
+  battle.hitstop = Math.max(battle.hitstop,g.sticky?70:58);
+  explosionSound(panFor(g.x), g.sticky ? 1.22 : 1.1);
+  var R = g.sticky ? 218 : 198;
   battle.balls.forEach(function(b){
     if(!b.alive) return;
     var d = Math.hypot(b.x-g.x,b.y-g.y);
@@ -4197,7 +4403,7 @@ function explodeGrenade(g){
     var push = (3.5+fall*9.5)/ballMass(b);
     b.vx += Math.cos(a)*push; b.vy += Math.sin(a)*push-1.2;
     squashBall(b,a,6+fall*9);
-    var dmg = 9 + fall*23;
+    var dmg = (g.sticky ? 11 : 9) + fall*(g.sticky ? 27 : 24);
     if(b===g.owner){
       floater(b.x,b.y-b.r-96,t("ownGrenade"),"#ff3b4e",34);
       say(t("ownGrenadeSay", {name:b.name}));
@@ -4221,7 +4427,7 @@ function drawGrenades(t){
       ctx.beginPath(); ctx.arc(g.x,g.y-lift-16,14,0,Math.PI*2);
       ctx.fillStyle = "rgba(255,60,60,.30)"; ctx.fill();
     }
-    drawItemIcon("grenade", g.x, g.y-lift, 0.92+lift*0.0035, g.rot);
+    drawItemIcon(g.sticky ? "sticky" : "grenade", g.x, g.y-lift, 0.92+lift*0.0035, g.stuckTo ? 0 : g.rot);
     if(blink){
       ctx.beginPath(); ctx.arc(g.x+9,g.y-lift-25,4.6,0,Math.PI*2);
       ctx.fillStyle = "#ff2a2a"; ctx.fill();
@@ -4591,10 +4797,13 @@ function step(dt){
 
   /* tank shells */
   battle.shells = battle.shells.filter(function(sh){
-    sh.vy += 0.05*f;
+    sh.vy += (sh.weapon==="rpg" ? 0.008 : 0.05)*f; /* rocket flies flat */
     sh.x += sh.vx*f; sh.y += sh.vy*f;
     battle.particles.push({x:sh.x,y:sh.y,vx:0,vy:0,life:0.45,col:"#ffb03a",r:3,rect:false,rot:0,glow:true,grav:0,decay:0.05});
-    if(Math.random()<0.4) dustPuff(sh.x-sh.vx*1.4, sh.y-sh.vy*1.4, 1, "rgba(170,170,175,");
+    if(sh.weapon==="rpg"){
+      battle.particles.push({x:sh.x-sh.vx*0.9,y:sh.y-sh.vy*0.9,vx:-sh.vx*0.08,vy:-sh.vy*0.08,life:0.5,col:"#ff6b3a",r:4.2,rect:false,rot:0,glow:true,grav:0,decay:0.07});
+      if(Math.random()<0.75) dustPuff(sh.x-sh.vx*1.7, sh.y-sh.vy*1.7, 1, "rgba(175,175,180,");
+    } else if(Math.random()<0.4) dustPuff(sh.x-sh.vx*1.4, sh.y-sh.vy*1.4, 1, "rgba(170,170,175,");
     var hit = false;
     battle.balls.forEach(function(b){
       if(b.alive && b!==sh.owner && Math.hypot(b.x-sh.x,b.y-sh.y)<b.r+10) hit = true;
@@ -4610,6 +4819,30 @@ function step(dt){
   /* grenades: arc, bounce, roll a little, then explode on the fuse */
   battle.grenades = battle.grenades.filter(function(g){
     g.fuse -= dt;
+    g.age = (g.age||0) + dt;
+    if(g.sticky && g.stuckTo){
+      if(g.stuckTo.alive){ g.x = g.stuckTo.x + (g.stickDx||0); g.y = g.stuckTo.y + (g.stickDy||0); g.h = 18; }
+      if(g.fuse<=0){ explodeGrenade(g); return false; }
+      g.beep -= dt;
+      if(g.beep<=0 && g.fuse>0){ g.beep = g.fuse<420 ? 120 : 260; grenadeBeepSound(panFor(g.x)); }
+      return true;
+    }
+    if(g.sticky && g.age>180){
+      var stuck = null;
+      battle.balls.forEach(function(bb){
+        if(bb.alive && bb!==g.owner && Math.hypot(bb.x-g.x,bb.y-g.y) < bb.r+14) stuck = bb;
+      });
+      if(stuck){
+        g.stuckTo = stuck;
+        g.stickDx = (g.x-stuck.x)*0.55; g.stickDy = (g.y-stuck.y)*0.55 - stuck.r*0.25;
+        g.vx = 0; g.vy = 0; g.vh = 0; g.h = 18;
+        g.fuse = Math.min(g.fuse, 950); /* stuck: short fuse, panic! */
+        ring(g.x,g.y,"#ff3b4e",70);
+        floater(stuck.x, stuck.y-stuck.r-92, "!", "#ff3b4e", 40);
+        grenadeBeepSound(panFor(g.x));
+        return true;
+      }
+    }
     g.beep -= dt;
     if(g.beep<=0 && g.fuse>0){
       g.beep = g.fuse<420 ? 140 : g.fuse<800 ? 300 : 520;
@@ -4633,10 +4866,16 @@ function step(dt){
     g.x += g.vx*f; g.y += g.vy*f;
     g.rot += (g.vx*0.02+0.06)*f;
     var gl=COURT.x+18, gr=COURT.x+COURT.w-18, gt=COURT.y+18, gb=COURT.y+COURT.h-18;
-    if(g.x<gl){ g.x=gl; g.vx=Math.abs(g.vx)*0.58; }
-    if(g.x>gr){ g.x=gr; g.vx=-Math.abs(g.vx)*0.58; }
-    if(g.y<gt){ g.y=gt; g.vy=Math.abs(g.vy)*0.58; }
-    if(g.y>gb){ g.y=gb; g.vy=-Math.abs(g.vy)*0.58; }
+    if(g.sticky && (g.x<gl||g.x>gr||g.y<gt||g.y>gb)){
+      g.x=clamp(g.x,gl,gr); g.y=clamp(g.y,gt,gb);
+      g.vx=0; g.vy=0; g.vh=0; g.h=6; g.stuckWall=true;
+      g.fuse = Math.min(g.fuse, 1100);
+    } else {
+      if(g.x<gl){ g.x=gl; g.vx=Math.abs(g.vx)*0.58; }
+      if(g.x>gr){ g.x=gr; g.vx=-Math.abs(g.vx)*0.58; }
+      if(g.y<gt){ g.y=gt; g.vy=Math.abs(g.vy)*0.58; }
+      if(g.y>gb){ g.y=gb; g.vy=-Math.abs(g.vy)*0.58; }
+    }
     battle.obstacles.forEach(function(o){
       var c = obstacleClosest(o,g.x,g.y);
       if(c.dist<16){
