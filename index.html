@@ -225,6 +225,11 @@
   .vs-mid .timer{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(22px,4.4vw,32px);text-shadow:0 2px 12px rgba(0,0,0,.65)}
   .vs-mid .series{display:block;color:var(--gold);font-size:16px;letter-spacing:.08em;font-weight:700;white-space:nowrap;margin-top:3px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
   .vs-mid .mapname{display:block;color:#c4cede;font-size:13px;letter-spacing:.22em;font-weight:700;text-transform:uppercase;margin-top:3px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+  .speed-controls{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:6px}
+  .speed-controls button{width:36px;height:32px;min-height:32px;padding:0;border-radius:9px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:20px;font-weight:900;line-height:1}
+  .speed-controls button:active{background:rgba(255,255,255,.24)}
+  .speed-controls button:disabled{opacity:.35}
+  .speed-value{min-width:42px;color:#fff;font-family:"Archivo",sans-serif;font-size:15px;font-weight:900;text-align:center}
   .combo-pill{
     position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:5;
     background:rgba(35,26,0,.88);border:1px solid var(--gold);color:var(--gold);
@@ -234,7 +239,7 @@
   .combo-pill.show{opacity:1}
   .match-controls{
     position:absolute;left:50%;transform:translate(-50%,14px);z-index:8;
-    bottom:calc(110px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    bottom:calc(150px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     display:flex;gap:9px;flex-wrap:wrap;justify-content:center;max-width:96vw;
     opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
   }
@@ -364,6 +369,11 @@
       <span class="timer" id="vsTimer">0:00</span>
       <span class="series" id="seriesScore">Series 0–0</span>
       <span class="mapname" id="mapName">Classic White</span>
+      <div class="speed-controls" aria-label="Battle speed">
+        <button id="slowBtn" type="button" aria-label="Slow down">−</button>
+        <span class="speed-value" id="speedValue">1x</span>
+        <button id="fastBtn" type="button" aria-label="Speed up">+</button>
+      </div>
     </div>
     <div class="vs-side right">
       <div class="nm" id="vsNameR">Duhok</div>
@@ -377,7 +387,6 @@
 
   <div class="match-controls" id="matchControls">
     <button id="pauseBtn">Pause</button>
-    <button id="speedBtn">Speed: 1x</button>
     <button id="soundBtn" class="on">Sound: On</button>
   </div>
 
@@ -1153,6 +1162,24 @@ var battle = {
   hits:0, shots:0, pickups:0, combo:0, comboBy:null, comboTimer:0,
   volleySeq:0, lastIds:[]
 };
+var SPEED_STEPS = [0.5, 0.75, 1, 1.5, 2];
+function setBattleSpeed(speed){
+  var nearest = SPEED_STEPS[0];
+  SPEED_STEPS.forEach(function(step){
+    if(Math.abs(step-speed) < Math.abs(nearest-speed)) nearest = step;
+  });
+  battle.speed = nearest;
+  var label = (nearest % 1 === 0 ? nearest.toFixed(0) : nearest.toFixed(2).replace(/0$/,"")) + "x";
+  document.getElementById("speedValue").textContent = label;
+  document.getElementById("slowBtn").disabled = nearest === SPEED_STEPS[0];
+  document.getElementById("fastBtn").disabled = nearest === SPEED_STEPS[SPEED_STEPS.length-1];
+}
+function changeBattleSpeed(direction){
+  var index = SPEED_STEPS.indexOf(battle.speed);
+  if(index < 0) index = SPEED_STEPS.indexOf(1);
+  index = clamp(index + direction, 0, SPEED_STEPS.length-1);
+  setBattleSpeed(SPEED_STEPS[index]);
+}
 
 /* ============================== ARENAS / MAPS ==============================
    Obstacles are solid: balls bounce off them, bullets stop on them.
@@ -3155,6 +3182,7 @@ function startBattle(ids){
   spawn(ids,false);
   battle.running=false; battle.paused=false; battle.celebrating=false;
   battle.counting=true; battle.lastTs=0;
+  setBattleSpeed(1);
   var pauseBtn = document.getElementById("pauseBtn");
   pauseBtn.disabled=false; pauseBtn.textContent="Pause";
   document.getElementById("comboPill").classList.remove("show");
@@ -3348,10 +3376,11 @@ document.getElementById("pauseBtn").addEventListener("click", function(){
   this.textContent = battle.paused ? "Resume" : "Pause";
   showMatchControls();
 });
-document.getElementById("speedBtn").addEventListener("click", function(){
-  battle.speed = battle.speed===1 ? 1.6 : battle.speed===1.6 ? 0.6 : 1;
-  this.textContent = "Speed: "+battle.speed+"x";
-  showMatchControls();
+document.getElementById("slowBtn").addEventListener("click", function(){
+  changeBattleSpeed(-1);
+});
+document.getElementById("fastBtn").addEventListener("click", function(){
+  changeBattleSpeed(1);
 });
 /* Tap the match to reveal controls briefly — otherwise it is just the match. */
 document.getElementById("matchScreen").addEventListener("click", function(e){
