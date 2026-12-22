@@ -406,7 +406,7 @@
 
   /* ================= STICKMAN PLAY ================= */
   .mode-btn[data-branch="play"] .mode-icon{background:rgba(255,59,78,.14);color:#ff8291;border-color:rgba(255,59,78,.55)}
-  .stick-pick{max-width:1080px;margin:0 auto;padding:16px 16px calc(118px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .stick-pick{width:100%;max-width:1280px;margin:0 auto;padding:16px 16px calc(118px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
   .stick-pick h1{font-family:"Archivo",sans-serif;font-weight:900;text-transform:uppercase;text-align:center;font-size:clamp(34px,8vw,56px);margin:10px 0 18px;line-height:.95}
   .stick-pick h1 span{color:var(--gold)}
   .stick-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:0 0 16px}
@@ -428,6 +428,17 @@
     padding:13px 7px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);min-height:0}
   .stick-card:hover{border-color:#3d4c6e;transform:translateY(-2px)}
   .stick-card.on{border-color:var(--gold);background:rgba(245,185,33,.13);box-shadow:0 10px 30px rgba(245,185,33,.18)}
+  .stick-card{position:relative}
+  .stick-card.taken{opacity:.45;filter:grayscale(.75);cursor:not-allowed}
+  .stick-card.taken:hover{border-color:var(--line);transform:none}
+  .stick-card .lock{position:absolute;top:8px;inset-inline-end:8px;width:30px;height:30px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(8,11,18,.82);
+    border:1.5px solid rgba(255,255,255,.45);box-shadow:0 6px 16px rgba(0,0,0,.5)}
+  .stick-card .taken-label{font-family:"Archivo",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:#ffb3ba;line-height:1}
+  .pick-room-code{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 14px;color:var(--muted);
+    font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:14px}
+  .pick-room-code b{font-family:"Archivo",sans-serif;font-weight:900;color:var(--gold);font-size:24px;letter-spacing:.18em}
   .stick-card .art{width:74px;height:74px;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;flex:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.55))}
   .stick-card .art img,.stick-card .art canvas{width:100%;height:100%;object-fit:contain;display:block}
   .stick-card .nm{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.03em;text-align:center;line-height:1.15}
@@ -540,6 +551,16 @@
     font-size:clamp(26px,7vw,38px);margin:0;line-height:1.05}
   .stick-rotate p{color:var(--muted);font-weight:600;font-size:18px;margin:0;max-width:340px;line-height:1.35}
   .stick-rotate .btn-ghost{min-height:52px;padding:0 30px;border-radius:999px;margin-top:6px}
+  /* online portrait: small non-blocking banner, the match keeps running */
+  .stick-rotate.mini{inset:auto;top:calc(64px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);
+    flex-direction:row;gap:10px;padding:8px 14px;border-radius:999px;width:max-content;max-width:94vw;
+    background:rgba(4,6,12,.78);border:1px solid rgba(245,185,33,.5)}
+  .stick-rotate.mini .phone-wrap{width:34px;height:34px;flex:none}
+  .stick-rotate.mini .phone{width:16px;height:28px}
+  .stick-rotate.mini .arrows{display:none}
+  .stick-rotate.mini h2{font-size:16px;white-space:nowrap}
+  .stick-rotate.mini p{display:none}
+  .stick-rotate.mini .btn-ghost{min-height:36px;padding:0 16px;margin-top:0;font-size:15px}
   /* landscape phones: compact HUD, sticks sized to height, notch-safe */
   @media (orientation:landscape) and (max-height:560px){
     .stick-arena{--sb:min(32vh,126px);--ab:clamp(50px,15.5vh,64px)}
@@ -606,12 +627,19 @@
   .mode-btn[data-diff="easy"] .mode-icon{background:rgba(46,224,111,.14);color:#5eeaa0;border-color:rgba(46,224,111,.55)}
   .mode-btn[data-diff="hard"] .mode-icon{background:rgba(255,59,78,.14);color:#ff8291;border-color:rgba(255,59,78,.55)}
   .mode-btn.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(245,185,33,.16),var(--panel))}
-  .lobby{max-width:780px;margin:0 auto;padding:16px 16px calc(44px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    display:flex;flex-direction:column;min-height:100dvh}
+  .lobby{width:100%;max-width:1180px;margin:0 auto;
+    padding:16px calc(16px + env(safe-area-inset-right,0px)) calc(30px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))) calc(16px + env(safe-area-inset-left,0px));
+    display:flex;flex-direction:column;min-height:100dvh;
+    background:radial-gradient(760px 420px at 50% -60px,rgba(46,224,111,.10),transparent 70%),
+               radial-gradient(620px 420px at 92% 108%,rgba(63,140,255,.10),transparent 70%)}
   .lobby h1{font-family:"Archivo",sans-serif;font-weight:900;text-transform:uppercase;text-align:center;
     font-size:clamp(40px,9vw,64px);margin:14px 0 8px;line-height:.95}
   .lobby h1 span{color:var(--gold)}
-  .lobby-box{margin:auto 0;padding:22px 0;display:flex;flex-direction:column;gap:16px}
+  .lobby-box{margin:auto 0;padding:22px;display:flex;flex-direction:column;gap:16px;
+    background:linear-gradient(180deg,rgba(23,30,44,.88),rgba(13,17,27,.92));
+    border:1.5px solid rgba(255,255,255,.10);border-radius:28px;
+    box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+  @media (max-width:560px){.lobby-box{padding:16px 14px;border-radius:22px}}
   .lobby-box>.btn-start{width:100%}
   .lobby-or{display:flex;align-items:center;gap:14px;color:var(--muted);font-weight:700;
     text-transform:uppercase;letter-spacing:.2em;font-size:14px}
@@ -629,15 +657,30 @@
     font-size:clamp(46px,13vw,76px);letter-spacing:.16em;line-height:1.05;text-shadow:0 0 38px rgba(245,185,33,.3)}
   .lobby-copy{align-self:center;min-height:52px;padding:0 28px;border-radius:999px;font-size:18px;
     display:inline-flex;align-items:center;gap:10px}
-  .lobby-players{display:flex;flex-direction:column;gap:9px}
-  .lobby-player{display:flex;align-items:center;gap:13px;background:linear-gradient(180deg,var(--panel2),var(--panel));
-    border:2px solid var(--line);border-radius:16px;padding:8px 16px 8px 9px}
-  .lobby-player.me{border-color:rgba(53,208,255,.7)}
-  .lobby-player .art{width:52px;height:52px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
-    filter:drop-shadow(0 5px 10px rgba(0,0,0,.5))}
+  .lobby-players{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:760px){.lobby-players{grid-template-columns:repeat(2,1fr)}}
+  .lobby-player{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:2px solid var(--line);border-radius:20px;padding:16px 10px 13px;min-height:168px;position:relative}
+  .lobby-player.me{border-color:rgba(53,208,255,.75);box-shadow:0 0 0 2px rgba(53,208,255,.18),0 16px 36px rgba(0,0,0,.4)}
+  .lobby-player.is-ready{border-color:rgba(46,224,111,.8);box-shadow:0 0 0 2px rgba(46,224,111,.16),0 16px 36px rgba(0,0,0,.4)}
+  .lobby-player.empty{border-style:dashed;opacity:.55;justify-content:center}
+  .lobby-player .art{width:74px;height:74px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+    filter:drop-shadow(0 8px 16px rgba(0,0,0,.55))}
   .lobby-player .art img,.lobby-player .art canvas{width:100%;height:100%;object-fit:contain;display:block}
-  .lobby-player .nm{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:19px;flex:1;min-width:0;
+  .lobby-player .nm{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:17px;max-width:100%;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lobby-player .slot-empty-art{width:74px;height:74px;border-radius:50%;border:2.5px dashed rgba(255,255,255,.35);
+    display:flex;align-items:center;justify-content:center;color:var(--muted)}
+  .lobby-player .badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  .lobby-badge.ready{background:rgba(46,224,111,.16);color:#5eeaa0;border-color:rgba(46,224,111,.6);
+    display:inline-flex;align-items:center;gap:5px}
+  .lobby-badge.notready{background:rgba(255,255,255,.06);color:var(--muted);border-color:rgba(255,255,255,.18);
+    display:inline-flex;align-items:center;gap:5px}
+  .lobby-ready-btn{background:linear-gradient(180deg,#3df07f,#1db954);color:#04160a;border:2px solid rgba(94,234,160,.8);
+    font-family:"Archivo",sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.06em;
+    box-shadow:0 14px 36px rgba(46,224,111,.30)}
+  .lobby-ready-btn.is-ready{background:rgba(46,224,111,.14);color:#5eeaa0;box-shadow:none}
   .lobby-badge{font-family:"Archivo",sans-serif;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
     padding:4px 11px;border-radius:999px;background:rgba(245,185,33,.16);color:var(--gold);border:1px solid rgba(245,185,33,.55)}
   .lobby-badge.you{background:rgba(53,208,255,.14);color:#8ce8ff;border-color:rgba(53,208,255,.55)}
@@ -656,8 +699,9 @@
     .lobby h1{font-size:34px;margin:6px 0 2px}
     .lobby-box{gap:11px;padding:12px 0}
     .room-code{font-size:44px}
-    .lobby-player{padding:5px 13px 5px 7px}
-    .lobby-player .art{width:40px;height:40px}
+    .lobby-player{padding:9px 8px;min-height:118px;gap:4px}
+    .lobby-player .art,.lobby-player .slot-empty-art{width:46px;height:46px}
+    .lobby-player .nm{font-size:14px}
     .lobby-actions .btn-ghost,.lobby-actions .btn-start{min-height:52px}
     .lobby-code-input,.lobby-joinrow .btn-ghost{min-height:52px}
   }
@@ -933,6 +977,10 @@
         <span class="lobby-fighter-art" id="lobbyFighterArt" aria-hidden="true"></span>
         <span id="lobbyFighterLabel">Change Fighter</span>
       </button>
+      <button class="btn-ghost lobby-ready-btn" id="lobbyReadyBtn" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+        <span id="lobbyReadyLabel">Ready</span>
+      </button>
       <button class="btn-start" id="lobbyStartBtn" type="button">Start Battle</button>
     </div>
   </div>
@@ -947,6 +995,7 @@
     <span class="spacer"></span>
   </div>
   <h1 id="stickPickTitle">Choose Your <span>Fighter</span></h1>
+  <div class="pick-room-code" id="pickRoomCode" hidden><span id="pickRoomCodeLabel">Room Code</span><b id="pickRoomCodeText" dir="ltr">-----</b></div>
   <div class="stick-tools">
     <input class="stick-search" id="stickSearch" type="search" autocomplete="off" placeholder="Search...">
     <div class="stick-tabs">
@@ -5982,23 +6031,23 @@ var SX = {
   en:{sim:"Simulator", simSub:"1V1 · Tournament · Free For All", play:"Play", playSub:"Stickman — you fight",
       chooseFighter:"Choose Your <span>Fighter</span>", search:"Search...", arena:"Arena", fighters:"Fighters",
       move:"Move", aimFire:"Aim · Fire", jump:"Jump", block:"Block", throwW:"Throw", you:"You",
-      rotateT:"Rotate Your Phone", rotateS:"Turn your phone sideways for the full arena and better controls.", playAnyway:"Play Anyway", rooftop:"Rooftop", online:"Online", onlineSub:"Room code \u00b7 invite link", offline:"Offline", offlineSub:"Vs computer", createRoom:"Create Room", joinRoom:"Join", or:"or", roomCode:"Room Code", copyInvite:"Copy Invite Link", copied:"Invite link copied", players:"Players", host:"Host", waiting:"Waiting for players\u2026", needTwo:"Need at least 2 players", connecting:"Connecting\u2026", connFailed:"Connection failed \u2014 try again", roomFull:"Room is full", hostLeft:"Host left the match", matchLive:"Match in progress \u2014 you join the next one", waitingHost:"Waiting for the host\u2026", done:"Done", lobbyTitle:"Online <span>Room</span>", connLost:"Connection lost", changeFighter:"Change Fighter", playerJoined:"A player joined", playerLeft:"A player left", diffTitle:"Difficulty", easy:"Easy", easySub:"Slow bots \u00b7 weak aim", normal:"Normal", normalSub:"Balanced bots", hard:"Hard", hardSub:"Fast bots \u00b7 deadly aim"},
+      rotateT:"Rotate Your Phone", rotateS:"Turn your phone sideways for the full arena and better controls.", playAnyway:"Play Anyway", rooftop:"Rooftop", online:"Online", onlineSub:"Room code \u00b7 invite link", offline:"Offline", offlineSub:"Vs computer", createRoom:"Create Room", joinRoom:"Join", or:"or", roomCode:"Room Code", copyInvite:"Copy Invite Link", copied:"Invite link copied", players:"Players", host:"Host", waiting:"Waiting for players\u2026", needTwo:"Need at least 2 players", connecting:"Connecting\u2026", connFailed:"Connection failed \u2014 try again", roomFull:"Room is full", hostLeft:"Host left the match", matchLive:"Match in progress \u2014 you join the next one", waitingHost:"Waiting for the host\u2026", done:"Done", lobbyTitle:"Online <span>Room</span>", connLost:"Connection lost", changeFighter:"Change Fighter", playerJoined:"A player joined", playerLeft:"A player left", diffTitle:"Difficulty", easy:"Easy", easySub:"Slow bots \u00b7 weak aim", normal:"Normal", normalSub:"Balanced bots", hard:"Hard", hardSub:"Fast bots \u00b7 deadly aim", ready:"Ready", readyState:"Ready", notReady:"Not Ready", allReady:"Everyone is ready", waitingReady:"Waiting for ready {n}/{total}", skinTaken:"That fighter is taken", taken:"Taken", emptySlot:"Waiting\u2026"},
   ar:{sim:"Simulator", simSub:"1V1 · بطولة · الكل ضد الكل", play:"Play", playSub:"ستيك مان — أنت تقاتل",
       chooseFighter:"اختر <span>مقاتلك</span>", search:"ابحث...", arena:"الساحة", fighters:"المقاتلون",
       move:"حركة", aimFire:"تصويب · إطلاق", jump:"قفز", block:"صد", throwW:"رمي", you:"أنت",
-      rotateT:"دوّر جوالك", rotateS:"دوّر الجوال بالعرض عشان الساحة كاملة والتحكم أحسن.", playAnyway:"العب كذا", rooftop:"سطح", online:"أونلاين", onlineSub:"كود غرفة · رابط دعوة", offline:"أوفلاين", offlineSub:"ضد الكمبيوتر", createRoom:"إنشاء غرفة", joinRoom:"دخول", or:"أو", roomCode:"كود الغرفة", copyInvite:"نسخ رابط الدعوة", copied:"تم نسخ رابط الدعوة", players:"اللاعبون", host:"المضيف", waiting:"بانتظار اللاعبين…", needTwo:"يلزم لاعبين على الأقل", connecting:"جاري الاتصال…", connFailed:"فشل الاتصال — حاول مرة ثانية", roomFull:"الغرفة ممتلئة", hostLeft:"المضيف طلع من المباراة", matchLive:"في مباراة شغالة — تدخل اللي بعدها", waitingHost:"بانتظار المضيف…", done:"تم", lobbyTitle:"غرفة <span>أونلاين</span>", connLost:"انقطع الاتصال", changeFighter:"غيّر المقاتل", playerJoined:"دخل لاعب", playerLeft:"طلع لاعب", diffTitle:"الصعوبة", easy:"سهل", easySub:"خصوم أبطأ · تصويب ضعيف", normal:"عادي", normalSub:"خصوم متوازنون", hard:"صعب", hardSub:"خصوم سريعون · تصويب قاتل"},
+      rotateT:"دوّر جوالك", rotateS:"دوّر الجوال بالعرض عشان الساحة كاملة والتحكم أحسن.", playAnyway:"العب كذا", rooftop:"سطح", online:"أونلاين", onlineSub:"كود غرفة · رابط دعوة", offline:"أوفلاين", offlineSub:"ضد الكمبيوتر", createRoom:"إنشاء غرفة", joinRoom:"دخول", or:"أو", roomCode:"كود الغرفة", copyInvite:"نسخ رابط الدعوة", copied:"تم نسخ رابط الدعوة", players:"اللاعبون", host:"المضيف", waiting:"بانتظار اللاعبين…", needTwo:"يلزم لاعبين على الأقل", connecting:"جاري الاتصال…", connFailed:"فشل الاتصال — حاول مرة ثانية", roomFull:"الغرفة ممتلئة", hostLeft:"المضيف طلع من المباراة", matchLive:"في مباراة شغالة — تدخل اللي بعدها", waitingHost:"بانتظار المضيف…", done:"تم", lobbyTitle:"غرفة <span>أونلاين</span>", connLost:"انقطع الاتصال", changeFighter:"غيّر المقاتل", playerJoined:"دخل لاعب", playerLeft:"طلع لاعب", diffTitle:"الصعوبة", easy:"سهل", easySub:"خصوم أبطأ · تصويب ضعيف", normal:"عادي", normalSub:"خصوم متوازنون", hard:"صعب", hardSub:"خصوم سريعون · تصويب قاتل", ready:"جاهز", readyState:"جاهز", notReady:"مو جاهز", allReady:"الكل جاهز", waitingReady:"بانتظار الجاهزية {n}/{total}", skinTaken:"هذا المقاتل مأخوذ", taken:"مأخوذ", emptySlot:"بانتظار لاعب…"},
   ckb:{sim:"Simulator", simSub:"1V1 · پاڵەوانێتی · هەموو دژی هەموو", play:"Play", playSub:"ستیکمان — تۆ دەجەنگیت",
       chooseFighter:"جەنگاوەرەکەت <span>هەڵبژێرە</span>", search:"بگەڕێ...", arena:"گۆڕەپان", fighters:"جەنگاوەرەکان",
       move:"جوڵە", aimFire:"نیشانە · تەقە", jump:"بازدان", block:"بەرگری", throwW:"فڕێدان", you:"تۆ",
-      rotateT:"مۆبایلەکەت بسوڕێنە", rotateS:"مۆبایلەکەت بە ئاسۆیی بسوڕێنە بۆ گۆڕەپانی تەواو و کۆنترۆڵی باشتر.", playAnyway:"هەر یاری بکە", rooftop:"سەربان", online:"ئۆنلاین", onlineSub:"کۆدی ژوور · لینکی بانگهێشت", offline:"ئۆفلاین", offlineSub:"دژی کۆمپیوتەر", createRoom:"ژوور دروست بکە", joinRoom:"بچۆ ژوورەوە", or:"یان", roomCode:"کۆدی ژوور", copyInvite:"لینکی بانگهێشت کۆپی بکە", copied:"لینک کۆپی کرا", players:"یاریزانەکان", host:"خاوەن ژوور", waiting:"چاوەڕوانی یاریزانان…", needTwo:"پێویستە لانیکەم 2 یاریزان", connecting:"پەیوەندی دەکرێت…", connFailed:"پەیوەندی سەرکەوتوو نەبوو — دووبارە هەوڵ بدە", roomFull:"ژوورەکە پڕە", hostLeft:"خاوەن ژوور یارییەکەی بەجێهێشت", matchLive:"یاری لە ئارادایە — لە داهاتوودا بەشدار دەبیت", waitingHost:"چاوەڕوانی خاوەن ژوور…", done:"تەواو", lobbyTitle:"ژووری <span>ئۆنلاین</span>", connLost:"پەیوەندی پچڕا", changeFighter:"جەنگاوەر بگۆڕە", playerJoined:"یاریزانێک هات", playerLeft:"یاریزانێک ڕۆیشت", diffTitle:"سەختی", easy:"ئاسان", easySub:"دوژمنی هێواش · نیشانەی لاواز", normal:"ئاسایی", normalSub:"دوژمنی هاوسەنگ", hard:"سەخت", hardSub:"دوژمنی خێرا · نیشانەی کوشندە"},
+      rotateT:"مۆبایلەکەت بسوڕێنە", rotateS:"مۆبایلەکەت بە ئاسۆیی بسوڕێنە بۆ گۆڕەپانی تەواو و کۆنترۆڵی باشتر.", playAnyway:"هەر یاری بکە", rooftop:"سەربان", online:"ئۆنلاین", onlineSub:"کۆدی ژوور · لینکی بانگهێشت", offline:"ئۆفلاین", offlineSub:"دژی کۆمپیوتەر", createRoom:"ژوور دروست بکە", joinRoom:"بچۆ ژوورەوە", or:"یان", roomCode:"کۆدی ژوور", copyInvite:"لینکی بانگهێشت کۆپی بکە", copied:"لینک کۆپی کرا", players:"یاریزانەکان", host:"خاوەن ژوور", waiting:"چاوەڕوانی یاریزانان…", needTwo:"پێویستە لانیکەم 2 یاریزان", connecting:"پەیوەندی دەکرێت…", connFailed:"پەیوەندی سەرکەوتوو نەبوو — دووبارە هەوڵ بدە", roomFull:"ژوورەکە پڕە", hostLeft:"خاوەن ژوور یارییەکەی بەجێهێشت", matchLive:"یاری لە ئارادایە — لە داهاتوودا بەشدار دەبیت", waitingHost:"چاوەڕوانی خاوەن ژوور…", done:"تەواو", lobbyTitle:"ژووری <span>ئۆنلاین</span>", connLost:"پەیوەندی پچڕا", changeFighter:"جەنگاوەر بگۆڕە", playerJoined:"یاریزانێک هات", playerLeft:"یاریزانێک ڕۆیشت", diffTitle:"سەختی", easy:"ئاسان", easySub:"دوژمنی هێواش · نیشانەی لاواز", normal:"ئاسایی", normalSub:"دوژمنی هاوسەنگ", hard:"سەخت", hardSub:"دوژمنی خێرا · نیشانەی کوشندە", ready:"ئامادەم", readyState:"ئامادەیە", notReady:"ئامادە نییە", allReady:"هەموو ئامادەن", waitingReady:"چاوەڕوانی ئامادەبوون {n}/{total}", skinTaken:"ئەم جەنگاوەرە گیراوە", taken:"گیراوە", emptySlot:"چاوەڕوانی یاریزان…"},
   ku:{sim:"Simulator", simSub:"1V1 · Turnûva · Hemû li dijî hev", play:"Play", playSub:"Stickman — tu şer dikî",
       chooseFighter:"Şervanê xwe <span>hilbijêre</span>", search:"Bigere...", arena:"Qad", fighters:"Şervan",
       move:"Livîn", aimFire:"Armanc · Agir", jump:"Bazdan", block:"Asteng", throwW:"Avêtin", you:"Tu",
-      rotateT:"Telefona Xwe Bizivirîne", rotateS:"Telefona xwe bi alî bizivirîne ji bo qada temam û kontrola çêtir.", playAnyway:"Dîsa Bilîze", rooftop:"Ban", online:"Online", onlineSub:"Koda odeyê · lînka vexwendinê", offline:"Offline", offlineSub:"Li dijî komputerê", createRoom:"Odeyê çêbike", joinRoom:"Tevlî bibe", or:"an", roomCode:"Koda Odeyê", copyInvite:"Lînka vexwendinê kopî bike", copied:"Lînk hate kopîkirin", players:"Lîstikvan", host:"Mêvandar", waiting:"Li benda lîstikvanan…", needTwo:"Herî kêm 2 lîstikvan divên", connecting:"Tê girêdan…", connFailed:"Girêdan bi ser neket — dîsa biceribîne", roomFull:"Ode tijî ye", hostLeft:"Mêvandar ji maçê derket", matchLive:"Maç didome — tu yê beşdarî ya din bibî", waitingHost:"Li benda mêvandar…", done:"Qediya", lobbyTitle:"Odeya <span>Online</span>", connLost:"Girêdan qut bû", changeFighter:"Şervan biguherîne", playerJoined:"Lîstikvanek hat", playerLeft:"Lîstikvanek çû", diffTitle:"Zehmetî", easy:"Hêsan", easySub:"Dijminên hêdî · armanca qels", normal:"Normal", normalSub:"Dijminên hevseng", hard:"Zehmet", hardSub:"Dijminên lez · armanca kujer"},
+      rotateT:"Telefona Xwe Bizivirîne", rotateS:"Telefona xwe bi alî bizivirîne ji bo qada temam û kontrola çêtir.", playAnyway:"Dîsa Bilîze", rooftop:"Ban", online:"Online", onlineSub:"Koda odeyê · lînka vexwendinê", offline:"Offline", offlineSub:"Li dijî komputerê", createRoom:"Odeyê çêbike", joinRoom:"Tevlî bibe", or:"an", roomCode:"Koda Odeyê", copyInvite:"Lînka vexwendinê kopî bike", copied:"Lînk hate kopîkirin", players:"Lîstikvan", host:"Mêvandar", waiting:"Li benda lîstikvanan…", needTwo:"Herî kêm 2 lîstikvan divên", connecting:"Tê girêdan…", connFailed:"Girêdan bi ser neket — dîsa biceribîne", roomFull:"Ode tijî ye", hostLeft:"Mêvandar ji maçê derket", matchLive:"Maç didome — tu yê beşdarî ya din bibî", waitingHost:"Li benda mêvandar…", done:"Qediya", lobbyTitle:"Odeya <span>Online</span>", connLost:"Girêdan qut bû", changeFighter:"Şervan biguherîne", playerJoined:"Lîstikvanek hat", playerLeft:"Lîstikvanek çû", diffTitle:"Zehmetî", easy:"Hêsan", easySub:"Dijminên hêdî · armanca qels", normal:"Normal", normalSub:"Dijminên hevseng", hard:"Zehmet", hardSub:"Dijminên lez · armanca kujer", ready:"Amade me", readyState:"Amade ye", notReady:"Ne amade", allReady:"Hemû amade ne", waitingReady:"Li benda amadebûnê {n}/{total}", skinTaken:"Ev şervan hatiye girtin", taken:"Hatiye girtin", emptySlot:"Li benda lîstikvan…"},
   bad:{sim:"Simulator", simSub:"1V1 · پاڵەوانێتی · هەمی دژی هەمیان", play:"Play", playSub:"ستیکمان — تو دجەنگی",
       chooseFighter:"جەنگاوەرێ خۆ <span>هەلبژێرە</span>", search:"لێ بگەڕە...", arena:"مەیدان", fighters:"جەنگاوەر",
       move:"لڤین", aimFire:"نیشان · تەقە", jump:"بازدان", block:"بەرگری", throwW:"هاڤێتن", you:"تو",
-      rotateT:"موبایلێ خۆ بزڤرینە", rotateS:"موبایلێ خۆ ب پانی بزڤرینە دا مەیدان تمام بیت و کۆنترۆل باشتر بیت.", playAnyway:"هەر یاریێ بکە", rooftop:"بان", online:"ئونلاین", onlineSub:"کودێ ژوورێ · لینکێ داخوازێ", offline:"ئوفلاین", offlineSub:"دژی کۆمپیوتەری", createRoom:"ژوورێ چێکە", joinRoom:"بچە ژوور", or:"یان", roomCode:"کودێ ژوورێ", copyInvite:"لینکێ داخوازێ کۆپی بکە", copied:"لینک کۆپی بوو", players:"یاریزان", host:"خودانێ ژوورێ", waiting:"چاڤەرێ یاریزانان…", needTwo:"پێتڤیە کێمترین 2 یاریزان", connecting:"پەیوەندی دهێتە کرن…", connFailed:"پەیوەندی سەرنەکەفت — دووبارە هەول بدە", roomFull:"ژوور تژیە", hostLeft:"خودانێ ژوورێ یاری هێلا", matchLive:"یاری یا بەردەوامە — تو دێ بەشداری یا دی بی", waitingHost:"چاڤەرێ خودانێ ژوورێ…", done:"تمام", lobbyTitle:"ژوورا <span>ئونلاین</span>", connLost:"پەیوەندی قەتع بوو", changeFighter:"جەنگاوەری بگوهرە", playerJoined:"یاریزانەک هات", playerLeft:"یاریزانەک چوو", diffTitle:"سەختی", easy:"ئاسان", easySub:"دوژمنێن هێدی · نیشانا لاواز", normal:"ئاسایی", normalSub:"دوژمنێن هەڤسەنگ", hard:"سەخت", hardSub:"دوژمنێن لەز · نیشانا کوژەک"}
+      rotateT:"موبایلێ خۆ بزڤرینە", rotateS:"موبایلێ خۆ ب پانی بزڤرینە دا مەیدان تمام بیت و کۆنترۆل باشتر بیت.", playAnyway:"هەر یاریێ بکە", rooftop:"بان", online:"ئونلاین", onlineSub:"کودێ ژوورێ · لینکێ داخوازێ", offline:"ئوفلاین", offlineSub:"دژی کۆمپیوتەری", createRoom:"ژوورێ چێکە", joinRoom:"بچە ژوور", or:"یان", roomCode:"کودێ ژوورێ", copyInvite:"لینکێ داخوازێ کۆپی بکە", copied:"لینک کۆپی بوو", players:"یاریزان", host:"خودانێ ژوورێ", waiting:"چاڤەرێ یاریزانان…", needTwo:"پێتڤیە کێمترین 2 یاریزان", connecting:"پەیوەندی دهێتە کرن…", connFailed:"پەیوەندی سەرنەکەفت — دووبارە هەول بدە", roomFull:"ژوور تژیە", hostLeft:"خودانێ ژوورێ یاری هێلا", matchLive:"یاری یا بەردەوامە — تو دێ بەشداری یا دی بی", waitingHost:"چاڤەرێ خودانێ ژوورێ…", done:"تمام", lobbyTitle:"ژوورا <span>ئونلاین</span>", connLost:"پەیوەندی قەتع بوو", changeFighter:"جەنگاوەری بگوهرە", playerJoined:"یاریزانەک هات", playerLeft:"یاریزانەک چوو", diffTitle:"سەختی", easy:"ئاسان", easySub:"دوژمنێن هێدی · نیشانا لاواز", normal:"ئاسایی", normalSub:"دوژمنێن هەڤسەنگ", hard:"سەخت", hardSub:"دوژمنێن لەز · نیشانا کوژەک", ready:"ئامادەمە", readyState:"ئامادەیە", notReady:"نە ئامادەیە", allReady:"هەمی ئامادەنە", waitingReady:"چاڤەرێ ئامادەبوونێ {n}/{total}", skinTaken:"ئەڤ جەنگاوەرە هاتیە گرتن", taken:"هاتیە گرتن", emptySlot:"چاڤەرێ یاریزانەکێ…"}
 };
 function sx(key){
   var lang = (typeof currentLang !== "undefined" && SX[currentLang]) ? currentLang : "en";
@@ -6052,30 +6101,41 @@ function applyStickTexts(){
   $("roomCodeLabel").textContent = sx("roomCode");
   $("copyInviteLabel").textContent = sx("copyInvite");
   $("lobbyFighterLabel").textContent = sx("changeFighter");
+  $("lobbyReadyLabel").textContent = sx("ready");
+  $("pickRoomCodeLabel").textContent = sx("roomCode");
   $("lobbyStartBtn").textContent = t("startBattle");
   if(typeof renderLobby === "function" && net && net.ws) renderLobby();
 }
 /* Fighter art copied 1:1 from the Simulator ball: same crest/flag disc,
    same team-colour ring, same gloss shading, same angry eyes — for clubs,
    countries and hidden friends alike, everywhere in Play mode. */
+var artCache = {};
 function stickArtFor(id, container){
   container.innerHTML = "";
   var cv = document.createElement("canvas");
-  cv.width = 440; cv.height = 440;
+  cv.width = 256; cv.height = 256;
   cv.setAttribute("role","img");
   cv.setAttribute("aria-label", fighterName(id));
   container.appendChild(cv);
   function paint(){
+    var tpl = artCache[id];
+    if(!tpl){
+      tpl = document.createElement("canvas");
+      tpl.width = 256; tpl.height = 256;
+      var tc = tpl.getContext("2d");
+      tc.setTransform(256/220,0,0,256/220,0,0);
+      tc.imageSmoothingEnabled = true; tc.imageSmoothingQuality = "medium";
+      drawBallFace(tc, id, 110, 110, 100, 0, 0, false);
+      artCache[id] = tpl;
+    }
     var c = cv.getContext("2d");
-    c.setTransform(2,0,0,2,0,0);
-    c.clearRect(0,0,220,220);
-    c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "medium";
-    drawBallFace(c, id, 110, 110, 100, 0, 0, false);
+    c.clearRect(0,0,256,256);
+    c.drawImage(tpl, 0, 0);
   }
   paint();
   var im = (typeof CREST_IMG !== "undefined") ? CREST_IMG[id] : null;
   if(im && !(im.complete && im.naturalWidth)){
-    im.addEventListener("load", paint, {once:true});
+    im.addEventListener("load", function(){ delete artCache[id]; paint(); }, {once:true});
   }
 }
 
@@ -6238,8 +6298,20 @@ function buildMapRow(){
     crow.appendChild(b);
   });
 }
+function takenSkins(){
+  /* skins locked by other players in the online room */
+  var taken = {};
+  if(pickForOnline && net && net.ws){
+    Object.keys(net.roster).forEach(function(id){
+      if(id !== net.id && net.roster[id].fighter) taken[net.roster[id].fighter] = id;
+    });
+  }
+  return taken;
+}
+var LOCK_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>';
 function renderPickGrid(){
   var q = $("stickSearch").value.trim().toLowerCase();
+  var taken = takenSkins();
   var grid = $("stickGrid"); grid.innerHTML = "";
   var list = FIGHTERS.filter(function(f){
     if(f.group === "Hidden") return q === f.secret;
@@ -6249,12 +6321,21 @@ function renderPickGrid(){
   list.forEach(function(f){
     var b = document.createElement("button");
     b.type = "button";
-    b.className = "stick-card" + (f.id === selFighter ? " on" : "");
+    var isTaken = !!taken[f.id];
+    b.className = "stick-card" + (f.id === selFighter && !isTaken ? " on" : "") + (isTaken ? " taken" : "");
+    b.disabled = isTaken;
+    if(isTaken) b.setAttribute("aria-label", fighterName(f) + " — " + sx("taken"));
     var art = document.createElement("span"); art.className = "art";
     if(lazyIO){ art._fid = f.id; lazyIO.observe(art); } else stickArtFor(f.id, art);
     var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = fighterName(f);
     b.appendChild(art); b.appendChild(nm);
+    if(isTaken){
+      var lock = document.createElement("span"); lock.className = "lock"; lock.innerHTML = LOCK_SVG;
+      var tl = document.createElement("span"); tl.className = "taken-label"; tl.textContent = sx("taken");
+      b.appendChild(lock); b.appendChild(tl);
+    }
     b.addEventListener("click", function(){
+      if(takenSkins()[f.id]){ say(sx("skinTaken")); return; }
       selFighter = f.id; tone(760,0.07,"square",0.04);
       $("stickSelName").textContent = fighterName(f);
       stickArtFor(f.id, $("stickSelArt"));
@@ -6287,9 +6368,13 @@ function showStickPick(online){
     $("stickMapRow").style.display = "none";
     $("stickCountRow").style.display = "none";
     $("stickStartBtn").textContent = sx("done");
+    $("pickRoomCode").hidden = !(net && net.code);
+    $("pickRoomCodeText").textContent = (net && net.code) || "";
+    if(typeof resolveSkinConflict === "function") resolveSkinConflict(true);
   }else{
     $("stickMapRow").style.display = "";
     $("stickCountRow").style.display = "";
+    $("pickRoomCode").hidden = true;
     buildMapRow();
   }
   $("stickSelName").textContent = fighterName(selFighter);
@@ -6301,7 +6386,9 @@ function showStickPick(online){
 $("stickStartBtn").addEventListener("click", function(){
   ensureAudio();
   if(pickForOnline){
-    if(net.roster[net.id]) net.roster[net.id].fighter = selFighter;
+    if(takenSkins()[selFighter]){ say(sx("skinTaken")); renderPickGrid(); return; }
+    net.ready = false;
+    if(net.roster[net.id]){ net.roster[net.id].fighter = selFighter; net.roster[net.id].ready = false; }
     netSendHi();
     showLobby();
   }else startStick();
@@ -6357,9 +6444,15 @@ function layoutWorld(){
   else if(aspect >= 0.85){ VH = 840; VW = clamp(VH * aspect, 700, 980); }
   else { VH = 1040; VW = clamp(VH * aspect, 520, 760); }
   FLOOR = VH - 58;
-  viewScale = Math.min(cv.width / VW, cv.height / VH);
+  var fitScale = Math.min(cv.width / VW, cv.height / VH);
+  var coverScale = Math.max(cv.width / VW, cv.height / VH);
+  /* Fill the screen like a modern game instead of black bars: zoom toward
+     cover (capped so portrait phones keep a playable field of view), and
+     let the scenery bleed past the arena edges for any remainder. */
+  viewScale = Math.min(coverScale, fitScale * 1.45);
   viewOX = (cv.width - VW * viewScale) / 2;
   viewOY = (cv.height - VH * viewScale) / 2;
+  if(viewOY < 0) viewOY = Math.max(viewOY * 1.3, cv.height - VH * viewScale); /* crop mostly sky, keep the floor in frame */
   plats = selMap.plats.map(function(pl, i){
     return {x:pl[0]*VW, y:pl[1]*VH, baseX:pl[0]*VW, baseY:pl[1]*VH,
             w:pl[2]*VW, h:16, kind:pl[3] || "still",
@@ -6392,8 +6485,10 @@ var rotateDismissed = false, pausedByRotate = false;
 function isCoarse(){ return !!(window.matchMedia && window.matchMedia("(pointer:coarse)").matches) || "ontouchstart" in window; }
 function updateRotate(){
   var portrait = window.innerHeight > window.innerWidth * 1.08;
+  var online = !!(net && net.inMatch);
   var show = running && portrait && isCoarse() && !rotateDismissed;
-  pausedByRotate = show;
+  pausedByRotate = show && !online;
+  $("stickRotate").classList.toggle("mini", online);
   $("stickRotate").hidden = !show;
   if(show) applyStickTexts();
 }
@@ -6511,8 +6606,8 @@ $("stickChangeBtn").addEventListener("click", function(){
 $("stickAgainBtn").addEventListener("click", function(){
   ensureAudio();
   if(net.ws){
-    if(isNetHost()) startOnlineMatch();
-    else { netSend({t:"rematch"}); say(sx("waitingHost")); }
+    if(isNetHost()) netSend({t:"hostEnd"});
+    exitMatchToLobby(true);
   }else startStick();
 });
 
@@ -6533,28 +6628,44 @@ function buildCards(){
     f.wpnEl = meta.querySelector(".wpn");
   });
 }
+var cardsAt = 0, timerShown = -1;
 function updateCards(){
+  var nowMs = performance.now();
+  if(nowMs - cardsAt < 90) return;
+  cardsAt = nowMs;
   fighters.forEach(function(f){
     if(!f.card) return;
-    f.card.classList.toggle("dead", !f.alive);
-    f.hpBar.style.width = clamp(f.hp,0,100) + "%";
-    f.hpBar.style.background = f.hp > 35 ? "#39d353" : "#ff4757";
-    f.wpnEl.textContent = !f.alive ? "" :
+    var dead = !f.alive, hp = Math.round(clamp(f.hp,0,100));
+    if(f._cardDead !== dead){ f._cardDead = dead; f.card.classList.toggle("dead", dead); }
+    if(f._cardHp !== hp){
+      f._cardHp = hp;
+      f.hpBar.style.width = hp + "%";
+      f.hpBar.style.background = f.hp > 35 ? "#39d353" : "#ff4757";
+    }
+    var wpn = !f.alive ? "" :
       (f.weapon ? weaponLabel(f.weapon) + " ×" + f.ammo :
        (f.shield > 0 ? t("shield") : ""));
+    if(f._cardWpn !== wpn){ f._cardWpn = wpn; f.wpnEl.textContent = wpn; }
   });
   var s = Math.floor(elapsed);
-  $("stickTimer").textContent = Math.floor(s/60) + ":" + ("0" + (s%60)).slice(-2);
+  if(s !== timerShown){
+    timerShown = s;
+    $("stickTimer").textContent = Math.floor(s/60) + ":" + ("0" + (s%60)).slice(-2);
+  }
   var me = fighters[myIdx], hud = $("stickWeaponHud");
+  var hudTxt = "", hudLow = false;
   if(me && me.alive && me.weapon){
-    hud.hidden = false;
-    hud.textContent = weaponLabel(me.weapon) + "  ×" + me.ammo;
-    hud.classList.toggle("low", me.ammo <= 3);
+    hudTxt = weaponLabel(me.weapon) + "  ×" + me.ammo;
+    hudLow = me.ammo <= 3;
   }else if(me && me.alive && me.shield > 0){
-    hud.hidden = false;
-    hud.textContent = t("shield");
-    hud.classList.remove("low");
-  }else hud.hidden = true;
+    hudTxt = t("shield");
+  }
+  if(hud._txt !== hudTxt){
+    hud._txt = hudTxt;
+    hud.hidden = !hudTxt;
+    if(hudTxt) hud.textContent = hudTxt;
+  }
+  if(hud._low !== hudLow){ hud._low = hudLow; hud.classList.toggle("low", hudLow); }
 }
 
 /* ---------- input ---------- */
@@ -7324,11 +7435,13 @@ function stepRagdoll(rag, dt){
 function showEnd(winner){
   if(!running) return;
   if(net.ws){
-    net.phase = "lobby";
+    net.phase = "lobby"; net.ready = false;
+    if(net.roster[net.id]) net.roster[net.id].ready = false;
     if(isNetHost()){
       netSend({t:"end", winner: winner ? fighters.indexOf(winner) : -1});
       netSend({t:"phase", phase:"lobby"});
     }
+    netSendHi();
   }
   applyStickTexts();
   if(winner){
@@ -7886,7 +7999,22 @@ function draw(alpha){
   cx2.setTransform(1,0,0,1,0,0);
   cx2.fillStyle = selMap.sky[2];
   cx2.fillRect(0,0,cv.width,cv.height);
-  cx2.setTransform(viewScale,0,0,viewScale,viewOX,viewOY);
+  var ox = viewOX, oy = viewOY;
+  var meF = fighters[myIdx];
+  if(meF && VW * viewScale > cv.width + 2){
+    var want = cv.width/2 - meF.x * viewScale;
+    ox = clamp(want, cv.width - VW * viewScale, 0);
+    viewOX = ox; /* keep mouse aim mapping in sync with the camera */
+  }
+  /* scenery bleed: stretch the cached backdrop over the whole screen first */
+  if(bgCache){
+    var bs = Math.max(cv.width / bgCache.width, cv.height / bgCache.height);
+    var bw = bgCache.width * bs, bh = bgCache.height * bs;
+    cx2.globalAlpha = 0.55;
+    cx2.drawImage(bgCache, (cv.width-bw)/2, (cv.height-bh)/2, bw, bh);
+    cx2.globalAlpha = 1;
+  }
+  cx2.setTransform(viewScale,0,0,viewScale,ox,oy);
   cx2.save();
   cx2.beginPath(); cx2.rect(0,0,VW,VH); cx2.clip();
   if(shake > 0.2){
@@ -8043,8 +8171,8 @@ function frame(ts){
    ================================================================ */
 var NET_URL = "wss://flag-battle-online.waleedzaxoy24.workers.dev/room/";
 var net = {ws:null, id:null, code:null, roster:{}, since:0, phase:"lobby",
-           inMatch:false, matchHostId:null, intentional:false,
-           lastStateAt:0, lastInputAt:0};
+           inMatch:false, matchHostId:null, intentional:false, ready:false,
+           lastStateAt:0, lastInputAt:0, lastInputKey:"", stateAt:0};
 var netEv = [];
 var lastDmgSeen = null;
 
@@ -8069,9 +8197,52 @@ function netSend(obj){
 }
 function netSendHi(){
   if(!net.ws || !net.id) return;
-  var msg = {t:"hi", fighter:selFighter, since:net.since};
+  if(net.roster[net.id]){ net.roster[net.id].fighter = selFighter; net.roster[net.id].ready = !!net.ready; }
+  var msg = {t:"hi", fighter:selFighter, since:net.since, ready:!!net.ready};
   if(isNetHost()){ msg.map = selMap.id; msg.phase = net.phase; }
   netSend(msg);
+}
+function readyCount(){
+  return rosterList().filter(function(p){ return p.ready; }).length;
+}
+function allReady(){
+  var list = rosterList();
+  return list.length >= 2 && list.every(function(p){ return p.ready; });
+}
+function skinsUnique(){
+  var seen = {};
+  return rosterList().every(function(p){
+    if(seen[p.fighter]) return false;
+    seen[p.fighter] = 1; return true;
+  });
+}
+function resolveSkinConflict(silent){
+  /* Earlier joiner keeps the skin; if mine is taken by someone earlier,
+     auto-pick the first free club so the lock is never a dead end. */
+  if(!net.ws || !net.id) return false;
+  var list = rosterList(), mine = null;
+  list.forEach(function(p){ if(p.id === net.id) mine = p; });
+  if(!mine) return false;
+  var takenEarlier = list.some(function(p){
+    return p.id !== net.id && p.fighter === selFighter &&
+      (p.since < mine.since || (p.since === mine.since && p.id < mine.id));
+  });
+  if(!takenEarlier) return false;
+  var taken = takenSkins();
+  var free = FIGHTERS.filter(function(f){ return f.group === "Clubs" && !taken[f.id]; })[0] ||
+             FIGHTERS.filter(function(f){ return f.group !== "Hidden" && !taken[f.id]; })[0];
+  if(!free) return false;
+  selFighter = free.id;
+  net.ready = false;
+  if(net.roster[net.id]){ net.roster[net.id].fighter = selFighter; net.roster[net.id].ready = false; }
+  $("stickSelName").textContent = fighterName(selFighter);
+  stickArtFor(selFighter, $("stickSelArt"));
+  if(!silent) say(sx("skinTaken"));
+  netSendHi();
+  return true;
+}
+function refreshPickLocks(){
+  if(!$("stickPickScreen").hidden && pickForOnline) renderPickGrid();
 }
 function applyNetMap(mapId){
   var m = STICK_MAPS.filter(function(x){ return x.id === mapId; })[0];
@@ -8104,45 +8275,82 @@ function showLobby(){
   renderLobby();
   window.scrollTo(0,0);
 }
+var lobbySig = "", lobbyMapSig = "";
 function renderLobby(){
   var connected = !!(net.ws && net.id);
   $("lobbyJoinBox").hidden = connected;
   $("lobbyRoomBox").hidden = !connected;
-  if(!connected) return;
+  if(!connected){ lobbySig = ""; return; }
   $("roomCodeText").textContent = net.code || "";
-  stickArtFor(selFighter, $("lobbyFighterArt"));
   var list = rosterList(), hid = hostId();
-  var wrap = $("lobbyPlayers"); wrap.innerHTML = "";
-  list.forEach(function(p){
-    var row = document.createElement("div");
-    row.className = "lobby-player" + (p.id === net.id ? " me" : "");
-    var art = document.createElement("span"); art.className = "art";
-    stickArtFor(p.fighter, art);
-    var nm = document.createElement("span"); nm.className = "nm";
-    nm.textContent = fighterName(p.fighter);
-    row.appendChild(art); row.appendChild(nm);
-    if(p.id === hid){
-      var b1 = document.createElement("span");
-      b1.className = "lobby-badge"; b1.textContent = sx("host");
-      row.appendChild(b1);
+  var lang = (typeof currentLang !== "undefined") ? currentLang : "en";
+  var sig = lang + "|" + net.code + "|" + hid + "|" + net.phase + "|" +
+    list.map(function(p){ return p.id + ":" + p.fighter + ":" + (p.ready?1:0); }).join(",");
+  if(sig !== lobbySig){
+    lobbySig = sig;
+    stickArtFor(selFighter, $("lobbyFighterArt"));
+    var wrap = $("lobbyPlayers"); wrap.innerHTML = "";
+    for(var slot = 0; slot < 4; slot++){
+      var p = list[slot];
+      var row = document.createElement("div");
+      if(!p){
+        row.className = "lobby-player empty";
+        var ea = document.createElement("span"); ea.className = "slot-empty-art";
+        ea.innerHTML = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.6-3.6 4.3-5.4 7.5-5.4s5.9 1.8 7.5 5.4"/></svg>';
+        var en = document.createElement("span"); en.className = "nm"; en.textContent = sx("emptySlot");
+        row.appendChild(ea); row.appendChild(en);
+        wrap.appendChild(row);
+        continue;
+      }
+      row.className = "lobby-player" + (p.id === net.id ? " me" : "") + (p.ready ? " is-ready" : "");
+      var art = document.createElement("span"); art.className = "art";
+      stickArtFor(p.fighter, art);
+      var nm = document.createElement("span"); nm.className = "nm";
+      nm.textContent = fighterName(p.fighter);
+      var badges = document.createElement("span"); badges.className = "badges";
+      if(p.id === hid){
+        var b1 = document.createElement("span");
+        b1.className = "lobby-badge"; b1.textContent = sx("host");
+        badges.appendChild(b1);
+      }
+      if(p.id === net.id){
+        var b2 = document.createElement("span");
+        b2.className = "lobby-badge you"; b2.textContent = sx("you");
+        badges.appendChild(b2);
+      }
+      var rb = document.createElement("span");
+      if(p.ready){
+        rb.className = "lobby-badge ready";
+        rb.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+        rb.appendChild(document.createTextNode(sx("readyState")));
+      }else{
+        rb.className = "lobby-badge notready";
+        rb.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+        rb.appendChild(document.createTextNode(sx("notReady")));
+      }
+      badges.appendChild(rb);
+      row.appendChild(art); row.appendChild(nm); row.appendChild(badges);
+      wrap.appendChild(row);
     }
-    if(p.id === net.id){
-      var b2 = document.createElement("span");
-      b2.className = "lobby-badge you"; b2.textContent = sx("you");
-      row.appendChild(b2);
-    }
-    wrap.appendChild(row);
-  });
+  }
   buildLobbyMapRow();
+  var readyBtn = $("lobbyReadyBtn");
+  readyBtn.classList.toggle("is-ready", !!net.ready);
+  readyBtn.setAttribute("aria-pressed", net.ready ? "true" : "false");
   var startBtn = $("lobbyStartBtn");
   startBtn.hidden = !isNetHost();
-  startBtn.disabled = list.length < 2;
+  startBtn.disabled = !(allReady() && skinsUnique());
   $("lobbyRoomStatus").textContent =
     net.phase === "match" ? sx("matchLive") :
     list.length < 2 ? sx("waiting") :
-    isNetHost() ? "" : sx("waitingHost");
+    allReady() ? (isNetHost() ? sx("allReady") : sx("waitingHost")) :
+    sx("waitingReady").replace("{n}", readyCount()).replace("{total}", list.length);
 }
 function buildLobbyMapRow(){
+  var lang = (typeof currentLang !== "undefined") ? currentLang : "en";
+  var sig = lang + "|" + selMap.id + "|" + (isNetHost() ? 1 : 0);
+  if(sig === lobbyMapSig) return;
+  lobbyMapSig = sig;
   var row = $("lobbyMapRow"); row.innerHTML = "";
   var lab = document.createElement("div"); lab.className = "stick-row-label";
   lab.textContent = sx("arena");
@@ -8156,6 +8364,7 @@ function buildLobbyMapRow(){
     b.addEventListener("click", function(){
       selMap = m; tone(700,0.07,"square",0.04);
       netSend({t:"map", map:m.id});
+      lobbyMapSig = "";
       buildLobbyMapRow();
     });
     row.appendChild(b);
@@ -8172,7 +8381,7 @@ function connectRoom(code){
   code = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8);
   if(code.length < 3){ say(sx("roomCode")); return; }
   disconnectNet(true);
-  net.code = code; net.intentional = false; net.phase = "lobby"; net.inMatch = false;
+  net.code = code; net.intentional = false; net.phase = "lobby"; net.inMatch = false; net.ready = false;
   $("lobbyStatus").textContent = sx("connecting");
   var ws;
   try{ ws = new WebSocket(NET_URL + code); }
@@ -8183,7 +8392,7 @@ function connectRoom(code){
   ws.onclose = function(){
     if(net.ws !== ws) return;
     var wasIn = !!net.id;
-    net.ws = null; net.id = null; net.roster = {};
+    net.ws = null; net.id = null; net.roster = {}; net.ready = false;
     net.inMatch = false; net.matchHostId = null;
     if(!net.intentional){
       say(wasIn ? sx("connLost") : sx("connFailed"));
@@ -8197,8 +8406,9 @@ function connectRoom(code){
 function disconnectNet(keepCode){
   net.intentional = true;
   if(net.ws){ try{ net.ws.close(); }catch(e){} }
-  net.ws = null; net.id = null; net.roster = {};
+  net.ws = null; net.id = null; net.roster = {}; net.ready = false;
   net.inMatch = false; net.matchHostId = null; net.phase = "lobby";
+  lobbySig = ""; lobbyMapSig = "";
   if(!keepCode) net.code = null;
 }
 function inviteLink(){
@@ -8210,6 +8420,11 @@ function inviteLink(){
 function startOnlineMatch(){
   var players = rosterList().slice(0, 4).map(function(p){ return {id:p.id, fighter:p.fighter}; });
   if(players.length < 2){ say(sx("needTwo")); return; }
+  if(!allReady()){
+    say(sx("waitingReady").replace("{n}", readyCount()).replace("{total}", players.length));
+    showLobby(); return;
+  }
+  if(!skinsUnique()){ say(sx("skinTaken")); showLobby(); return; }
   netSend({t:"start", map:selMap.id, host:net.id, players:players});
   beginOnlineMatch(players, net.id, selMap.id);
 }
@@ -8231,12 +8446,16 @@ function killNetFighter(netId){
     }
   });
 }
-function exitMatchToLobby(){
-  if(net.ws && net.inMatch){
+function exitMatchToLobby(silent){
+  if(net.ws && net.inMatch && !silent){
     if(isNetHost()){ if(!over) netSend({t:"hostEnd"}); }
     else netSend({t:"leaveMatch"});
   }
-  net.inMatch = false; net.matchHostId = null; net.phase = "lobby";
+  net.inMatch = false; net.matchHostId = null; net.phase = "lobby"; net.ready = false;
+  if(net.roster[net.id]) net.roster[net.id].ready = false;
+  stopStick();
+  netSendHi();
+  if(isNetHost()) netSend({t:"phase", phase:"lobby"});
   showLobby();
 }
 
@@ -8246,9 +8465,9 @@ function netOnMessage(data){
   try{ msg = JSON.parse(data); }catch(e){ return; }
   if(!msg || typeof msg !== "object") return;
   if(msg.type === "welcome"){
-    net.id = msg.id; net.since = Date.now();
+    net.id = msg.id; net.since = Date.now(); net.ready = false;
     net.roster = {};
-    net.roster[net.id] = {id:net.id, fighter:selFighter, since:net.since};
+    net.roster[net.id] = {id:net.id, fighter:selFighter, since:net.since, ready:false};
     if(msg.players > 4){
       say(sx("roomFull"));
       disconnectNet(true);
@@ -8257,8 +8476,8 @@ function netOnMessage(data){
       return;
     }
     netSendHi();
-    renderLobby();
     tone(760,0.09,"square",0.05);
+    showStickPick(true); /* pick your skin first, then the waiting lobby */
     return;
   }
   if(msg.type === "join"){ netSendHi(); return; }
@@ -8271,23 +8490,25 @@ function netOnMessage(data){
     }
     if(net.inMatch && isNetHost() && !over) killNetFighter(msg.id);
     if(!$("lobbyScreen").hidden) say(sx("playerLeft"));
-    renderLobby();
+    renderLobby(); refreshPickLocks();
     return;
   }
   switch(msg.t){
     case "hi": {
       var isNew = !net.roster[msg.from];
-      net.roster[msg.from] = {id:msg.from, fighter:msg.fighter || "zakho", since:msg.since || Date.now()};
+      net.roster[msg.from] = {id:msg.from, fighter:msg.fighter || "zakho",
+        since:msg.since || Date.now(), ready:!!msg.ready};
       if(msg.from === hostId()){
         if(msg.map) applyNetMap(msg.map);
         if(msg.phase) net.phase = msg.phase;
       }
       if(isNew && !$("lobbyScreen").hidden) say(sx("playerJoined"));
-      renderLobby();
+      resolveSkinConflict(false);
+      renderLobby(); refreshPickLocks();
       break;
     }
     case "map":
-      if(msg.from === hostId()){ applyNetMap(msg.map); renderLobby(); }
+      if(msg.from === hostId()){ applyNetMap(msg.map); lobbyMapSig = ""; renderLobby(); }
       break;
     case "phase":
       if(msg.from === hostId()){ net.phase = msg.phase; renderLobby(); }
@@ -8316,7 +8537,7 @@ function netOnMessage(data){
       }
       break;
     case "rematch":
-      if(isNetHost() && (over || !net.inMatch)) startOnlineMatch();
+      if(isNetHost() && (over || !net.inMatch)) exitMatchToLobby(true);
       break;
     case "leaveMatch":
       if(isNetHost() && net.inMatch && !over) killNetFighter(msg.from);
@@ -8324,7 +8545,7 @@ function netOnMessage(data){
     case "hostEnd":
       if(net.inMatch && msg.from === net.matchHostId){
         say(sx("hostLeft"));
-        exitMatchToLobby();
+        exitMatchToLobby(true);
       }
       break;
     case "end":
@@ -8338,7 +8559,7 @@ function netOnMessage(data){
 /* ---------- host: state stream ---------- */
 function maybeSendState(ts){
   if(!net.inMatch || !running) return;
-  if(ts - net.lastStateAt < 50) return;
+  if(ts - net.lastStateAt < 33) return;
   net.lastStateAt = ts;
   var dmg = [];
   if(lastDmgSeen){
@@ -8380,23 +8601,25 @@ function maybeSendState(ts){
 
 /* ---------- guest: apply state + local presentation ---------- */
 function applyState(msg){
+  net.stateAt = performance.now();
   countdown = msg.cd; elapsed = msg.el; over = !!msg.over;
   if(msg.f && msg.f.length === fighters.length){
     msg.f.forEach(function(s, i){
       var f = fighters[i];
       f.tx = s[0]; f.ty = s[1]; f.vx = s[2]; f.vy = s[3];
       var wasAlive = f.alive;
-      f.hp = s[4]; f.shield = s[5]; f.alive = !!s[6]; f.face = s[7];
-      f.aim = s[8]; f.aimSmooth = s[8];
+      f.hp = s[4]; f.shield = s[5]; f.alive = !!s[6];
+      if(i !== myIdx){ f.face = s[7]; f.aim = s[8]; f.aimSmooth = s[8]; }
       f.weapon = s[9] ? WKEYS[s[9]-1] : null; f.ammo = s[10];
-      f.block = !!s[11]; f.blockT = s[12]; f.punchT = s[13]; f.hitT = s[14]; f.stun = s[15];
+      if(i !== myIdx) f.block = !!s[11];
+      f.blockT = s[12]; f.punchT = s[13]; f.hitT = s[14]; f.stun = s[15];
       f.walkPhase = s[16]; f.lean = s[17]; f.landSquash = s[18]; f.onGround = !!s[19];
       f.muzzleT = s[20]; f.recoilT = s[21];
       if(wasAlive && !f.alive){
         f.x = f.tx; f.y = f.ty; f.rag = makeRagdoll(f); f.deadT = 0;
       }
       if(!wasAlive && f.alive){ f.rag = null; f.x = f.tx; f.y = f.ty; }
-      if(Math.abs(f.tx-f.x) > 260 || Math.abs(f.ty-f.y) > 260){ f.x = f.tx; f.y = f.ty; }
+      if(Math.abs(f.tx-f.x) > 300 || Math.abs(f.ty-f.y) > 300){ f.x = f.tx; f.y = f.ty; }
     });
   }
   bullets = (msg.b || []).map(function(s){
@@ -8439,19 +8662,85 @@ function applyState(msg){
   });
 }
 function guestFrame(dt, ts){
-  if(ts - net.lastInputAt >= 33){
-    net.lastInputAt = ts;
-    var me = fighters[myIdx];
-    if(me) netSend({t:"input", inp:readLocalInput(me)});
+  var me = fighters[myIdx];
+  var inp = me ? readLocalInput(me) : null;
+  if(inp){
+    inp.mv = Math.round(inp.mv*100)/100;
+    inp.aim = Math.round(inp.aim*1000)/1000;
+    var key = [inp.mv, inp.aim, inp.fire?1:0, inp.block?1:0, inp.jumpHeld?1:0, inp.down?1:0].join("|");
+    if(inp.jumpQ || inp.throwQ || key !== net.lastInputKey || ts - net.lastInputAt >= 50){
+      net.lastInputAt = ts; net.lastInputKey = key;
+      netSend({t:"input", inp:inp});
+    }
+    /* instant local aim/face/block so controls never feel delayed */
+    if(me.alive){
+      var da = inp.aim - me.aimSmooth;
+      while(da > Math.PI) da -= Math.PI*2;
+      while(da < -Math.PI) da += Math.PI*2;
+      me.aimSmooth += da * Math.min(1, dt*(inp.aimRate || 24));
+      me.aim = me.aimSmooth;
+      if(inp.faceAim || inp.fire) me.face = Math.cos(inp.aim) >= 0 ? 1 : -1;
+      else if(Math.abs(inp.mv) > 0.12) me.face = inp.mv > 0 ? 1 : -1;
+      me.block = !!inp.block && me.stun <= 0;
+    }
   }
   if(countdown > 0) countdown = Math.max(0, countdown - dt);
   else elapsed += dt;
   updatePlats(dt);
+  var age = Math.min(0.12, Math.max(0, (performance.now() - (net.stateAt || performance.now()))/1000));
   fighters.forEach(function(f, i){
-    var k = Math.min(1, dt * (i === myIdx ? 22 : 16));
     f.px = f.x; f.py = f.y;
-    f.x += (f.tx - f.x) * k;
-    f.y += (f.ty - f.y) * k;
+    if(i === myIdx && f.alive && inp && countdown <= 0 && !over){
+      /* local prediction: same movement physics as the host, reconciled
+         gently toward the authoritative position extrapolated by velocity */
+      var mv = inp.mv;
+      if(f.weapon === "minigun") mv *= 0.82;
+      f.vx += mv * (f.onGround ? 4600 : 2900) * dt;
+      if(inp.jumpQ) f.jumpBuf = 0.13;
+      if(f.jumpBuf > 0){
+        if(f.onGround || f.coyote > 0){ f.vy = -925; f.jumps = 1; f.onGround = false; f.coyote = 0; f.jumpBuf = 0; }
+        else if(f.jumps === 1){ f.vy = -800; f.jumps = 2; f.jumpBuf = 0; }
+      }
+      if(!inp.jumpHeld && f.jumpHeld && f.vy < -330) f.vy = -330;
+      f.jumpHeld = inp.jumpHeld;
+      if(inp.down) f.vy += 3400*dt;
+      f.vy += 2150 * (selMap.grav || 1) * dt;
+      var fr = f.onGround ? Math.pow(selMap.fric ? 0.012 : 0.00002, dt) : Math.pow(0.42, dt);
+      f.vx *= fr;
+      if(Math.abs(f.vx) > 470 && f.onGround)
+        f.vx = Math.sign(f.vx) * Math.max(470, Math.abs(f.vx) - 2600*dt);
+      f.vx = clamp(f.vx, -980, 980);
+      f.vy = clamp(f.vy, -1150, 1380);
+      var prevY = f.y;
+      f.x += f.vx*dt; f.y += f.vy*dt;
+      if(f.x < 30){ f.x = 30; f.vx = Math.abs(f.vx)*0.35; }
+      if(f.x > VW-30){ f.x = VW-30; f.vx = -Math.abs(f.vx)*0.35; }
+      if(f.y < 130){ f.y = 130; f.vy = Math.max(f.vy, 0); }
+      var wasGround = f.onGround;
+      f.onGround = false;
+      if(f.vy >= 0){
+        var surfaces = plats.concat([{x:0,y:FLOOR,w:VW}]);
+        for(var si=0; si<surfaces.length; si++){
+          var sp = surfaces[si];
+          if(f.x > sp.x-8 && f.x < sp.x+sp.w+8 && prevY <= sp.y+3 && f.y >= sp.y){
+            f.y = sp.y; f.vy = 0; f.onGround = true; f.jumps = 0; f.coyote = 0.1;
+            break;
+          }
+        }
+      }
+      if(!f.onGround && f.coyote > 0) f.coyote -= dt;
+      if(f.jumpBuf > 0) f.jumpBuf -= dt;
+      var ax = f.tx + f.vx*age*0.4, ay = f.ty;
+      var errX = ax - f.x, errY = ay - f.y;
+      if(Math.abs(errX) > 240 || Math.abs(errY) > 240){ f.x = f.tx; f.y = f.ty; }
+      else { f.x += errX * Math.min(1, dt*7); f.y += errY * Math.min(1, dt*7); }
+      f.walkPhase += Math.abs(f.vx)*dt*0.045;
+      f.lean += ((clamp(f.vx*0.028,-14,14)) - f.lean) * Math.min(1, dt*14);
+    }else{
+      var k = Math.min(1, dt * 20);
+      f.x += ((f.tx + f.vx*age) - f.x) * k;
+      f.y += ((f.ty + f.vy*age) - f.y) * k;
+    }
     if(f.muzzleT > 0) f.muzzleT -= dt;
     if(f.recoilT > 0) f.recoilT = Math.max(0, f.recoilT - dt*9);
     if(f.punchT > 0) f.punchT -= dt;
@@ -8538,7 +8827,21 @@ $("copyInviteBtn").addEventListener("click", function(){
     navigator.clipboard.writeText(link).then(done).catch(fallback);
   }else fallback();
 });
-$("lobbyFighterBtn").addEventListener("click", function(){ showStickPick(true); });
+$("lobbyFighterBtn").addEventListener("click", function(){
+  net.ready = false;
+  if(net.roster[net.id]) net.roster[net.id].ready = false;
+  netSendHi();
+  showStickPick(true);
+});
+$("lobbyReadyBtn").addEventListener("click", function(){
+  ensureAudio();
+  if(takenSkins()[selFighter]){ say(sx("skinTaken")); showStickPick(true); return; }
+  net.ready = !net.ready;
+  tone(net.ready ? 880 : 520, 0.09, "square", 0.05);
+  if(net.ready) buzz(12);
+  netSendHi();
+  renderLobby();
+});
 $("lobbyStartBtn").addEventListener("click", function(){
   ensureAudio();
   if(isNetHost()) startOnlineMatch();
