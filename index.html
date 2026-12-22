@@ -1120,6 +1120,7 @@ if(document.fonts && document.fonts.ready){
   document.fonts.ready.then(function(){ arenaCacheKey = ""; TEXT_W = {}; });
 }
 var COURT = {x:16, y:16, w:W-32, h:H-32};
+var COURT_BASE = {x:16, y:16, w:W-32, h:H-32}; /* full-size court; COURT is the live bounds */
 var MAX_HP = 150;
 var MAX_DROPS = 2; /* only two weapons on the floor at a time, ever */
 var DROP_LIFE = 8500; /* ms on the floor before an untaken drop vanishes */
@@ -1128,7 +1129,7 @@ var battle = {
   balls:[], particles:[], floaters:[], rings:[], bullets:[], shells:[],
   drops:[], splatters:[], grenades:[], dropTimer:0, lastDropType:null,
   map:null, obstacles:[], pools:[],
-  elapsed:0, speed:1, raf:0, lastTs:0, winner:null, endToken:0,
+  elapsed:0, speed:1, courtScale:1, raf:0, lastTs:0, winner:null, endToken:0,
   shake:0, hitstop:0, slowmo:1, slowmoTimer:0,
   hits:0, shots:0, pickups:0, combo:0, comboBy:null, comboTimer:0,
   volleySeq:0, lastIds:[]
@@ -1150,6 +1151,52 @@ function changeBattleSpeed(direction){
   if(index < 0) index = SPEED_STEPS.indexOf(1);
   index = clamp(index + direction, 0, SPEED_STEPS.length-1);
   setBattleSpeed(SPEED_STEPS[index]);
+}
+
+/* Classic only: if a match drags on, the walls close in a little every
+   few seconds so the fighters meet more often late on. Battle time
+   already includes the speed control, so shrinking stays in step. */
+var SHRINK_START = 35;     /* seconds of battle before the first step */
+var SHRINK_EVERY = 5;      /* seconds between steps */
+var SHRINK_STEP = 0.025;   /* 2.5% of the original court per step */
+var SHRINK_MIN = 0.60;     /* never smaller than 60% of the original */
+function classicShrinkTarget(elapsed, mapId){
+  if(mapId !== "classic" || elapsed < SHRINK_START) return 1;
+  var steps = Math.floor((elapsed-SHRINK_START)/SHRINK_EVERY) + 1;
+  return Math.max(SHRINK_MIN, 1 - steps*SHRINK_STEP);
+}
+function keepInsideCourt(){
+  battle.balls.forEach(function(b){
+    b.x = clamp(b.x, COURT.x+b.r, COURT.x+COURT.w-b.r);
+    b.y = clamp(b.y, COURT.y+b.r+2, COURT.y+COURT.h-b.r-2);
+  });
+  battle.drops.forEach(function(d){
+    d.x = clamp(d.x, COURT.x+46, COURT.x+COURT.w-46);
+    d.y = clamp(d.y, COURT.y+46, COURT.y+COURT.h-46);
+  });
+  battle.grenades.forEach(function(g){
+    g.x = clamp(g.x, COURT.x+18, COURT.x+COURT.w-18);
+    g.y = clamp(g.y, COURT.y+18, COURT.y+COURT.h-18);
+  });
+}
+function setCourtScale(scale){
+  battle.courtScale = clamp(scale, SHRINK_MIN, 1);
+  var cx = COURT_BASE.x + COURT_BASE.w/2;
+  var cy = COURT_BASE.y + COURT_BASE.h/2;
+  var w = COURT_BASE.w*battle.courtScale;
+  var h = COURT_BASE.h*battle.courtScale;
+  COURT = {x:cx-w/2, y:cy-h/2, w:w, h:h};
+  keepInsideCourt();
+}
+function updateCourtShrink(dt){
+  var mapId = battle.map ? battle.map.id : "classic";
+  var target = classicShrinkTarget(battle.elapsed, mapId);
+  if(battle.courtScale > target){
+    /* ease each 2.5% step over ~0.8s of battle time: walls glide in */
+    setCourtScale(Math.max(target, battle.courtScale - dt/1000*0.03));
+  } else if(battle.courtScale < target){
+    setCourtScale(target);
+  }
 }
 
 /* ============================== ARENAS / MAPS ==============================
@@ -1280,7 +1327,8 @@ function layoutArena(){
   var bar = document.getElementById("bottomBar");
   var barH = bar ? bar.offsetHeight : 76;
   var reserve = (barH + 38) * (H/Math.max(1,vh));
-  COURT = {x:16, y:16, w:W-32, h:Math.max(420, H-32-reserve)};
+  COURT_BASE = {x:16, y:16, w:W-32, h:Math.max(420, H-32-reserve)};
+  setCourtScale(battle.courtScale || 1);
   resolveObstacles();
   battle.balls.forEach(function(b){
     b.x = clamp(b.x, COURT.x+b.r, COURT.x+COURT.w-b.r);
@@ -1361,6 +1409,7 @@ function angLerp(a,b,t){
 
 function spawn(ids, preview){
   battle.map = selectedMap==="random" ? pick(MAPS) : mapById(selectedMap);
+  battle.courtScale = 1; battle.elapsed = 0; /* every match/rematch starts full-size */
   layoutArena();
   var r = ballRadius(ids.length);
   battle.balls = ids.map(function(id,i){
@@ -1389,7 +1438,7 @@ function spawn(ids, preview){
   });
   battle.particles=[]; battle.floaters=[]; battle.rings=[];
   battle.bullets=[]; battle.shells=[]; battle.splatters=[]; battle.grenades=[];
-  battle.drops=[]; battle.lastDropType=null; battle.dropTimer=3400;
+  battle.drops=[]; battle.lastDropType=null; battle.dropTimer=2300;
   battle.winner=null; battle.elapsed=0; battle.hits=0; battle.shots=0; battle.pickups=0;
   battle.combo=0; battle.comboBy=null; battle.shake=0; battle.hitstop=0;
   battle.slowmo=1; battle.slowmoTimer=0; battle.celebrating=false;
@@ -1505,7 +1554,7 @@ function updateDrops(dt){
         ring(d.x, d.y, "rgba(160,170,185,.8)", 72);
         floater(d.x, d.y-46, "GONE", "#8a94a6", 21);
         tone(620, 0.16, "sine", 0.028, 240, panFor(d.x));
-        battle.dropTimer = Math.min(battle.dropTimer, 850 + Math.random()*650);
+        battle.dropTimer = Math.min(battle.dropTimer, 550 + Math.random()*450);
         return false;
       }
     }
@@ -1518,14 +1567,14 @@ function updateDrops(dt){
       var type = randomDropType();
       spawnDrop(type, null,
         type==="tank" || type==="sniper" || isItemDrop(type) || Math.random()<0.3);
-      battle.dropTimer = 1600 + Math.random()*1200;
+      battle.dropTimer = 1050 + Math.random()*800;
     }
   }
 }
 function pickupDrop(b, d){
   var i = battle.drops.indexOf(d);
   if(i!==-1) battle.drops.splice(i,1);
-  battle.dropTimer = 1300 + Math.random()*1100; /* next weapon after a while */
+  battle.dropTimer = 850 + Math.random()*750; /* next weapon soon after */
   b.pickupCd = 900;
   battle.pickups++;
   if(d.type==="shield"){
@@ -1586,7 +1635,7 @@ function emptyWeapon(b){
   tone(1400,0.06,"square",0.04);
   setTimeout(function(){ tone(1400,0.06,"square",0.04); }, 110);
   if(Math.random()<0.55) say(pick(EMPTY_LINES).replace("{a}",b.name).replace("{w}",label.toUpperCase()));
-  if(battle.drops.length<MAX_DROPS && battle.dropTimer>1500) battle.dropTimer = 1500;
+  if(battle.drops.length<MAX_DROPS && battle.dropTimer>1000) battle.dropTimer = 1000;
 }
 
 /* ============================== DRAWING ============================== */
@@ -1815,20 +1864,41 @@ function drawObstacles(t){
    pools and floor splatters animate on top. */
 function drawArena(t){
   var map = battle.map || MAPS[0];
-  var key = [map.id,W,H,COURT.x,COURT.y,COURT.w,COURT.h,renderScale.toFixed(3)].join("|");
+  /* Cache is painted once at the FULL court; Classic shrinking only masks
+     the outside and redraws the wall frame, so no per-frame repaint. */
+  var key = [map.id,W,H,COURT_BASE.x,COURT_BASE.y,COURT_BASE.w,COURT_BASE.h,renderScale.toFixed(3)].join("|");
   if(!arenaCache || arenaCacheKey!==key){
     var cv = document.createElement("canvas");
     cv.width = canvas.width; cv.height = canvas.height;
     var c = cv.getContext("2d");
     c.setTransform(renderScale,0,0,renderScale,0,0);
     c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "medium";
-    var mainCtx = ctx;
-    ctx = c;
+    var mainCtx = ctx, liveCourt = COURT;
+    ctx = c; COURT = COURT_BASE;
     paintArena(0);
-    ctx = mainCtx;
+    ctx = mainCtx; COURT = liveCourt;
     arenaCache = cv; arenaCacheKey = key;
   }
   ctx.drawImage(arenaCache, 0, 0, W, H);
+  if(battle.courtScale < 0.999){
+    ctx.fillStyle = map.outer;
+    ctx.fillRect(0, 0, W, COURT.y);
+    ctx.fillRect(0, COURT.y+COURT.h, W, H-(COURT.y+COURT.h));
+    ctx.fillRect(0, COURT.y, COURT.x, COURT.h);
+    ctx.fillRect(COURT.x+COURT.w, COURT.y, W-(COURT.x+COURT.w), COURT.h);
+    roundRectPath(ctx, COURT.x-11, COURT.y-11, COURT.w+22, COURT.h+22, 32);
+    ctx.lineWidth = 11;
+    ctx.strokeStyle = "#333d50";
+    ctx.stroke();
+    roundRectPath(ctx, COURT.x-16, COURT.y-16, COURT.w+32, COURT.h+32, 36);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "rgba(255,255,255,.28)";
+    ctx.stroke();
+    roundRectPath(ctx, COURT.x, COURT.y, COURT.w, COURT.h, 24);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "rgba(20,26,40,.45)";
+    ctx.stroke();
+  }
   if(battle.pools.length || battle.splatters.length){
     ctx.save();
     roundRectPath(ctx, COURT.x, COURT.y, COURT.w, COURT.h, 24);
@@ -2769,6 +2839,7 @@ function collideBalls(balls){
 /* ============================== STEP ============================== */
 function step(dt){
   battle.elapsed += dt/1000;
+  updateCourtShrink(dt);
   updateDrops(dt);
   var f = dt/16.7;
   var map = battle.map || MAPS[0];
