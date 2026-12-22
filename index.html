@@ -977,45 +977,260 @@ var RAGE_LINES = [
 function line(tpl,a,b){ return tpl.replace("{a}",a).replace("{b}",b); }
 function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
 
-/* ============================== SOUND ============================== */
-var audioCtx = null, soundOn = true;
+/* ============================== SOUND ==============================
+   Procedural Web Audio: layered crack + body + sub + mechanism clicks,
+   a touch of generated reverb/echo, slight random variation per shot,
+   a compressor so stacked sounds never clip, and a hard voice cap with
+   node cleanup so phones never choke. No audio files to download. */
+var audioCtx = null, soundOn = true, masterGain = null;
+var reverbBus = null, echoBus = null, noiseBuf = null, activeVoices = 0;
+var MAX_VOICES = 30, lastSfxAt = {};
+function rnd(a,b){ return a + Math.random()*(b-a); }
+function sfxGate(key, ms){
+  var n = (window.performance && performance.now) ? performance.now() : Date.now();
+  if(lastSfxAt[key] && n - lastSfxAt[key] < ms) return false;
+  lastSfxAt[key] = n; return true;
+}
 function ensureAudio(){
   if(!audioCtx){
     var AC = window.AudioContext || window.webkitAudioContext;
-    if(AC) audioCtx = new AC();
+    if(AC){ audioCtx = new AC(); buildAudioGraph(); }
   }
   if(audioCtx && audioCtx.state === "suspended") audioCtx.resume();
 }
-function panNode(pan){
-  if(pan===undefined || pan===null || !audioCtx.createStereoPanner) return audioCtx.destination;
-  var pn = audioCtx.createStereoPanner();
-  pn.pan.value = clamp(pan,-0.85,0.85);
-  pn.connect(audioCtx.destination);
-  return pn;
+function buildAudioGraph(){
+  var comp = audioCtx.createDynamicsCompressor();
+  comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 8;
+  comp.attack.value = 0.003; comp.release.value = 0.18;
+  comp.connect(audioCtx.destination);
+  masterGain = audioCtx.createGain();
+  masterGain.gain.value = soundOn ? 0.9 : 0;
+  masterGain.connect(comp);
+  /* shared white-noise buffer, reused by every burst (random offset each time) */
+  var len = audioCtx.sampleRate * 2;
+  noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+  var nd = noiseBuf.getChannelData(0);
+  for(var i=0;i<len;i++) nd[i] = Math.random()*2-1;
+  /* generated stereo impulse: a short arena tail, gently low-passed */
+  var irLen = Math.floor(audioCtx.sampleRate * 1.3);
+  var ir = audioCtx.createBuffer(2, irLen, audioCtx.sampleRate);
+  for(var ch=0; ch<2; ch++){
+    var d = ir.getChannelData(ch), last = 0;
+    for(var k=0;k<irLen;k++){
+      var decay = Math.pow(1 - k/irLen, 2.6);
+      last = last*0.72 + (Math.random()*2-1)*0.28;
+      d[k] = last * decay * 1.6;
+    }
+  }
+  var conv = audioCtx.createConvolver(); conv.buffer = ir;
+  var wet = audioCtx.createGain(); wet.gain.value = 0.55;
+  reverbBus = audioCtx.createGain(); reverbBus.gain.value = 1;
+  reverbBus.connect(conv); conv.connect(wet); wet.connect(masterGain);
+  /* quiet slap echo for sniper / explosion tails */
+  var delay = audioCtx.createDelay(0.5); delay.delayTime.value = 0.17;
+  var fb = audioCtx.createGain(); fb.gain.value = 0.3;
+  var fbFilter = audioCtx.createBiquadFilter();
+  fbFilter.type = "lowpass"; fbFilter.frequency.value = 1600;
+  var echoOut = audioCtx.createGain(); echoOut.gain.value = 0.45;
+  echoBus = audioCtx.createGain(); echoBus.gain.value = 1;
+  echoBus.connect(delay); delay.connect(fbFilter); fbFilter.connect(fb);
+  fb.connect(delay); delay.connect(echoOut); echoOut.connect(masterGain);
 }
 function panFor(x){ return (typeof W!=="undefined" && W) ? clamp((x/W)*2-1,-0.85,0.85) : 0; }
+function sfxReady(){ return soundOn && audioCtx && masterGain; }
+function sfxOut(g, pan, rev, echo, nodes){
+  var dest = masterGain;
+  if(pan!==undefined && pan!==null && audioCtx.createStereoPanner){
+    var pn = audioCtx.createStereoPanner();
+    pn.pan.value = clamp(pan,-0.85,0.85);
+    pn.connect(masterGain); nodes.push(pn); dest = pn;
+  }
+  g.connect(dest);
+  if(rev > 0 && reverbBus){
+    var rg = audioCtx.createGain(); rg.gain.value = rev;
+    g.connect(rg); rg.connect(reverbBus); nodes.push(rg);
+  }
+  if(echo > 0 && echoBus){
+    var eg = audioCtx.createGain(); eg.gain.value = echo;
+    g.connect(eg); eg.connect(echoBus); nodes.push(eg);
+  }
+}
+function sfxEnv(g, t, vol, dur, attack){
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(Math.max(0.0002, vol), t + Math.min(attack||0.003, dur*0.4));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+}
+function sfxStart(src, nodes, when, dur, offset){
+  activeVoices++;
+  src.onended = function(){
+    activeVoices = Math.max(0, activeVoices-1);
+    nodes.forEach(function(n){ try{ n.disconnect(); }catch(e){} });
+  };
+  if(offset !== undefined) src.start(when, offset); else src.start(when);
+  src.stop(when + dur + 0.08);
+}
+function sfxNoise(o){
+  if(!sfxReady() || activeVoices >= MAX_VOICES) return;
+  var t = audioCtx.currentTime + (o.delay||0), dur = o.dur || 0.15;
+  var src = audioCtx.createBufferSource();
+  src.buffer = noiseBuf; src.loop = true;
+  src.playbackRate.value = o.rate || rnd(0.94,1.06);
+  var filter = audioCtx.createBiquadFilter();
+  filter.type = o.type || "lowpass";
+  filter.Q.value = o.q || 0.7;
+  filter.frequency.setValueAtTime(Math.max(40, o.freq||900), t);
+  if(o.freq2) filter.frequency.exponentialRampToValueAtTime(Math.max(40,o.freq2), t+dur);
+  var g = audioCtx.createGain();
+  sfxEnv(g, t, o.vol||0.1, dur, o.attack);
+  src.connect(filter); filter.connect(g);
+  var nodes = [src, filter, g];
+  sfxOut(g, o.pan, o.rev, o.echo, nodes);
+  sfxStart(src, nodes, t, dur, Math.random()*1.4);
+}
+function sfxTone(o){
+  if(!sfxReady() || activeVoices >= MAX_VOICES) return;
+  var t = audioCtx.currentTime + (o.delay||0), dur = o.dur || 0.15;
+  var osc = audioCtx.createOscillator();
+  osc.type = o.type || "sine";
+  osc.frequency.setValueAtTime(Math.max(25, o.freq||440), t);
+  if(o.freq2) osc.frequency.exponentialRampToValueAtTime(Math.max(25,o.freq2), t+dur);
+  if(osc.detune) osc.detune.value = rnd(-7,7);
+  var g = audioCtx.createGain();
+  sfxEnv(g, t, o.vol||0.05, dur, o.attack);
+  osc.connect(g);
+  var nodes = [osc, g];
+  sfxOut(g, o.pan, o.rev, o.echo, nodes);
+  sfxStart(osc, nodes, t, dur);
+}
+/* legacy helpers kept for UI / misc call sites, now with soft envelopes */
 function tone(freq,dur,type,vol,slideTo,pan){
-  if(!soundOn || !audioCtx) return;
-  var o = audioCtx.createOscillator(), g = audioCtx.createGain();
-  o.type = type || "square"; o.frequency.setValueAtTime(freq, audioCtx.currentTime);
-  if(slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(30,slideTo), audioCtx.currentTime + dur);
-  g.gain.setValueAtTime(vol || 0.05, audioCtx.currentTime);
-  g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-  o.connect(g); g.connect(panNode(pan));
-  o.start(); o.stop(audioCtx.currentTime + dur);
+  sfxTone({freq:freq, freq2:slideTo, dur:dur, type:type, vol:vol, pan:pan, rev:0.08});
 }
 function noiseBurst(dur,vol,filterFreq,pan){
-  if(!soundOn || !audioCtx) return;
-  var len = Math.floor(audioCtx.sampleRate * dur);
-  var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-  var data = buf.getChannelData(0);
-  for(var i=0;i<len;i++) data[i] = (Math.random()*2-1) * (1 - i/len);
-  var src = audioCtx.createBufferSource(); src.buffer = buf;
-  var filter = audioCtx.createBiquadFilter();
-  filter.type = "lowpass"; filter.frequency.value = filterFreq || 900;
-  var g = audioCtx.createGain(); g.gain.value = vol || 0.12;
-  src.connect(filter); filter.connect(g); g.connect(panNode(pan));
-  src.start();
+  sfxNoise({dur:dur, vol:vol, type:"lowpass", freq:filterFreq||900,
+            freq2:Math.max(120,(filterFreq||900)*0.45), pan:pan, rev:0.12});
+}
+function sfxClick(pan, delay, vol, freq){
+  sfxNoise({dur:0.035, vol:vol||0.03, type:"bandpass", freq:freq||2400,
+            q:7, pan:pan, delay:delay||0, attack:0.001});
+  sfxTone({freq:(freq||2400)*0.9, freq2:(freq||2400)*0.55, dur:0.03,
+           type:"sine", vol:(vol||0.03)*0.35, pan:pan, delay:delay||0, attack:0.001});
+}
+function sfxSub(pan, delay, f1, f2, dur, vol){
+  sfxTone({freq:f1, freq2:f2, dur:dur, type:"sine", vol:vol, pan:pan,
+           delay:delay||0, attack:0.004, rev:0.05});
+}
+function sfxCrack(pan, delay, vol, freq){
+  sfxNoise({dur:0.05, vol:vol, type:"highpass", freq:freq||1800,
+            freq2:(freq||1800)*0.6, pan:pan, delay:delay||0, attack:0.001, rev:0.15});
+}
+/* ---- event recipes ---- */
+function explosionSound(pan, size){
+  size = size || 1;
+  var v = rnd(0.94,1.06);
+  sfxCrack(pan, 0, 0.1*size, 900*v);
+  sfxNoise({dur:0.65*size, vol:0.2*size, type:"lowpass", freq:1500*v, freq2:170,
+            pan:pan, attack:0.002, rev:0.5, echo:0.16});
+  sfxSub(pan, 0, 84*v, 27, 0.72*size, 0.135*size);
+  sfxNoise({dur:1.0*size, vol:0.095*size, type:"lowpass", freq:300*v, freq2:75,
+            pan:pan, delay:0.04, attack:0.01, rev:0.8, echo:0.2});
+  for(var i=0;i<5;i++){ /* falling debris crackles in the tail */
+    sfxNoise({dur:rnd(0.02,0.05), vol:rnd(0.01,0.028), type:"highpass",
+              freq:rnd(1800,4200), pan:pan, delay:rnd(0.08,0.45), attack:0.001, rev:0.3});
+  }
+}
+function hitSound(crit, pan){
+  if(!sfxGate("hit", 35)) return;
+  var v = rnd(0.92,1.08);
+  sfxNoise({dur:0.11, vol:crit?0.1:0.075, type:"lowpass", freq:1150*v, freq2:330,
+            pan:pan, attack:0.001, rev:0.14});
+  sfxNoise({dur:0.09, vol:0.045, type:"bandpass", freq:720*v, freq2:230, q:1.2,
+            pan:pan, attack:0.001});
+  sfxSub(pan, 0, crit?165:150, 68, crit?0.17:0.12, crit?0.075:0.05);
+  if(crit) sfxTone({freq:1560*v, freq2:920, dur:0.16, type:"sine", vol:0.035,
+                    pan:pan, attack:0.001, rev:0.3});
+}
+function shieldHitSound(pan){
+  if(!sfxGate("shieldHit", 80)) return;
+  var v = rnd(0.95,1.05);
+  sfxTone({freq:1180*v, freq2:760, dur:0.14, type:"sine", vol:0.034, pan:pan, rev:0.32});
+  sfxTone({freq:1770*v, freq2:1180, dur:0.1, type:"sine", vol:0.016, pan:pan, rev:0.32});
+  sfxNoise({dur:0.05, vol:0.018, type:"highpass", freq:3400, pan:pan, attack:0.001});
+}
+function shieldDownSound(pan){
+  sfxNoise({dur:0.3, vol:0.06, type:"highpass", freq:3200, freq2:850,
+            pan:pan, attack:0.001, rev:0.35});
+  sfxTone({freq:920, freq2:175, dur:0.3, type:"sawtooth", vol:0.042, pan:pan, rev:0.2});
+  for(var i=0;i<3;i++)
+    sfxTone({freq:rnd(1900,2900), freq2:rnd(1200,1800), dur:0.09, type:"sine",
+             vol:0.016, pan:pan, delay:rnd(0.02,0.14), rev:0.4});
+}
+function pickupSound(kind, pan){
+  if(kind==="shield"){
+    sfxTone({freq:420, freq2:985, dur:0.3, type:"sine", vol:0.05, pan:pan, rev:0.35});
+    sfxTone({freq:784, dur:0.2, type:"triangle", vol:0.04, pan:pan, delay:0.09, rev:0.3});
+    sfxTone({freq:1175, dur:0.26, type:"sine", vol:0.035, pan:pan, delay:0.17, rev:0.35});
+  } else if(kind==="medkit"){
+    [659,880,1175].forEach(function(fr,k){
+      sfxTone({freq:fr, dur:0.24, type:"triangle", vol:0.048, pan:pan, delay:k*0.085, rev:0.25});
+      sfxTone({freq:fr*2, dur:0.16, type:"sine", vol:0.014, pan:pan, delay:k*0.085, rev:0.25});
+    });
+  } else if(kind==="empty"){
+    sfxClick(pan, 0, 0.04, 1900);
+    sfxClick(pan, 0.11, 0.035, 1600);
+  } else { /* weapon: metallic click-clack + a solid thunk */
+    sfxClick(pan, 0, 0.045, 2300);
+    sfxClick(pan, 0.075, 0.05, 1500);
+    sfxSub(pan, 0.02, 185, 92, 0.1, 0.04);
+  }
+}
+function dropLandSound(pan){
+  sfxNoise({dur:0.13, vol:0.055, type:"lowpass", freq:520, freq2:180, pan:pan, attack:0.002});
+  sfxSub(pan, 0, 122, 60, 0.13, 0.045);
+  sfxNoise({dur:0.2, vol:0.014, type:"highpass", freq:2600, pan:pan, attack:0.01});
+}
+function dropGoneSound(pan){
+  sfxNoise({dur:0.22, vol:0.042, type:"lowpass", freq:900, freq2:240, pan:pan, attack:0.008});
+  sfxTone({freq:540, freq2:205, dur:0.18, type:"sine", vol:0.024, pan:pan});
+}
+function announceSound(){
+  sfxTone({freq:1245, dur:0.36, type:"sine", vol:0.027, rev:0.5});
+  sfxTone({freq:2490, dur:0.2, type:"sine", vol:0.01, rev:0.5});
+}
+function grenadeThrowSound(pan){
+  sfxClick(pan, 0, 0.04, 2800); /* pin pulled */
+  sfxNoise({dur:0.24, vol:0.028, type:"bandpass", freq:520, freq2:1650, q:1.1,
+            pan:pan, delay:0.03, attack:0.02});
+}
+function grenadeBeepSound(pan){
+  sfxTone({freq:1560, dur:0.06, type:"sine", vol:0.027, pan:pan, attack:0.002});
+}
+function grenadeBounceSound(pan){
+  sfxTone({freq:212, freq2:108, dur:0.09, type:"sine", vol:0.038, pan:pan, attack:0.001});
+  sfxNoise({dur:0.05, vol:0.022, type:"lowpass", freq:720, freq2:300, pan:pan, attack:0.001});
+}
+function koSound(){
+  explosionSound(0, 0.8);
+  sfxTone({freq:190, freq2:44, dur:0.55, type:"sawtooth", vol:0.05, rev:0.3});
+}
+function countSound(final){
+  if(final){
+    sfxTone({freq:880, dur:0.34, type:"triangle", vol:0.065, rev:0.25});
+    sfxTone({freq:1760, dur:0.22, type:"sine", vol:0.02, rev:0.25});
+    sfxNoise({dur:0.3, vol:0.07, type:"lowpass", freq:1600, freq2:420, rev:0.3});
+    sfxSub(0, 0, 150, 70, 0.3, 0.055);
+  } else {
+    sfxTone({freq:440, dur:0.16, type:"triangle", vol:0.055, rev:0.15});
+    sfxTone({freq:880, dur:0.1, type:"sine", vol:0.016, rev:0.15});
+  }
+}
+function winSound(){
+  [523,659,784,1046,1318].forEach(function(fr,k){
+    sfxTone({freq:fr, dur:0.3, type:"triangle", vol:0.062, delay:k*0.135, rev:0.35});
+    sfxTone({freq:fr*2, dur:0.2, type:"sine", vol:0.016, delay:k*0.135, rev:0.35});
+  });
+  sfxNoise({dur:0.7, vol:0.045, type:"highpass", freq:3200, freq2:5200,
+            delay:0.1, attack:0.03, rev:0.4});
 }
 function syncSoundButtons(){
   ["soundBtn","soundBtn2"].forEach(function(id){
@@ -1029,6 +1244,7 @@ function syncSoundButtons(){
 ["soundBtn","soundBtn2"].forEach(function(id){
   document.getElementById(id).addEventListener("click", function(){
     soundOn = !soundOn;
+    if(masterGain) masterGain.gain.setTargetAtTime(soundOn?0.9:0, audioCtx.currentTime, 0.02);
     if(soundOn){ ensureAudio(); tone(660,0.12,"square",0.05); }
     syncSoundButtons();
   });
@@ -1505,7 +1721,7 @@ function spawnDrop(type, spot, announce, fallDelay){
     else if(type==="medkit") say("A MEDKIT is dropping in!");
     else if(type==="shield") say("A SHIELD is dropping in!");
     else say("A " + dropLabel(type).toUpperCase() + " is dropping in! Race for it!");
-    tone(1250, 0.28, "sine", 0.03, 700);
+    announceSound();
   }
   return drop;
 }
@@ -1543,7 +1759,7 @@ function updateDrops(dt){
       if(d.fall === 0){
         ring(d.x, d.y+12, d.type==="medkit" ? "#2ee06f" : d.type==="shield" ? "#3f8cff" : "#ffc531", 86);
         burst(d.x, d.y+10, ["#ffffff","#ffc531"], 12, 3.4);
-        tone(190, 0.1, "sine", 0.035, 90);
+        dropLandSound(panFor(d.x));
       }
     }
     if(battle.running && d.fall<=0){
@@ -1553,7 +1769,7 @@ function updateDrops(dt){
         dustPuff(d.x, d.y-10, 9, "rgba(160,170,185,");
         ring(d.x, d.y, "rgba(160,170,185,.8)", 72);
         floater(d.x, d.y-46, "GONE", "#8a94a6", 21);
-        tone(620, 0.16, "sine", 0.028, 240, panFor(d.x));
+        dropGoneSound(panFor(d.x));
         battle.dropTimer = Math.min(battle.dropTimer, 550 + Math.random()*450);
         return false;
       }
@@ -1582,7 +1798,7 @@ function pickupDrop(b, d){
     floater(b.x, b.y-b.r-88, "+SHIELD", "#2b7fff", 34);
     burst(b.x, b.y, ["#3f8cff","#ffffff","#9cc4ff"], 26, 5);
     ring(b.x, b.y, "#3f8cff", 115);
-    [520,780].forEach(function(fr,k){ setTimeout(function(){ tone(fr,0.14,"triangle",0.055); }, k*85); });
+    pickupSound("shield", panFor(b.x));
     say(b.name+" grabs the SHIELD! Good luck breaking through that!");
     return;
   }
@@ -1592,7 +1808,7 @@ function pickupDrop(b, d){
     floater(b.x, b.y-b.r-88, "+"+Math.round(healed)+" HP", "#1fae4e", 34);
     burst(b.x, b.y, ["#2ee06f","#ffffff","#ff5a6a"], 26, 5);
     ring(b.x, b.y, "#2ee06f", 105);
-    [660,880,1174].forEach(function(fr,k){ setTimeout(function(){ tone(fr,0.13,"triangle",0.055); }, k*80); });
+    pickupSound("medkit", panFor(b.x));
     say(line(pick(MEDKIT_LINES), b.name, ""));
     if(b.rage && b.hp>45) b.rage = false;
     return;
@@ -1603,8 +1819,7 @@ function pickupDrop(b, d){
   floater(b.x, b.y-b.r-88, WEAPONS[d.type].label.toUpperCase()+"!", "#e8a400", 34);
   burst(b.x, b.y, ["#ffc531","#ffffff","#2ee06f"], 24, 5.2);
   ring(b.x, b.y, "#ffc531", 105);
-  tone(520,0.07,"square",0.05); /* click-clack */
-  setTimeout(function(){ tone(880,0.09,"square",0.05); }, 70);
+  pickupSound("weapon", panFor(b.x)); /* click-clack */
   if(Math.random()<0.6){
     say(pick(PICKUP_LINES).replace("{a}",b.name).replace("{w}",WEAPONS[d.type].label.toUpperCase()));
   }
@@ -1632,8 +1847,7 @@ function emptyWeapon(b){
   var label = WEAPONS[b.weapon].label;
   b.weapon = "unarmed"; b.ammo = 0;
   floater(b.x, b.y-b.r-88, label.toUpperCase()+" GONE!", "#5a6b52", 27);
-  tone(1400,0.06,"square",0.04);
-  setTimeout(function(){ tone(1400,0.06,"square",0.04); }, 110);
+  pickupSound("empty", panFor(b.x));
   if(Math.random()<0.55) say(pick(EMPTY_LINES).replace("{a}",b.name).replace("{w}",label.toUpperCase()));
   if(battle.drops.length<MAX_DROPS && battle.dropTimer>1000) battle.dropTimer = 1000;
 }
@@ -2447,9 +2661,10 @@ function dealDamage(attacker, victim, baseDmg, opts){
     dmg -= absorbed;
     ring(victim.x, victim.y, "#3f8cff", 95);
     burst(victim.x, victim.y, ["#3f8cff","#9cc4ff","#ffffff"], 14, 4.5);
+    shieldHitSound(panFor(victim.x));
     if(victim.shield<=0){
       floater(victim.x, victim.y-victim.r-118, "SHIELD DOWN!", "#2b7fff", 32);
-      tone(900,0.2,"sawtooth",0.05,240);
+      shieldDownSound(panFor(victim.x));
     }
   }
   victim.hp -= dmg;
@@ -2474,18 +2689,17 @@ function dealDamage(attacker, victim, baseDmg, opts){
   battle.shake = Math.min(15, battle.shake+(crit?8:3.5));
   if(crit){
     battle.hitstop = Math.max(battle.hitstop, 65);
-    tone(1400,0.15,"sawtooth",0.055,320,panFor(victim.x));
     if(!opts.self && Math.random()<0.7) say(line(pick(CRIT_LINES), attacker.name, victim.name));
   } else {
-    tone(300+Math.random()*160, 0.09, "square", 0.04, 120, panFor(victim.x));
     if(!opts.self && Math.random()<0.24) say(line(pick(HIT_LINES), attacker.name, victim.name));
   }
-  noiseBurst(0.08, 0.07, 1500, panFor(victim.x));
+  hitSound(crit, panFor(victim.x));
   if(victim.hp<=45 && victim.hp>0 && !victim.rage){
     victim.rage = true;
     floater(victim.x, victim.y-victim.r-118, "RAGE!", "#ff3b4e", 34);
     say(line(pick(RAGE_LINES), victim.name, attacker.name));
-    tone(220,0.35,"sawtooth",0.06,660);
+    sfxTone({freq:112, freq2:225, dur:0.38, type:"sawtooth", vol:0.05, pan:panFor(victim.x), rev:0.2});
+    sfxSub(panFor(victim.x), 0, 74, 118, 0.36, 0.05);
   }
   if(victim.hp<=0) knockOut(victim, attacker);
   return true;
@@ -2500,19 +2714,59 @@ function knockOut(victim, attacker){
   floater(victim.x, victim.y-40, "K.O.!", "#ff3b4e", 58);
   battle.shake = 17;
   battle.hitstop = Math.max(battle.hitstop, 120);
-  noiseBurst(0.5,0.17,700);
-  tone(90,0.5,"sawtooth",0.08,40);
+  koSound();
   var aliveLeft = battle.balls.filter(function(b){return b.alive;}).length;
   if(aliveLeft>1) say(line(pick(KO_LINES), attacker.name, victim.name)+" "+aliveLeft+" fighters left!");
 }
 function gunSound(type, x){
   var pan = panFor(x===undefined ? W/2 : x);
-  if(type==="pistol"){ noiseBurst(0.09,0.11,2400,pan); tone(420,0.07,"square",0.05,110,pan); }
-  else if(type==="ak"){ noiseBurst(0.06,0.09,2000,pan); tone(340,0.05,"square",0.04,100,pan); }
-  else if(type==="shotgun"){ noiseBurst(0.24,0.17,850,pan); tone(150,0.18,"sawtooth",0.07,55,pan); }
-  else if(type==="sniper"){ noiseBurst(0.3,0.16,3200,pan); tone(900,0.22,"sawtooth",0.06,140,pan); }
-  else if(type==="tank"){ noiseBurst(0.4,0.19,480,pan); tone(64,0.38,"sawtooth",0.09,32,pan); }
-  else if(type==="knife"){ tone(1500,0.12,"sine",0.045,500,pan); }
+  var v = rnd(0.93,1.07), vol = rnd(0.92,1.05); /* no two shots identical */
+  if(type==="pistol"){
+    sfxCrack(pan, 0, 0.085*vol, 1750*v);
+    sfxNoise({dur:0.16, vol:0.125*vol, type:"lowpass", freq:4200*v, freq2:950,
+              pan:pan, attack:0.001, rev:0.22});
+    sfxSub(pan, 0, 176*v, 74, 0.12, 0.065*vol);
+    sfxClick(pan, 0.055, 0.03, 2400*v); /* slide cycling */
+  } else if(type==="ak"){
+    sfxCrack(pan, 0, 0.07*vol, 2200*v);
+    sfxNoise({dur:0.11, vol:0.105*vol, type:"lowpass", freq:3400*v, freq2:740,
+              pan:pan, attack:0.001, rev:0.16});
+    sfxSub(pan, 0, 152*v, 72, 0.09, 0.055*vol);
+    sfxClick(pan, 0.038, 0.026, 2900*v); /* bolt clatter */
+    sfxTone({freq:2050*v, freq2:1500, dur:0.05, type:"sine", vol:0.011, pan:pan});
+  } else if(type==="shotgun"){
+    sfxCrack(pan, 0, 0.1*vol, 1200*v);
+    sfxNoise({dur:0.38, vol:0.19*vol, type:"lowpass", freq:1850*v, freq2:315,
+              pan:pan, attack:0.001, rev:0.3});
+    sfxNoise({dur:0.18, vol:0.034*vol, type:"highpass", freq:3000, freq2:1800,
+              pan:pan, delay:0.012, attack:0.002}); /* pellet hiss */
+    sfxSub(pan, 0, 118*v, 46, 0.33, 0.11*vol);
+    sfxClick(pan, 0.21, 0.036, 1500*v); /* pump back */
+    sfxClick(pan, 0.3, 0.04, 1100*v);   /* pump forward */
+  } else if(type==="sniper"){
+    sfxCrack(pan, 0, 0.11*vol, 2650*v); /* supersonic crack */
+    sfxNoise({dur:0.42, vol:0.16*vol, type:"lowpass", freq:5200*v, freq2:640,
+              pan:pan, attack:0.001, rev:0.55, echo:0.35});
+    sfxSub(pan, 0, 152*v, 52, 0.37, 0.09*vol);
+    sfxNoise({dur:0.55, vol:0.05*vol, type:"lowpass", freq:920*v, freq2:245,
+              pan:pan, delay:0.07, attack:0.012, rev:0.7, echo:0.25}); /* rolling tail */
+    sfxClick(pan, 0.34, 0.032, 1700*v); /* bolt worked */
+  } else if(type==="tank"){
+    sfxCrack(pan, 0, 0.09*vol, 820*v);
+    sfxNoise({dur:0.75, vol:0.21*vol, type:"lowpass", freq:960*v, freq2:128,
+              pan:pan, attack:0.002, rev:0.5, echo:0.18});
+    sfxSub(pan, 0, 75*v, 29, 0.72, 0.13*vol);
+    sfxNoise({dur:0.9, vol:0.09*vol, type:"lowpass", freq:265*v, freq2:88,
+              pan:pan, delay:0.05, attack:0.012, rev:0.6}); /* ground rumble */
+    sfxClick(pan, 0.12, 0.04, 720*v); /* breech clank */
+  } else if(type==="knife"){
+    sfxNoise({dur:0.16, vol:0.055*vol, type:"bandpass", freq:450*v, freq2:2650, q:1.1,
+              pan:pan, attack:0.018, rev:0.15}); /* whoosh */
+    sfxTone({freq:3300*v, freq2:1750, dur:0.13, type:"sine", vol:0.017,
+             pan:pan, delay:0.02, rev:0.2}); /* steel shing */
+    sfxNoise({dur:0.12, vol:0.028*vol, type:"bandpass", freq:2400*v, freq2:700, q:1.1,
+              pan:pan, delay:0.055, attack:0.012});
+  }
 }
 function fireWeapon(b, enemy){
   var wpn = WEAPONS[b.weapon];
@@ -2570,7 +2824,7 @@ function fireWeapon(b, enemy){
     b.recoil = 90;
     b.vx -= Math.cos(baseAng)*0.9;
     b.vy -= Math.sin(baseAng)*0.9;
-    tone(700,0.1,"sine",0.04,1300,panFor(b.x)); /* pin pulled, away it goes */
+    grenadeThrowSound(panFor(b.x)); /* pin pulled, away it goes */
     if(Math.random()<0.5) say(b.name+" throws a GRENADE! Run!");
     battle.shots++;
     b.weapon = "unarmed"; b.ammo = 0; b.cooldown = 420;
@@ -2591,8 +2845,7 @@ function explodeShell(s){
   ring(s.x,s.y,"#ffb03a",175);
   ring(s.x,s.y,"#ffffff",115);
   battle.shake = Math.min(18,battle.shake+10);
-  noiseBurst(0.42,0.19,560,panFor(s.x));
-  tone(58,0.42,"sawtooth",0.09,28,panFor(s.x));
+  explosionSound(panFor(s.x), 0.92);
   battle.balls.forEach(function(b){
     if(b.alive && b!==s.owner && Math.hypot(b.x-s.x,b.y-s.y)<170){
       var d = Math.hypot(b.x-s.x,b.y-s.y);
@@ -2613,8 +2866,7 @@ function explodeGrenade(g){
   ring(g.x,g.y,"#ffffff",130);
   battle.shake = Math.min(19,battle.shake+11);
   battle.hitstop = Math.max(battle.hitstop,55);
-  noiseBurst(0.46,0.2,520,panFor(g.x));
-  tone(54,0.46,"sawtooth",0.09,26,panFor(g.x));
+  explosionSound(panFor(g.x), 1.05);
   var R = 192;
   battle.balls.forEach(function(b){
     if(!b.alive) return;
@@ -2669,12 +2921,16 @@ function pointSegDist(px,py,x1,y1,x2,y2){
    ball, and rebounds at a clean angle. Weapons are picked up only when the
    rebound path happens to cross them. No spin, no curving, no chasing. */
 function thud(amount, x){
-  if(amount < 3.4) return;
-  var v = clamp((amount-3)/20, 0.02, 0.17);
+  if(amount < 3.4 || !sfxGate("thud", 42)) return;
+  var v = clamp((amount-3)/22, 0.018, 0.135);
   var pan = panFor(x===undefined ? W/2 : x);
-  noiseBurst(0.13, v, 480+amount*26, pan);
-  tone(88+amount*4.5, 0.15, "sine", v*0.95, 44, pan);
-  if(amount > 8) tone(52, 0.2, "sine", v*0.7, 34, pan);
+  var f = rnd(0.92,1.1);
+  sfxNoise({dur:0.13, vol:v, type:"lowpass", freq:(520+amount*30)*f, freq2:190,
+            pan:pan, attack:0.001, rev:0.1});
+  sfxNoise({dur:0.07, vol:v*0.55, type:"bandpass", freq:(310+amount*34)*f, freq2:170, q:1.1,
+            pan:pan, attack:0.001}); /* hollow ball knock */
+  sfxSub(pan, 0, (92+amount*4.5)*f, 44, 0.16, v*0.95);
+  if(amount > 8) sfxSub(pan, 0.01, 54, 34, 0.22, v*0.65);
 }
 function impactFx(x, y, amount, nx, ny){
   if(amount < 3.2) return;
@@ -3023,7 +3279,7 @@ function step(dt){
     g.beep -= dt;
     if(g.beep<=0 && g.fuse>0){
       g.beep = g.fuse<420 ? 140 : g.fuse<800 ? 300 : 520;
-      tone(1560,0.05,"square",0.032,null,panFor(g.x));
+      grenadeBeepSound(panFor(g.x));
     }
     g.vh -= 0.42*f;
     g.h += g.vh*f;
@@ -3033,7 +3289,7 @@ function step(dt){
         g.vh = -g.vh*0.46;
         g.vx *= 0.74; g.vy *= 0.74;
         dustPuff(g.x,g.y+8,3);
-        tone(240,0.06,"sine",0.03,120,panFor(g.x));
+        grenadeBounceSound(panFor(g.x));
       } else {
         g.vh = 0;
         var roll = Math.pow(0.90,f);
@@ -3244,10 +3500,9 @@ function startBattle(ids){
     cd.classList.remove("pop"); void cd.offsetWidth;
     cd.classList.add("show","pop");
     if(idx<3){
-      tone(440,0.14,"square",0.055);
+      countSound(false);
     } else {
-      tone(880,0.3,"square",0.07);
-      noiseBurst(0.25,0.1,1200);
+      countSound(true);
       battle.balls.forEach(function(b){
         /* launched straight at the rival with a slight random offset so
            the first slam is a real head-on clash; after that, momentum
@@ -3310,10 +3565,7 @@ function endBattle(winner){
     battle.celebrating = true;
     wins[winner.id] = (wins[winner.id]||0)+1;
     say(winner.name+" WINS with "+Math.max(0,Math.round(winner.hp))+" HP left!");
-    [523,659,784,1046,1318].forEach(function(fr,i){
-      setTimeout(function(){ tone(fr,0.24,"triangle",0.07); }, i*135);
-    });
-    noiseBurst(0.6,0.08,2400);
+    winSound();
     setTimeout(function(){
       if(token!==battle.endToken) return;
       document.getElementById("winnerLabel").textContent = "Winner";
